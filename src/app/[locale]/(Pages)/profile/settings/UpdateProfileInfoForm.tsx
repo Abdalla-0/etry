@@ -61,7 +61,6 @@ const UpdateProfileInfoForm = ({ user }: { user: Session["user"] }) => {
           control={form.control}
           name="image"
           label="Upload Image"
-          userImage={user.image}
         />
         <InputComponent
           control={form.control}

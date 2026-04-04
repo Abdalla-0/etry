@@ -18,6 +18,7 @@ const Trend = () => {
           <ProductList
             className="lg:grid-cols-3"
             options={{ category: "trend", limit: 4 }}
+            route={Routes.SHOP}
           />
         </div>
       </div>

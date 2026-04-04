@@ -44,22 +44,22 @@ export const generateResetPasswordToken = async (email: string) => {
 };
 
 // generate reset password token
-export const generateTwoStepToken = async (email: string) => {
-  const token = await prisma.twoStepToken.findFirst({
-    where: { email },
-  });
+// export const generateTwoStepToken = async (email: string) => {
+//   const token = await prisma.twoStepToken.findFirst({
+//     where: { email },
+//   });
 
-  if (token)
-    await prisma.twoStepToken.delete({
-      where: { id: token.id },
-    });
+//   if (token)
+//     await prisma.twoStepToken.delete({
+//       where: { id: token.id },
+//     });
 
-  const newToken = await prisma.twoStepToken.create({
-    data: {
-      email,
-      token: String(randomInt(100000, 1000000)),
-      expires: new Date(Date.now() + 60 * 60 * 1000),
-    },
-  });
-  return newToken;
-};
+//   const newToken = await prisma.twoStepToken.create({
+//     data: {
+//       email,
+//       token: String(randomInt(100000, 1000000)),
+//       expires: new Date(Date.now() + 60 * 60 * 1000),
+//     },
+//   });
+//   return newToken;
+// };
