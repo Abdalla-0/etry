@@ -1,0 +1,80 @@
+import ProductListSkeleton from "@/components/application/Feedback/Skeleton/ProductListSkeleton";
+import ProductList from "@/components/application/Product/ProductList";
+import BreadcrumbComponent from "@/components/shared/BreadcrumbComponent";
+import SectionHeader from "@/components/shared/Text/SectionHeader";
+import { Routes } from "@/constants/enums";
+import { actionGetCategories } from "@/server/categories/get";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { CategoriesList, PriceList, RateList } from "./_components";
+import Sidebar from "./_components/Sidebar";
+import FadeInUp from "@/components/application/Animation/FadeInUp";
+
+type Props = {
+  searchParams: Promise<{
+    category?: string;
+    price?: string;
+    limit?: string;
+    pageNumber?: string;
+  }>;
+};
+
+const ShopPage = async ({ searchParams }: Props) => {
+  const params = await searchParams;
+  const queryString = JSON.stringify(params);
+  const { category, price, pageNumber } = params;
+
+  //data
+  const locale = await getLocale();
+  const categories = await actionGetCategories(locale);
+
+  //translations
+  const t = await getTranslations("shopPage");
+  const tShared = await getTranslations("shared");
+
+  return (
+    <FadeInUp>
+      <section className="section-margin">
+        <div className="container">
+          <div className="grid gap-6">
+            <SectionHeader
+              tag="h1"
+              title={t("title")}
+              subtitle={t("subtitle")}
+              containerClassName="mx-auto text-center"
+            />
+            <BreadcrumbComponent
+              href={Routes.ROOT}
+              pagePrev={tShared("pages.home")}
+              pageCurrent={tShared("pages.shop")}
+            />
+            <div className="flex flex-col md:flex-row gap-4 md:border-t border-style">
+              <Sidebar>
+                {categories && <CategoriesList categories={categories} />}
+                <PriceList />
+                <RateList />
+              </Sidebar>
+              <div className="md:pt-6 flex-5 space-y-4">
+                <Suspense key={queryString} fallback={<ProductListSkeleton />}>
+                  <ProductList
+                    className="sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6"
+                    options={{
+                      category,
+                      priceRange: price,
+                      limit: 6,
+                      pageNumber: Number(pageNumber),
+                    }}
+                    paination
+                    route={Routes.SHOP}
+                  />
+                </Suspense>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </FadeInUp>
+  );
+};
+
+export default ShopPage;

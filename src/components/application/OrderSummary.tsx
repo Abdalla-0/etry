@@ -1,0 +1,129 @@
+"use client";
+import { Routes } from "@/constants/enums";
+import { Link } from "@/i18n/navigation";
+import { TCartItem } from "@/lib/types";
+import {
+  getCartFinalTotalSelector,
+  getCartSubtotalSelector,
+  getCartTotalDiscountSelector,
+} from "@/store/cart/selectors";
+import { useAppSelector } from "@/store/hooks";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { Button } from "../ui/button";
+import OrderSummarySkeleton from "./Feedback/Skeleton/OrderSummarySkeleton";
+
+type Props = {
+  showProducts?: boolean;
+  showButton?: boolean;
+  products?: TCartItem[];
+};
+
+const OrderSummary = ({
+  showProducts = false,
+  showButton = false,
+  products,
+}: Props) => {
+  const tOrder = useTranslations("shared.orderSummary");
+  const tActions = useTranslations("shared.actions");
+  const tProductProps = useTranslations("shared.productProps");
+
+  const cartSubtotal = useAppSelector(getCartSubtotalSelector);
+  const cartTotalDiscount = useAppSelector(getCartTotalDiscountSelector);
+  const cartFinalTotal = useAppSelector(getCartFinalTotalSelector);
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const mountedHandler = () => setMounted(true);
+    mountedHandler();
+  }, []);
+
+  if (!mounted) return <OrderSummarySkeleton />;
+
+  return (
+    <div>
+      <div className="lg:col-span-1 border border-primary border-dashed rounded-2xl bg-card p-4 md:min-w-80 grid gap-6">
+        <h2 className="h3">{tOrder("summary")}</h2>
+        {showProducts && (
+          <>
+            <div>
+              <h3 className="h5 mb-4">{tOrder("products")}</h3>
+              <div className="grid gap-2">
+                {products?.map((product) => (
+                  <div key={product.productId} className="flex gap-2 border-dashed border-b border-muted/20 pb-2 last:border-0 last:pb-0">
+                    <div className="relative border border-primary border-dashed rounded-lg w-20 h-25 overflow-hidden">
+                      <Image
+                        src={product.image}
+                        alt="Product Image"
+                        fill
+                        className="rounded-lg object-cover p-1"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      {/* title */}
+                      <h3 className="h6 line-clamp-1">{product.title}</h3>
+                      {/* size if exists  */}
+                      {product.sizeLabel && (
+                        <span className="text-muted text-sm">
+                          {product.sizeLabel} {tProductProps("sizeUnit")}
+                        </span>
+                      )}
+                      <span className="text-muted text-sm">
+                        {product.quantity}x
+                      </span>
+                      {/* price  */}
+                      <div className="flex gap-2">
+                        <span>
+                          {product.discount
+                            ? product.price - product.discount
+                            : product.price}
+                        </span>
+                        {product.discount && (
+                          <del className="text-muted line-through">
+                            {product.price}
+                          </del>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <hr className="border-muted/50" />
+          </>
+        )}
+        <div>
+          <h3 className="h5 mb-4">{tOrder("paymentSummary")}</h3>
+          <div className="flex products-center justify-between">
+            <span>{tOrder("subtotal")}</span>
+            <span>EGP{cartSubtotal}</span>
+          </div>
+          <div className="flex products-center justify-between">
+            <span>{tOrder("discount")}</span>
+            <span>EGP{cartTotalDiscount}</span>
+          </div>
+        </div>
+        <hr className="border-muted/50" />
+        <div className="flex products-center justify-between">
+          <span className="h5">{tOrder("total")}</span>
+          <span className="h5">EGP{cartFinalTotal}</span>
+        </div>
+
+        {showButton && (
+          <Button
+            asChild
+            size={"lg"}
+            type="submit"
+            className="mt-6 text-xl font-medium"
+          >
+            <Link href={Routes.CHECKOUT}>{tActions("checkout")}</Link>
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default OrderSummary;

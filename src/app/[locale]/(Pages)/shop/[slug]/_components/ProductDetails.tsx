@@ -1,0 +1,102 @@
+"use client";
+
+import BtnAddCartItem from "@/components/application/BtnAddCartItem";
+import ProductVarients from "@/components/application/Product/ProductVarients";
+import Rate from "@/components/application/Rate";
+import { useProduct } from "@/hooks/useProduct";
+import { TProduct } from "@/lib/types";
+import { mapProductToCartItem } from "@/lib/utils";
+import {
+  getItemTotalPriceSelector
+} from "@/store/cart/selectors";
+import { useAppSelector } from "@/store/hooks";
+import { Heart } from "lucide-react";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+
+type Props = {
+  product: TProduct;
+};
+
+const ProductDetails = ({ product }: Props) => {
+  const t = useTranslations("shared.productProps");
+  const {
+    selectedVariant,
+    setSelectedVariant,
+    finalPrice,
+    currentPrice,
+    inStock,
+  } = useProduct(product);
+
+  const cartItem = mapProductToCartItem(product, selectedVariant?.id);
+  const productTotalPrice = useAppSelector(
+    getItemTotalPriceSelector(product.id),
+  );
+
+
+  return (
+    <section className="flex flex-col md:flex-row gap-4 md:gap-10">
+      <Image
+        src={product?.image}
+        alt="Product Image"
+        width={500}
+        height={500}
+        className="max-h-125 object-cover col-auto rounded-lg"
+      />
+      <div className="flex flex-col gap-4 flex-1">
+        <div>
+          <h1 className="text-3xl">{product.translations[0].title}</h1>
+          <p className="text-muted-foreground">
+            {product.translations[0].description}
+          </p>
+        </div>
+        <hr />
+        <div className="space-y-4">
+          <div className="text-muted">
+            {product.categories
+              .map((cat) => cat.category.translations[0]?.title)
+              .join(", ")}
+          </div>
+          <Rate />
+          <div className="flex items-center gap-4">
+            <span className={inStock ? "text-[#28D786]" : "text-destructive"}>
+              {inStock ? t("inStock") : t("stockOut")}
+            </span>
+            <Heart className="size-5 cursor-pointer text-primary" />
+          </div>
+
+          <ProductVarients
+            variants={product.variants}
+            selectedVariant={selectedVariant}
+            setSelectedVariant={setSelectedVariant}
+            t={t}
+          />
+        </div>
+
+        <hr />
+
+        <div className="flex justify-between gap-10 items-center">
+          <div className="flex items-center gap-2 font-bold">
+            <span>EGP {finalPrice}</span>
+            {product.discount && product.discount > 0 && (
+              <del className="text-muted">EGP {currentPrice}</del>
+            )}
+          </div>
+
+          <BtnAddCartItem product={cartItem} />
+        </div>
+
+        <hr />
+
+        <div className="flex justify-between gap-10">
+          <span className="h6 font-bold text-lg">{t("subtotal")}</span>
+          <span className="h6 font-bold text-lg text-primary">
+            EGP {productTotalPrice || finalPrice}
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ProductDetails;

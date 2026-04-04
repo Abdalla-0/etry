@@ -1,0 +1,430 @@
+{
+  "admin": {
+    "actions": {
+      "addCategory": "Add Category",
+      "addProduct": "Add Product"
+    },
+    "messages": {
+      "noCategories": "No categories found.",
+      "categoryNotFound": "Category not found.",
+      "noProducts": "No products found.",
+      "productNotFound": "Product not found."
+    },
+    "navTabs": {
+      "products": "Products",
+      "categories": "Categories",
+      "users": "Users"
+    }
+  },
+  "footer": {
+    "copyright": {
+      "brand": "Etry",
+      "copyright": "Copyright",
+      "rights": "All Rights Reserved"
+    },
+    "description": "We transform memories into fragrance, leaving an unforgettable mark on your presence. Your premier destination for the finest, carefully selected Western and Eastern perfumes.",
+    "links": {
+      "delivery": "Delivery Details",
+      "support": "Customer Support",
+      "terms": "Terms & Conditions"
+    },
+    "sections": {
+      "customerSupport": "Customer Support",
+      "quickLinks": "Quick Links"
+    }
+  },
+  "homePage": {
+    "hero": {
+      "btn-about": "About Us",
+      "btn-shop": "Shop Now",
+      "subtitle": "From bold notes that command attention to soft aromas that whisper elegance find the scent that speaks your identity.",
+      "title": "Choose your signature perfume and let every moment become a memorable experience"
+    },
+    "features": {
+      "title": "Our Features",
+      "subtitle": "Why are our perfumes different?",
+      "description": "Enjoy a luxurious fragrance experience built on quality, longevity, and attention to detail.",
+      "card": {
+        "description": "made with high-grade essential oils that elevate the aroma profile and ensure a smooth, long-lasting experience.",
+        "title": "High-quality essential oils"
+      }
+    },
+    "ads": {
+      "action": "Try it now!",
+      "description": "A distinctive collection of high-quality perfumes that last all day. Choose your signature scent and make a lasting impression wherever you go.",
+      "title": "Discover your favorite fragrance now!"
+    },
+    "categories": {
+      "card": {
+        "both": "Both",
+        "men": "Him",
+        "text": "for",
+        "women": "Her"
+      },
+      "subtitle": "Browse through the perfumes that suit you",
+      "title": "Shop By Categories"
+    },
+    "shop": {
+      "subtitle": "Discover a diverse range of distinctive perfumes to suit all tastes, \nwith high quality and affordable prices for everyone.",
+      "title": "Shop the best perfumes"
+    },
+    "trend": {
+      "subtitle": "Discover all that's new in the world of perfumes",
+      "title": "Explore Trend Perfumes"
+    }
+  },
+  "shopPage": {
+    "title": "Shop By Your Needs",
+    "subtitle": "Browse through the perfumes that suit you",
+    "filter-items": {
+      "filter-btn": "Filter Options",
+      "all": "All",
+      "reset": "Reset Selection",
+      "categories": {
+        "title": "Categories"
+      },
+      "trends": {
+        "title": "Trends",
+        "new-trends": "New Trends"
+      },
+      "price": {
+        "title": "Price",
+        "from": "From",
+        "to": "To",
+        "under": "Under",
+        "over": "Over",
+        "apply-price": "Apply Price"
+      },
+      "rate": {
+        "title": "Rate",
+        "fourUp": "4 stars & up",
+        "threeUp": "3 stars & up",
+        "twoUp": "2 stars & up",
+        "oneUp": "1 star & up",
+        "up": "Up"
+      }
+    }
+  },
+  "cartPage": {
+    "title": "Shopping Cart",
+    "emptyTitle": "Your cart is empty",
+    "emptyDescription": "It looks like you haven't added anything to your cart yet. Let's change that and find some amazing products for you!",
+    "discoverBtn": "Discover Products"
+  },
+  "checkoutPage": {
+    "title": "Checkout",
+    "contactInfo": "Contact Information",
+    "shippingAddress": "Shipping Address",
+    "paymentMethods": "Payment Methods",
+    "cashOnDelivery": "Cash on Delivery",
+    "creditCard": "Credit Card",
+    "paypal": "PayPal",
+    "success": {
+      "title": "Thank You for Your Trust!",
+      "description": "Your order has been received successfully. We are now carefully packaging your favorite fragrance to be delivered to you.",
+      "orderNumberLabel": "Your Order Number",
+      "emailNotice": "A confirmation email with shipping details will be sent to you shortly.",
+      "actions": {
+        "continueShopping": "Continue Shopping",
+        "trackOrder": "Track My Order"
+      }
+    }
+  },
+  "wishlistPage": {
+    "title": "Your Favourite Products"
+  },
+  "aboutPage": {
+    "title": "About Us",
+    "story": {
+      "title": "Our Story",
+      "description": "We create carefully crafted perfumes using high-quality ingredients to deliver a refined and lasting experience. Our focus is on simplicity, quality, and attention to detail in every product."
+    },
+    "offer": {
+      "title": "What we offer",
+      "description": "A curated collection of fragrances made with premium oils and a focus on long-lasting performance."
+    },
+    "cards": {
+      "vision": {
+        "title": "Our Vision",
+        "description": "To build a trusted brand that offers elegant fragrances designed for everyday confidence."
+      },
+      "goal": {
+        "title": "Our Goal",
+        "description": "To provide high-quality perfumes that balance character, longevity, and comfort."
+      },
+      "challenges": {
+        "title": "Key Challenges",
+        "description": "Maintaining consistent quality while meeting different tastes and preferences."
+      }
+    }
+  },
+  "profilePage": {
+    "title": "Your Profile"
+  },
+  "notFoundPage": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist",
+    "back": "Back to Home"
+  },
+  "forms": {
+    "labels": {
+      "name": "Full Name",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "title": "Title",
+      "slug": "Slug",
+      "email": "Email",
+      "address": "Address",
+      "country": "Country",
+      "state": "State",
+      "city": "City",
+      "zipCode": "Zip Code",
+      "price": "Price",
+      "discount": "Discount",
+      "maxQuantity": "Max Quantity",
+      "description": "Description",
+      "stock": "Stock",
+      "categories": "Categories",
+      "couponCode": "Coupon Code",
+      "couponDiscount": "Coupon Discount",
+      "size": "Size",
+      "sizeLabel": "Size",
+      "order": "Order",
+      "phone": "Phone Number",
+      "remember": "Remember me",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmNewPassword": "Confirm New Password"
+    },
+    "placeholders": {
+      "preferEnglish": "Preferably in english",
+      "search": "Discover the best distinctive perfumes..."
+    },
+    "validations": {
+      "name": {
+        "required": "Name is required."
+      },
+      "firstName": {
+        "required": "First name is required."
+      },
+      "lastName": {
+        "required": "Last name is required."
+      },
+      "title": {
+        "required": "Title is required."
+      },
+      "email": {
+        "required": "Email is required.",
+        "invalid": "Invalid email address.",
+        "exists": "Email already exists."
+      },
+      "phone": {
+        "required": "Phone is required.",
+        "invalid": "Invalid phone number.",
+        "countryCode": "Invalid Or Missing country code."
+      },
+      "password": {
+        "required": "Password is required.",
+        "minLength": "Password must be at least 8 characters.",
+        "maxLength": "Password must be at most 20 characters.",
+        "confirmRequired": "Confirm password is required.",
+        "currentPasswordRequired": "Current password is required.",
+        "newPasswordRequired": "New password is required.",
+        "confirmNewPasswordRequired": "Confirm new password is required.",
+        "match": "Passwords do not match."
+      },
+      "code": {
+        "required": "Verification code is required.",
+        "invalid": "Invalid verification code."
+      },
+      "invalidEmailOrPassword": "Invalid email or password.",
+      "image": {
+        "maxSize": "Image size must be less than 5MB.",
+        "invalidType": "Invalid image type.",
+        "required": "Image is required."
+      },
+      "slug": {
+        "required": "Slug is required."
+      },
+
+      "price": {
+        "required": "Price is required."
+      },
+      "stock": {
+        "required": "Stock is required."
+      },
+      "description": {
+        "required": "Description is required."
+      },
+      "category": {
+        "required": "Choose at least one category."
+      },
+      "size": {
+        "required": "Size is required.",
+        "sizeLabelRequired": "Size name is required."
+      },
+      "address": {
+        "required": "Address is required."
+      },
+      "country": {
+        "required": "Country is required."
+      },
+      "state": {
+        "required": "State is required."
+      },
+      "city": {
+        "required": "City is required."
+      },
+      "zipCode": {
+        "required": "Zip code is required."
+      }
+    },
+    "actions": {
+      "save": "Save Changes",
+      "apply": "Apply",
+      "submit": "Submit",
+      "send": "Send",
+      "cancel": "Cancel",
+      "back": "Back",
+      "loading": "Please wait...",
+      "forgotPassword": "Forgot password?",
+      "login": "Login",
+      "register": "Create account",
+      "resetPassword": "Reset Password",
+      "backToLogin": "Back to login",
+      "goToLogin": "Go to login"
+    },
+    "messages": {
+      "loading": "Please wait...",
+      "error": "Something went wrong. Please try again.",
+      "verifyEmailSend": "Email Sent. verify your email.",
+      "resetPasswordSend": "Reset password link sent. Please check your email",
+      "tokenNotFound": "Invalid or missing token.",
+      "tokenExpired": "token expired.",
+      "userNotFound": "user not found.",
+      "successLogin": "Welcome back!",
+      "successRegister": "Account created successfully.",
+      "successVerify": "Your email has been verified successfully.",
+      "successResetPassword": "Password reset successfully. Please login.",
+      "successChangePassword": "Password changed successfully.",
+      "successUpdateProfile": "Profile updated successfully.",
+      "invalidCurrentPassword": "Invalid current password.",
+      "passwordNotSet": "Password not set.",
+      "categoryAdded": "Category added successfully.",
+      "categoryUpdated": "Category updated successfully.",
+      "productAdded": "Product added successfully.",
+      "productUpdated": "Product updated successfully."
+    }
+  },
+  "auth": {
+    "loginPage": {
+      "title": "Login",
+      "description": "Access your account and continue your shopping journey.",
+      "forgot": "Forgot password?",
+      "submit": "Login",
+      "confirmCode": "Confirm the code",
+      "google": "Login with Google"
+    },
+    "registerPage": {
+      "title": "Register",
+      "description": "Create your account and start your journey with us.",
+      "submit": "Create account"
+    },
+    "VerifyPage": {
+      "success": {
+        "title": "Email Verified",
+        "message": "Your email has been verified"
+      },
+      "error": {
+        "title": "Error",
+        "message": "Something went wrong. Please try again"
+      },
+      "action": "Go to login"
+    },
+    "forgotPasswordPage": {
+      "title": "Reset Password",
+      "description": "Enter your email to reset your password.",
+      "submit": "Send",
+      "back": "Back to login"
+    },
+    "resetPasswordPage": {
+      "title": "Reset Password",
+      "description": "Enter your new password.",
+      "submit": "Reset Password",
+      "back": "Back to login"
+    }
+  },
+  "navbar": {
+    "dashboard": "Dashboard"
+  },
+  "shared": {
+    "actions": {
+      "more": "Explore More",
+      "less": "Show Less",
+      "save": "Save",
+      "next": "Next",
+      "previous": "Previous",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "all": "All",
+      "loading": "Please wait...",
+      "checkout": "Proceed to Checkout",
+      "placeOrder": "Place My Order"
+    },
+    "messages": {
+      "loading": "Please wait...",
+      "error": "Something went wrong. Please try again.",
+      "reachedMax": "You have reached the maximum quality.",
+      "reachedStock": "Out of stock.",
+      "addedToCart": "Product added to cart successfully.",
+      "plusToCart": "Quantity increased successfully.",
+      "minusFromCart": "Quantity decreased successfully.",
+      "removedFromCart": "Product removed from cart successfully.",
+      "emptyCart": "Your cart is empty.",
+      "addedToWishlist": "Added to wishlist.",
+      "removedFromWishlist": "Removed from wishlist.",
+      "noResults": "No results found for"
+    },
+    "pages": {
+      "about": "About Us",
+      "dashboard": "Dashboard",
+      "home": "Home",
+      "shop": "Shop",
+      "cart": "Cart",
+      "checkout": "Checkout",
+      "wishlist": "Wishlist",
+      "login": "Login",
+      "register": "Register"
+    },
+    "testimonials": {
+      "card": {
+        "name": "Ahmed Ali",
+        "role": "Client",
+        "say": " made with high-grade essential oils that elevate the aroma profile and ensure a smooth, long-lasting experience."
+      },
+      "description": "Real customer experiences that highlight their journey with our perfumes.",
+      "subtitle": "Confidence grows every day",
+      "title": "Our Testimonials"
+    },
+    "productProps": {
+      "addCartItem": "Add To Cart",
+      "size": "Size",
+      "sizeUnit": "ml",
+      "inStock": "In Stock",
+      "stockOut": "Out of stock",
+      "subtotal": "Subtotal",
+      "viewCart": "View Cart",
+      "countinueShopping": "Continue Shopping"
+    },
+    "orderSummary": {
+      "summary": "Order Summary",
+      "products": "Products",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "paymentSummary": "Payment Summary",
+      "total": "Total"
+    }
+  }
+}

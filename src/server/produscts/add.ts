@@ -1,0 +1,95 @@
+"use server";
+
+import prisma from "@/lib/prisma";
+import { uploadImage } from "@/lib/uploadImage";
+import { generateSlug } from "@/lib/utils";
+import { addProductSchema } from "@/validation/product";
+
+export const actionAddProduct = async (formData: FormData) => {
+  try {
+    const name = formData.get("name") as string;
+    const imageFile = formData.get("image") as File | null;
+    const price = formData.get("price") as string;
+    const discount = formData.get("discount") as string;
+    const stock = formData.get("stock") as string;
+    // const gallery = formData.getAll("gallery");
+    // const isPublished = formData.get("isPublished") === "true";
+    const categories = formData.get("categories");
+    const variants = formData.get("variants");
+    const translations = formData.get("translations") as string;
+    const locale = formData.get("locale") as string;
+
+    const rawData = {
+      name,
+      image: imageFile,
+      price: Number(price),
+      discount: Number(discount),
+      stock: Number(stock),
+      // gallery: gallery.map((image) => JSON.parse(image as string)),
+      // isPublished,
+      // categories: categories.map((category) => JSON.parse(category as string)),
+      categories: JSON.parse(categories as string),
+      variants: JSON.parse(variants as string),
+
+      translations: JSON.parse(translations),
+    };
+
+    const validation = addProductSchema.safeParse(rawData);
+
+    if (!validation.success) {
+      return {
+        success: false,
+        message: validation.error.issues[0].message,
+      };
+    }
+    const categoryIds = validation.data.categories;
+
+    let imageUrl = "";
+    const galleryUrls: string[] = [];
+
+    if (imageFile && imageFile.size > 0) {
+      imageUrl = await uploadImage({
+        file: imageFile,
+        folder: "products",
+        publicId: validation.data.translations[0].title,
+      });
+    }
+
+    if (!imageUrl) return { success: false, message: "messages.error" };
+
+    await prisma.product.create({
+      data: {
+        slug: generateSlug(name),
+        name,
+        price: validation.data.price,
+        discount: validation.data.discount,
+        stock: validation.data.stock,
+        gallery: galleryUrls,
+        // isPublished: validation.data.isPublished,
+        image: imageUrl,
+        translations: {
+          create: {
+            language: locale,
+            title: validation.data.translations[0].title,
+            description: validation.data.translations[0].description,
+            longTitle: validation.data.translations[0].longTitle,
+            longDescription: validation.data.translations[0].longDescription,
+          },
+        },
+        categories: {
+          create: categoryIds?.map((categoryId) => ({
+            categoryId,
+          })),
+        },
+        variants: {
+          create: validation.data.variants,
+        },
+      },
+    });
+
+    return { success: true, message: "messages.productAdded" };
+  } catch (error) {
+    console.log(error);
+    return { success: false, message: "messages.error" };
+  }
+};
