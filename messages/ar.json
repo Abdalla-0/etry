@@ -109,7 +109,7 @@
     "title": "سلة التسوق",
     "emptyTitle": "سلة التسوق الخاصة بك فارغة",
     "emptyDescription": "يبدو أنك لم تضف أي شيء إلى سلتك بعد. لنغير ذلك ونجد بعض المنتجات الرائعة لك!",
-    "discoverBtn": "اكتشف المنتجات"
+    "callToAction": "اكتشف المنتجات"
   },
   "checkoutPage": {
     "title": "تأكيد الطلب",
@@ -131,7 +131,10 @@
     }
   },
   "wishlistPage": {
-    "title": "منتجاتك المفضلة"
+    "title": "منتجاتك المفضلة",
+    "emptyTitle": "قائمتك المفضلة فارغة",
+    "emptyDescription": "يبدو أنك لم تُضِف أي شيء إلى قائمة أمنياتك بعد. دعنا نُغيّر ذلك ونجد لك بعض المنتجات الرائعة!",
+    "callToAction": "اكتشف المنتجات"
   },
   "aboutPage": {
     "title": "معلومات عنا",
@@ -353,7 +356,12 @@
   },
 
   "navbar": {
-    "dashboard": "لوحة التحكم"
+    "dashboard": "لوحة التحكم",
+    "profile": "الملف الشخصي",
+    "orders": "الطلبات",
+    "login": "تسجيل الدخول",
+    "register": "التسجيل",
+    "logout": "تسجيل الخروج"
   },
   "shared": {
     "actions": {
@@ -392,6 +400,14 @@
       "cart": "عربة التسوق",
       "checkout": "الدفع",
       "wishlist": "قائمة الرغبات",
+      "profile": {
+        "main": "الملف الشخصي",
+        "orders": "الطلبات",
+        "analytics": "التحليلات",
+        "address": "العناوين",
+        "settings": "الاعدادات",
+        "logout": "تسجيل الخروج"
+      },
       "login": "تسجيل الدخول",
       "register": "التسجيل"
     },
@@ -413,7 +429,8 @@
       "stockOut": "غير متوفر",
       "subtotal": "الإجمالي",
       "viewCart": "عرض سلة التسوق",
-      "countinueShopping": "متابعة التسوق"
+      "countinueShopping": "متابعة التسوق",
+      "resetCart": "حذف السلة"
     },
     "orderSummary": {
       "summary": "ملخص الطلب",

@@ -1,3 +1,4 @@
+import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -9,14 +10,13 @@ import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
 import { actionLogout } from "@/server/auth";
 import { User2 } from "lucide-react";
-import { Session } from "next-auth";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
-type Props = {
-  user: Session["user"];
-};
-const UserActions = ({ user }: Props) => {
-  const t = useTranslations("shared.pages");
+const UserActions = async () => {
+  const session = await auth();
+  const t = await getTranslations("navbar");
+  const user = session?.user;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -32,13 +32,13 @@ const UserActions = ({ user }: Props) => {
         {user ? (
           <>
             <DropdownMenuItem>
-              <Link href={Routes.LOGIN} className="w-full ar:text-end">
-                Profile
+              <Link href={Routes.PROFILE} className="w-full ar:text-end">
+                {t("profile")}
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Link href={Routes.REGISTER} className="w-full ar:text-end">
-                Orders
+              <Link href={Routes.PROFILE_ORDERS} className="w-full ar:text-end">
+                {t("orders")}
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem>
@@ -46,7 +46,7 @@ const UserActions = ({ user }: Props) => {
                 className="w-full text-start ar:text-end cursor-pointer"
                 onClick={actionLogout}
               >
-                Logout
+                {t("logout")}
               </button>
             </DropdownMenuItem>
           </>

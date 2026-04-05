@@ -1,16 +1,13 @@
-import { auth } from "@/auth";
 import LocaleSwitcher from "@/components/shared/Togglers/LocaleSwitcher";
 import { ModeToggle } from "@/components/shared/Togglers/ModeToggle";
 import { Phone } from "lucide-react";
-import { Session } from "next-auth";
 import MobileMenu from "../MobileMenu";
-import UserActions from "../UserActions";
 import CartHeader from "./CartHeader";
 import SearchHeader from "./SearchHeader";
+import UserActions from "./UserActions";
 import WishlistHeader from "./WishlistHeader";
 
 const Actions = async () => {
-  const session = await auth();
 
   return (
     <div className="flex items-center gap-4">
@@ -22,7 +19,7 @@ const Actions = async () => {
         <SearchHeader />
         <CartHeader />
         <WishlistHeader />
-        <UserActions user={session?.user as Session["user"]} />
+        <UserActions />
       </div>
       <div className="flex items-center gap-4">
         <LocaleSwitcher />

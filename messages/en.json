@@ -109,7 +109,7 @@
     "title": "Shopping Cart",
     "emptyTitle": "Your cart is empty",
     "emptyDescription": "It looks like you haven't added anything to your cart yet. Let's change that and find some amazing products for you!",
-    "discoverBtn": "Discover Products"
+    "callToAction": "Discover Products"
   },
   "checkoutPage": {
     "title": "Checkout",
@@ -131,7 +131,10 @@
     }
   },
   "wishlistPage": {
-    "title": "Your Favourite Products"
+    "title": "Your Favourite Products",
+    "emptyTitle": "Your wishlist is empty",
+    "emptyDescription": "It looks like you haven't added anything to your wishlist yet. Let's change that and find some amazing products for you!",
+    "callToAction": "Discover Products"
   },
   "aboutPage": {
     "title": "About Us",
@@ -158,7 +161,7 @@
       }
     }
   },
-  "profilePage": {
+  "profile": {
     "title": "Your Profile"
   },
   "notFoundPage": {
@@ -357,7 +360,12 @@
     }
   },
   "navbar": {
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "orders": "Orders",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout"
   },
   "shared": {
     "actions": {
@@ -395,6 +403,14 @@
       "cart": "Cart",
       "checkout": "Checkout",
       "wishlist": "Wishlist",
+      "profile": {
+        "main": "Profile",
+        "orders": "Orders",
+        "analytics": "Analytics",
+        "address": "Address",
+        "settings": "Settings",
+        "logout": "Logout"
+      },
       "login": "Login",
       "register": "Register"
     },
@@ -416,7 +432,8 @@
       "stockOut": "Out of stock",
       "subtotal": "Subtotal",
       "viewCart": "View Cart",
-      "countinueShopping": "Continue Shopping"
+      "countinueShopping": "Continue Shopping",
+      "resetCart": "Reset Cart"
     },
     "orderSummary": {
       "summary": "Order Summary",

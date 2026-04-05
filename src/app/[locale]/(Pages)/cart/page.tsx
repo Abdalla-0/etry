@@ -61,7 +61,7 @@ const CartPage = () => {
           type="empty"
           title={t("emptyTitle")}
           description={t("emptyDescription")}
-          actionText={t("discoverBtn")}
+          actionText={t("callToAction")}
         />
       )}
     </>

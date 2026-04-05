@@ -4,12 +4,13 @@
 import LottieHandler from "@/components/application/Feedback/LottieHandler/LottieHandler";
 import ProductListSkeleton from "@/components/application/Feedback/Skeleton/ProductListSkeleton";
 import ProductGridList from "@/components/application/Product/ProductGridList";
-import { Button } from "@/components/ui/button";
+import BreadcrumbComponent from "@/components/shared/BreadcrumbComponent";
+import SectionHeader from "@/components/shared/Text/SectionHeader";
 import { Routes } from "@/constants/enums";
-import { Link } from "@/i18n/navigation";
 import { TProduct } from "@/lib/types";
 import { actionGetWishlistProducts } from "@/server/wishlist/get";
 import { useAppSelector } from "@/store/hooks";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 type Props = {
@@ -17,20 +18,25 @@ type Props = {
   pageNumber: number;
 };
 
-const WishlistProducts = ({ locale, pageNumber }: Props) => {
+const WishlistContent = ({ locale, pageNumber }: Props) => {
+  // data from store
   const { items } = useAppSelector((state) => state.wishlist);
   const [products, setProducts] = useState<TProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  //pagination
   const LIMIT = 4;
-
   const productIds = Object.keys(items);
-
   const totalPages = Math.ceil(productIds.length / LIMIT);
-
   const startIndex = (pageNumber - 1) * LIMIT;
   const endIndex = startIndex + LIMIT;
   const idsToShow = productIds.slice(startIndex, endIndex);
 
+  //translations
+  const t = useTranslations("wishlistPage");
+  const tShared = useTranslations("shared");
+
+  //fetch wishlist items
   useEffect(() => {
     const fetchWishlist = async () => {
       if (productIds.length === 0) {
@@ -48,43 +54,49 @@ const WishlistProducts = ({ locale, pageNumber }: Props) => {
     fetchWishlist();
   }, [items, locale, pageNumber]);
 
-  if (isLoading) {
-    return (
-      <ProductListSkeleton
-        itemsCount={LIMIT}
-        className="lg:grid-cols-3 xl:grid-cols-4"
-      />
-    );
-  }
-
   return (
     <>
-      {products && products.length > 0 ? (
-        <ProductGridList
-          items={products}
-          pagination={{
-            totalPages: totalPages,
-            currentPage: pageNumber,
-            route: Routes.WISHLIST,
-          }}
-        />
+      {productIds.length > 0 ? (
+        <div className="grid gap-6">
+          <SectionHeader
+            tag="h1"
+            title={t("title")}
+            containerClassName="mx-auto text-center"
+          />
+          <BreadcrumbComponent
+            href={Routes.ROOT}
+            pagePrev={tShared("pages.home")}
+            pageCurrent={tShared("pages.wishlist")}
+          />
+
+          {isLoading ? (
+            <ProductListSkeleton
+              itemsCount={LIMIT}
+              className="lg:grid-cols-3 xl:grid-cols-4"
+            />
+          ) : (
+            <ProductGridList
+              items={products}
+              pagination={{
+                totalPages: totalPages,
+                currentPage: pageNumber,
+                route: Routes.WISHLIST,
+              }}
+            />
+          )}
+        </div>
       ) : (
-        <div className="text-center py-10 col-span-full">
+        !isLoading && (
           <LottieHandler
             type="empty"
-            title={"Your wishlist is empty"}
-            description="No products found in this page."
-            actionText="Discover Products"
+            title={t("emptyTitle")}
+            description={t("emptyDescription")}
+            actionText={t("callToAction")}
           />
-          <Button asChild variant="link">
-            <Link href={Routes.ROOT} className="underline">
-              Back to Home
-            </Link>
-          </Button>
-        </div>
+        )
       )}
     </>
   );
 };
 
-export default WishlistProducts;
+export default WishlistContent;

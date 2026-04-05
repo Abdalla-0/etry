@@ -62,7 +62,7 @@ const CheckoutPage = () => {
           type="empty"
           title={tCart("emptyTitle")}
           description={tCart("emptyDescription")}
-          actionText={tCart("discoverBtn")}
+          actionText={tCart("callToAction")}
         />
       )}
     </>
