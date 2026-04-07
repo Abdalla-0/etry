@@ -1,8 +1,7 @@
 import { auth } from "@/auth";
-import SectionHeader from "@/components/shared/Text/SectionHeader";
 import { CreditCard, RotateCcwKey, UserPen } from "lucide-react";
-import UpdateProfileInfoForm from "./UpdateProfileInfoForm";
 import ChangePasswordForm from "./ChangePasswordForm";
+import UpdateProfileInfoForm from "./UpdateProfileInfoForm";
 
 const ProfileSettingsPage = async () => {
   const session = await auth();
@@ -29,13 +28,6 @@ const ProfileSettingsPage = async () => {
   ];
   return (
     <div className="space-y-6">
-      {/* <SectionHeader
-        title=""
-        description="Manage your account preferences and security settings."
-        titleClassName="text-5xl!"
-        descriptionClassName="text-muted/60 text-sm"
-        containerClassName="gap-2"
-      /> */}
       <div className="grid gap-1">
         <h6>Account Settings</h6>
         <p className="text-muted">Manage your account preferences and security settings.</p>
