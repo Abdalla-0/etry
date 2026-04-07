@@ -161,8 +161,33 @@
       }
     }
   },
-  "profilePage": {
-    "title": "صفحتك الشخصية"
+  "profile": {
+    "profile": {
+      "overview": {
+        "title": "مرحباً بعودتك، {name} 👋",
+        "subtitle": "إليك نظرة عامة على حسابك.",
+        "stats": {
+          "totalOrders": "إجمالي الطلبات",
+          "wishlistItems": "قائمة الرغبات",
+          "activeOrders": "طلبات نشطة"
+        }
+      },
+      "quickActions": {
+        "title": "إجراءات سريعة",
+        "viewOrders": "عرض كل الطلبات",
+        "myWishlist": "قائمة رغباتي",
+        "accountSettings": "إعدادات الحساب",
+        "browseProducts": "تصفح المنتجات"
+      }
+    },
+    "tabs": {
+      "profile": "الملف الشخصي",
+      "orders": "الطلبات",
+      "wishlist": "قائمة الرغبات",
+      "address": "العناوين",
+      "settings": "الاعدادات",
+      "logout": "تسجيل الخروج"
+    }
   },
   "notFoundPage": {
     "title": "صفحة غير موجودة",
@@ -403,7 +428,7 @@
       "profile": {
         "main": "الملف الشخصي",
         "orders": "الطلبات",
-        "analytics": "التحليلات",
+        "wishlist": "قائمة الرغبات",
         "address": "العناوين",
         "settings": "الاعدادات",
         "logout": "تسجيل الخروج"

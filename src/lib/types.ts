@@ -7,6 +7,7 @@ import {
 } from "@/generated/prisma/client";
 
 import { Prisma } from "@/generated/prisma/client";
+import { useTranslations } from "next-intl";
 
 export type TServerActionResponse = { success: boolean; message: string };
 
@@ -64,3 +65,7 @@ export type CartState = {
   cartItems: TCartItem[];
   isLoading: boolean;
 };
+
+export type Ttranslations = ReturnType<typeof useTranslations>;
+
+

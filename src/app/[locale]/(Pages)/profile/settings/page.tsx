@@ -28,14 +28,18 @@ const ProfileSettingsPage = async () => {
     },
   ];
   return (
-    <section className="p-5 md:p-10 bg-accent rounded-xl border shadow-sm">
-      <SectionHeader
-        title="Settings"
+    <div className="space-y-6">
+      {/* <SectionHeader
+        title=""
         description="Manage your account preferences and security settings."
         titleClassName="text-5xl!"
         descriptionClassName="text-muted/60 text-sm"
         containerClassName="gap-2"
-      />
+      /> */}
+      <div className="grid gap-1">
+        <h6>Account Settings</h6>
+        <p className="text-muted">Manage your account preferences and security settings.</p>
+      </div>
       <div className="grid md:grid-cols-2 gap-6">
         {data.map((item, index) => (
           <div
@@ -52,7 +56,7 @@ const ProfileSettingsPage = async () => {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 };
 

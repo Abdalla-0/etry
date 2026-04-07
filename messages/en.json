@@ -162,7 +162,31 @@
     }
   },
   "profile": {
-    "title": "Your Profile"
+    "profile": {
+      "overview": {
+        "title": "Welcome back, {name} 👋",
+        "subtitle": "Here's an overview of your account.",
+        "stats": {
+          "totalOrders": "Total Orders",
+          "wishlistItems": "Wishlist Items",
+          "activeOrders": "Active Orders"
+        }
+      },
+      "quickActions": {
+        "title": "Quick Actions",
+        "viewOrders": "View all orders",
+        "myWishlist": "My wishlist",
+        "accountSettings": "Account settings",
+        "browseProducts": "Browse products"
+      }
+    },
+    "tabs": {
+      "profile": "Profile",
+      "orders": "Orders",
+      "wishlist": "Wishlist",
+      "settings": "Settings",
+      "logout": "Logout"
+    }
   },
   "notFoundPage": {
     "title": "Page not found",
@@ -406,7 +430,7 @@
       "profile": {
         "main": "Profile",
         "orders": "Orders",
-        "analytics": "Analytics",
+        "wishlist": "Wishlist",
         "address": "Address",
         "settings": "Settings",
         "logout": "Logout"
