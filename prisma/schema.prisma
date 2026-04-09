@@ -39,7 +39,7 @@ model User {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  ratings   Rating[]
+  reviews   Review[]
 }
 
 model Account {
@@ -199,11 +199,13 @@ model Product {
   maxQuantity    Int?
   couponCode     String?
   couponDiscount Float?
+  averageRating  Float    @default(0)
+  reviewsCount   Int      @default(0)
 
   translations ProductTranslation[]
   categories   ProductCategory[]
   variants     ProductVariant[]
-  ratings      Rating[]
+  reviews      Review[]
   orderItems   OrderItem[]
   favorites    Favorite[]
 
@@ -255,7 +257,7 @@ model ProductVariant {
   @@unique([productId, sizeLabel])
 }
 
-model Rating {
+model Review {
   id        String  @id @default(cuid())
   rating    Int
   comment   String?

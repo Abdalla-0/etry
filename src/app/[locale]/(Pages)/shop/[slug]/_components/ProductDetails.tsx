@@ -2,13 +2,11 @@
 
 import BtnAddCartItem from "@/components/application/BtnAddCartItem";
 import ProductVarients from "@/components/application/Product/ProductVarients";
-import Rate from "@/components/application/Rate";
+import ProductRate from "@/components/application/ProductRate";
 import { useProduct } from "@/hooks/useProduct";
 import { TProduct } from "@/lib/types";
 import { mapProductToCartItem } from "@/lib/utils";
-import {
-  getItemTotalPriceSelector
-} from "@/store/cart/selectors";
+import { getItemTotalPriceSelector } from "@/store/cart/selectors";
 import { useAppSelector } from "@/store/hooks";
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -33,7 +31,6 @@ const ProductDetails = ({ product }: Props) => {
     getItemTotalPriceSelector(product.id),
   );
 
-
   return (
     <section className="flex flex-col md:flex-row gap-4 md:gap-10">
       <Image
@@ -57,7 +54,10 @@ const ProductDetails = ({ product }: Props) => {
               .map((cat) => cat.category.translations[0]?.title)
               .join(", ")}
           </div>
-          <Rate />
+          <ProductRate
+            rating={product.averageRating}
+            reviewsCount={product.reviewsCount}
+          />
           <div className="flex items-center gap-4">
             <span className={inStock ? "text-[#28D786]" : "text-destructive"}>
               {inStock ? t("inStock") : t("stockOut")}

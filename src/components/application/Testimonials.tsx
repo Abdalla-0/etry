@@ -1,4 +1,4 @@
-import Rate from "@/components/application/Rate";
+import ProductRate from "@/components/application/ProductRate";
 import { SwiperComponent } from "@/components/shared/SwiperComponent";
 import SectionHeader from "@/components/shared/Text/SectionHeader";
 import { cn } from "@/lib/utils";
@@ -31,7 +31,7 @@ const Testimonials = ({ className, titleClassName = "text-5xl" }: Props) => {
                 <span className="absolute -top-8 start-4 size-15 rounded-full bg-primary element-center">
                   <Quote size={36} strokeWidth={0.6} className="text-black" />
                 </span>
-                <Rate />
+                <ProductRate />
                 <p className="text-xl">{t("card.say")}</p>
                 <div className="flex items-center gap-4">
                   <span className="element-center size-20 bg-muted rounded-full">

@@ -136,6 +136,17 @@
     "emptyDescription": "يبدو أنك لم تُضِف أي شيء إلى قائمة أمنياتك بعد. دعنا نُغيّر ذلك ونجد لك بعض المنتجات الرائعة!",
     "callToAction": "اكتشف المنتجات"
   },
+  "productPage": {
+    "description": "الوصف",
+    "reviews": "التقييمات",
+    "viewReviews": "عرض جميع التقييمات",
+    "yourRating": "تقييمك",
+    "writeReview": "كتابة تقييم",
+    "editReview": "عدّل تقييمك",
+    "reviewContent": "محتوى التقييم",
+    "noDescription": "لم يتم العثور على وصف لهذا المنتج حتى الآن.",
+    "noReviews": "لم يتم العثور على أي تقييمات لهذا المنتج حتى الآن."
+  },
   "aboutPage": {
     "title": "معلومات عنا",
     "story": {
@@ -224,11 +235,14 @@
       "confirmPassword": "تأكيد كلمة المرور",
       "currentPassword": "كلمة المرور الحالية",
       "newPassword": "كلمة المرور الجديدة",
-      "confirmNewPassword": "تأكيد كلمة المرور الجديدة"
+      "confirmNewPassword": "تأكيد كلمة المرور الجديدة",
+      "rating": "اختر نجمة واحدة على الأقل",
+      "comment": "اكتب تعليقك هنا"
     },
     "placeholders": {
       "preferEnglish": "يفضل أن يكون باللغة الإنجليزية",
-      "search": "اكتشف أفضل العطور المميزة..."
+      "search": "اكتشف أفضل العطور المميزة...",
+      "comment": "شاركنا تجربتك مع هذا المنتج..."
     },
     "validations": {
       "name": {
@@ -302,6 +316,9 @@
       },
       "zipCode": {
         "required": "الرمز البريدي مطلوب."
+      },
+      "rating": {
+        "required": "اختر نجمة واحدة على الأقل للتقييم."
       }
     },
 
@@ -316,8 +333,11 @@
       "login": "تسجيل الدخول",
       "register": "إنشاء حساب",
       "resetPassword": "إعادة تعيين كلمة المرور",
-      "backToLogin": "Back to login",
-      "goToLogin": "Go to login"
+      "backToLogin": "الرجوع الي تسجيل الدخول",
+      "goToLogin": "الذهاب الي تسجيل الدخول",
+      "addReview": "اضافة تقييم",
+      "updateReview": "تعديل التقييم",
+      "deleteReview": "حذف التقييم"
     },
     "messages": {
       "loading": "انتظر من فضلك...",
@@ -392,6 +412,7 @@
     "actions": {
       "apply": "تطبيق",
       "more": "استكشف المزيد",
+      "readMore": "قراءة المزيد",
       "less": "اظهار اقل",
       "save": "حفظ",
       "delete": "حذف",
@@ -415,7 +436,11 @@
       "emptyCart": "سلة التسوق فارغة.",
       "addedToWishlist": "تمت اضافة المنتج لقائمة الرغبات.",
       "removedFromWishlist": "تم حذف المنتج من قائمة الرغبات.",
-      "noResults": "لا توجد نتائج لـ"
+      "noResults": "لا توجد نتائج لـ",
+      "mustLogin": "يجب عليك تسجيل الدخول لإضافة تقييم.",
+      "reviewAdded": "تمت إضافة المراجعة بنجاح",
+      "reviewUpdated": "تم تحديث المراجعة بنجاح",
+      "reviewDeleted": "تم حذف المراجعة بنجاح"
     },
     "pages": {
       "about": "معلومات عنا",
@@ -464,6 +489,17 @@
       "discount": "الخصم",
       "paymentSummary": "ملخص الدفع",
       "total": "الإجمالي"
+    }
+  },
+  "modals": {
+    "delete": {
+      "title": "تأكيد الحذف",
+      "description": "هل أنت متأكد من رغبتك في حذف هذا {item}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "cancel": "إلغاء",
+      "confirm": "حذف"
+    },
+    "items": {
+      "review": "التقييم"
     }
   }
 }

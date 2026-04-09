@@ -68,4 +68,17 @@ export type CartState = {
 
 export type Ttranslations = ReturnType<typeof useTranslations>;
 
+export type TUserReview = {
+  rating: number;
+  comment: string | null;
+} | null;
 
+export type TProductReview = Prisma.ReviewGetPayload<{
+  include: {
+    user: {
+      select: {
+        name: true;
+      };
+    };
+  };
+}>;

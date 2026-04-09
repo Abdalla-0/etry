@@ -9,8 +9,9 @@ const Categories = async () => {
   const locale = await getLocale();
   const categories = await actionGetCategories(locale, 3);
   const t = await getTranslations("homePage.categories");
+  if (!categories) return null;
   return (
-    <section className="section-margin-lg section-padding bg-card">
+    <section className="section-margin-lg section-padding bg-layer-gradient">
       <div className="container">
         <div>
           <SectionHeader
@@ -20,19 +21,15 @@ const Categories = async () => {
             containerClassName="lg:max-w-full sm:mx-auto"
           />
           <div className="element-center flex-wrap max-sm:flex-col gap-8 lg:gap-x-20">
-            {categories && categories?.length > 0 ? (
-              categories.map((category) => (
-                <CategoryCard
-                  key={category.id}
-                  imageSrc={category.image as string}
-                  text={t("card.text")}
-                  title={category.translations[0]?.title}
-                  slug={category.slug}
-                />
-              ))
-            ) : (
-              <p>No Categories Found</p>
-            )}
+            {categories.map((category) => (
+              <CategoryCard
+                key={category.id}
+                imageSrc={category.image as string}
+                text={t("card.text")}
+                title={category.translations[0]?.title}
+                slug={category.slug}
+              />
+            ))}
           </div>
         </div>
       </div>

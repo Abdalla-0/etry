@@ -1,10 +1,11 @@
+"use client";
 import AddCartItemModal from "@/components/shared/Modals/AddCartItemModal";
 import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
 import { TProduct } from "@/lib/types";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Rate from "../Rate";
+import ProductRate from "../ProductRate";
 import AddWishlistItem from "./AddWishlistItem";
 type Props = {
   product: TProduct;
@@ -31,7 +32,10 @@ const Product = ({ product }: Props) => {
             .map((cat) => cat.category.translations[0]?.title)
             .join(", ")}
         </div>
-        <Rate />
+        <ProductRate
+          rating={product.averageRating}
+          reviewsCount={product.reviewsCount}
+        />
         {product?.stock > 0 || product?.variants?.some((v) => v.stock > 0) ? (
           <p className="text-muted text-sm">{t("inStock")}</p>
         ) : (

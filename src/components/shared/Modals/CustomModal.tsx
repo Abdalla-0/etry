@@ -12,7 +12,7 @@ type Props = {
   setOpen: (open: boolean) => void;
 };
 
-export function GlobalModal({ trigger, children, open, setOpen }: Props) {
+export default function CustomModal({ trigger, children, open, setOpen }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>

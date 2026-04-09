@@ -11,7 +11,7 @@ import { ShoppingBag, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
-import { GlobalModal } from "./GlobalModal";
+import CustomModal from "./CustomModal";
 
 type Props = {
   product: TProduct;
@@ -42,7 +42,7 @@ const AddCartItemModal = ({ product }: Props) => {
     selectedVariant?.id,
   );
   return (
-    <GlobalModal
+    <CustomModal
       open={open}
       setOpen={setOpen}
       trigger={
@@ -87,7 +87,7 @@ const AddCartItemModal = ({ product }: Props) => {
           </Button>
         </div>
       </div>
-    </GlobalModal>
+    </CustomModal>
   );
 };
 

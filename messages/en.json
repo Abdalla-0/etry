@@ -136,6 +136,18 @@
     "emptyDescription": "It looks like you haven't added anything to your wishlist yet. Let's change that and find some amazing products for you!",
     "callToAction": "Discover Products"
   },
+  "productPage": {
+    "description": "Description",
+    "reviews": "Reviews",
+    "viewReviews": "View All Reviews",
+    "yourRating": "Your Rating",
+    "writeReview": "Write a Review",
+    "editReview": "Edit Your Review",
+    "reviewContent": "Review Content",
+    "deleteReviewTitle": "Delete Review",
+    "noDescription": "No Description Found For This Product Yet.",
+    "noReviews": "No Reviews Found For This Product Yet."
+  },
   "aboutPage": {
     "title": "About Us",
     "story": {
@@ -223,11 +235,14 @@
       "confirmPassword": "Confirm Password",
       "currentPassword": "Current Password",
       "newPassword": "New Password",
-      "confirmNewPassword": "Confirm New Password"
+      "confirmNewPassword": "Confirm New Password",
+      "rating": "Select at least one star",
+      "comment": "Your Comment"
     },
     "placeholders": {
       "preferEnglish": "Preferably in english",
-      "search": "Discover the best distinctive perfumes..."
+      "search": "Discover the best distinctive perfumes...",
+      "comment": "Share your experience with this product..."
     },
     "validations": {
       "name": {
@@ -306,6 +321,9 @@
       },
       "zipCode": {
         "required": "Zip code is required."
+      },
+      "rating": {
+        "required": "Select at least one star for rating."
       }
     },
     "actions": {
@@ -321,7 +339,10 @@
       "register": "Create account",
       "resetPassword": "Reset Password",
       "backToLogin": "Back to login",
-      "goToLogin": "Go to login"
+      "goToLogin": "Go to login",
+      "addReview": "Add Review",
+      "updateReview": "Update Review",
+      "deleteReview": "Delete Review"
     },
     "messages": {
       "loading": "Please wait...",
@@ -394,6 +415,7 @@
   "shared": {
     "actions": {
       "more": "Explore More",
+      "readMore": "Read More",
       "less": "Show Less",
       "save": "Save",
       "next": "Next",
@@ -417,7 +439,11 @@
       "emptyCart": "Your cart is empty.",
       "addedToWishlist": "Added to wishlist.",
       "removedFromWishlist": "Removed from wishlist.",
-      "noResults": "No results found for"
+      "noResults": "No results found for",
+      "reviewAdded": "Review Added successfully",
+      "reviewUpdated": "Review Updated successfully",
+      "reviewDeleted": "Review Deleted successfully",
+      "mustLogin": "You must be logged in to add a review."
     },
     "pages": {
       "about": "About Us",
@@ -466,6 +492,17 @@
       "discount": "Discount",
       "paymentSummary": "Payment Summary",
       "total": "Total"
+    }
+  },
+  "modals": {
+    "delete": {
+      "title": "Confirm Deletion",
+      "description": "Are you sure you want to delete this {item}? This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "items": {
+      "review": "Review"
     }
   }
 }
