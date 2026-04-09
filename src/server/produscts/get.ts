@@ -5,7 +5,13 @@ import { IProductFilterOptions } from "@/lib/types";
 
 export const actionGetProducts = async (
   locale: string,
-  { limit, category, priceRange, pageNumber }: IProductFilterOptions = {},
+  {
+    limit,
+    category,
+    priceRange,
+    pageNumber,
+    rating,
+  }: IProductFilterOptions = {},
 ) => {
   try {
     let minPrice = 0;
@@ -21,6 +27,11 @@ export const actionGetProducts = async (
         price: {
           gte: minPrice,
           lte: maxPrice,
+        },
+      }),
+      ...(rating && {
+        averageRating: {
+          gte: Number(rating),
         },
       }),
       ...(category && {
@@ -58,6 +69,7 @@ export const actionGetProducts = async (
           },
           variants: true,
         },
+        orderBy: { createdAt: "desc" },
       }),
       prisma.product.count({ where }),
     ]);

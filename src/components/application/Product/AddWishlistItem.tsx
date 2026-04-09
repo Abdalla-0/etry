@@ -33,7 +33,7 @@ const AddWishlistItem = ({ product }: Props) => {
 
   return (
     <button
-      className="element-center size-10 shadow-sm rounded-full bg-black/50 absolute top-4 end-4 cursor-pointer transition-all z-10"
+      className="element-center size-10 shadow-sm rounded-full bg-black/50 cursor-pointer transition-all"
       onClick={addToWishHandler}
       disabled={isLoading}
     >

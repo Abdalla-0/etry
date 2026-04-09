@@ -5,8 +5,9 @@ import { Link } from "@/i18n/navigation";
 import { IProductFilterOptions, TProduct } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { actionGetProducts } from "@/server/produscts/get";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import ProductCard from "./ProductCard";
+import LottieHandler from "../Feedback/LottieHandler/LottieHandler";
 
 type Props = {
   className?: string;
@@ -26,6 +27,7 @@ const ProductList = async ({
   const locale = await getLocale();
   const { products, totalPages } = await actionGetProducts(locale, options);
   const productsToRender = items ?? products;
+  const t = await getTranslations("shopPage");
   return (
     <>
       <div
@@ -40,13 +42,13 @@ const ProductList = async ({
             <ProductCard key={product.id} product={product} />
           ))
         ) : (
-          <div className="text-center py-10 col-span-full">
-            <p>No products found in this page.</p>
-            <Button asChild variant={"link"}>
-              <Link href={Routes.SHOP} className="underline">
-                Back to first page
-              </Link>
-            </Button>
+          <div className="text-center mt-0 col-span-full">
+            <LottieHandler
+              type="empty"
+              title={t("noProducts")}
+              titleClassName="text-base mb-1"
+              actionText={t("goToShop")}
+            />
           </div>
         )}
       </div>

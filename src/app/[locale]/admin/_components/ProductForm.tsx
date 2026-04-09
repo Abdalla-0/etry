@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import BtnBack from "./BtnBack";
 import CategoriesCheckboxes from "./CategoriesCheckboxes";
 import SizesSelectOptions from "./SizesSelectOptions";
+import TextareaComponent from "@/components/shared/Form/TextareaComponent";
 
 type Props = {
   type: "add" | "update";
@@ -132,10 +133,16 @@ const ProductsForm = ({ type, product, categories }: Props) => {
             name={`translations.${0}.title`}
             label={t("labels.title")}
           />
-          <InputComponent
+          <TextareaComponent
             control={form.control}
             name={`translations.${0}.description`}
             label={t("labels.description")}
+          />
+
+          <TextareaComponent
+            control={form.control}
+            name={`translations.${0}.longDescription`}
+            label={t("labels.longDescription")}
           />
 
           <div className="grid grid-cols-2 gap-6">

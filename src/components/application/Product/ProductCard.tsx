@@ -14,7 +14,9 @@ const Product = ({ product }: Props) => {
   const t = useTranslations("shared.productProps");
   return (
     <div className="relative rounded-2xl overflow-hidden">
-      <AddWishlistItem product={product} />
+      <div className="absolute top-4 end-4 z-10">
+        <AddWishlistItem product={product} />
+      </div>
       <Link
         href={`${Routes.SHOP}/${product.slug}`}
         className="block relative min-w-79.5 min-h-70"
@@ -48,15 +50,18 @@ const Product = ({ product }: Props) => {
                 {product.translations[0]?.title}
               </h3>
             </Link>
-            <div className="flex gap-2">
-              <span className="font-bold text-lg">
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-lg flex items-center gap-1">
+                EGP{" "}
                 {product.discount
                   ? product.price - product.discount
                   : product.price}
               </span>
-              {product.discount && (
-                <del className="text-muted line-through">{product.price}</del>
-              )}
+              {product.discount && product.discount > 0 ? (
+                <del className="text-muted line-through">
+                  EGP{product.price}
+                </del>
+              ) : null}
             </div>
           </div>
           <AddCartItemModal product={product} />

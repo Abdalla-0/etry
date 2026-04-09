@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useRouter } from "@/i18n/navigation";
@@ -33,7 +34,7 @@ const CategoriesList = ({ categories }: Props) => {
   };
 
   return (
-    <div className="grid gap-4">
+    <div className={`grid gap-4 ${isPending ? "opacity-50" : ""}`}>
       <span className="text-xl">{t("categories.title")}</span>
       <RadioGroup
         value={selected ?? ""}
@@ -56,6 +57,16 @@ const CategoriesList = ({ categories }: Props) => {
             </div>
           ))}
       </RadioGroup>
+      {selected && (
+        <Button
+          variant={"ghost"}
+          onClick={() => handleChange("")}
+          className="text-xs underline text-primary w-fit"
+          disabled={isPending}
+        >
+          {t("reset")}
+        </Button>
+      )}
     </div>
   );
 };

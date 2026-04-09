@@ -14,6 +14,7 @@ type Props = {
   searchParams: Promise<{
     category?: string;
     price?: string;
+    rating?: string;
     limit?: string;
     pageNumber?: string;
   }>;
@@ -22,7 +23,7 @@ type Props = {
 const ShopPage = async ({ searchParams }: Props) => {
   const params = await searchParams;
   const queryString = JSON.stringify(params);
-  const { category, price, pageNumber } = params;
+  const { category, price, rating, pageNumber } = params;
 
   //data
   const locale = await getLocale();
@@ -61,6 +62,7 @@ const ShopPage = async ({ searchParams }: Props) => {
                     options={{
                       category,
                       priceRange: price,
+                      rating: Number(rating),
                       limit: 6,
                       pageNumber: Number(pageNumber),
                     }}

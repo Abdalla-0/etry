@@ -103,7 +103,9 @@
         "oneUp": "1 star & up",
         "up": "Up"
       }
-    }
+    },
+    "noProducts": "No products found in this page.",
+    "goToShop": "Back to first page"
   },
   "cartPage": {
     "title": "Shopping Cart",
@@ -222,6 +224,7 @@
       "discount": "Discount",
       "maxQuantity": "Max Quantity",
       "description": "Description",
+      "longDescription": "Long Description",
       "stock": "Stock",
       "categories": "Categories",
       "couponCode": "Coupon Code",

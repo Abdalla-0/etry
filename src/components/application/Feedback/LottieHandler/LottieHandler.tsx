@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useRef } from "react";
 import Lottie, { LottieRefCurrentProps } from "lottie-react";
 import empty from "@/assets/lottieFiles/empty.json";
@@ -28,6 +29,7 @@ type LottieHandlerProps = {
   hasButton?: boolean;
   actionText?: string;
   className?: string;
+  titleClassName?: string;
   speed?: number;
 };
 
@@ -38,6 +40,7 @@ const LottieHandler = ({
   hasButton = true,
   actionText,
   className,
+  titleClassName,
   speed,
 }: LottieHandlerProps) => {
   const lottie = LottieFilesMap[type];
@@ -57,7 +60,7 @@ const LottieHandler = ({
           animationData={lottie}
           className={cn("max-h-screen w-75", className)}
         />
-        <h1 className="h4">{title}</h1>
+        <h1 className={cn("h4", titleClassName)}>{title}</h1>
         {description && (
           <p
             className={`${type === "error" ? "text-destructive" : "text-muted"} text-center`}
