@@ -8,8 +8,12 @@ import {
   Testimonials,
   Trend,
 } from "./_components";
+import { actionGetTestimonilasReviews } from "@/server/reviews/get";
 
-export default function Home() {
+export default async function Home() {
+  
+  const reviews = await actionGetTestimonilasReviews();
+
   return (
     <div>
       <FadeInUp>
@@ -34,7 +38,7 @@ export default function Home() {
       </FadeInUp>
 
       <FadeInUp>
-        <Testimonials />
+        <Testimonials reviews={reviews.data} />
       </FadeInUp>
     </div>
   );

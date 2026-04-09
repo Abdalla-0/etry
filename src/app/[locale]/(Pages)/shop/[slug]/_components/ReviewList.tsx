@@ -29,7 +29,7 @@ const ReviewList = ({ initialReviews, totalCount, productId }: Props) => {
     });
 
     if (result.success) {
-      setReviews((prev) => [...prev, ...result.data]);
+      setReviews((prev) => [...prev, ...(result.data as typeof initialReviews)]);
     }
     setLoading(false);
   };

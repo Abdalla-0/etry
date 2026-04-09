@@ -37,6 +37,39 @@ export async function actionGetProductReviews(
     return { success: true, data: reviews, totalCount };
   } catch (error) {
     console.error("Fetch Reviews Error:", error);
-    return { success: false, message: "shared.messages.error", data: [], totalCount: 0 };
+    return {
+      success: false,
+      message: "shared.messages.error",
+      data: [],
+      totalCount: 0,
+    };
+  }
+}
+
+export async function actionGetTestimonilasReviews(limit: number = 5) {
+  try {
+    const reviews = await prisma.review.findMany({
+      take: limit,
+      orderBy: { rating: "desc" },
+      include: {
+        user: { select: { name: true } },
+        product: {
+          select: {
+            translations: {
+              where: { language: "en" },
+              select: { title: true },
+            },
+          },
+        },
+      },
+    });
+    return { success: true, data: reviews };
+  } catch (error) {
+    console.error("Fetch Reviews Error:", error);
+    return {
+      success: false,
+      message: "shared.messages.error",
+      data: [],
+    };
   }
 }

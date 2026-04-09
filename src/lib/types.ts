@@ -82,3 +82,25 @@ export type TProductReview = Prisma.ReviewGetPayload<{
     };
   };
 }>;
+
+export type TTestiomnialsReviews = Prisma.ReviewGetPayload<{
+  include: {
+    user: {
+      select: {
+        name: true;
+      };
+    };
+    product: {
+      select: {
+        translations: {
+          where: {
+            language: string;
+          };
+          select: {
+            title?: true;
+          };
+        };
+      };
+    };
+  };
+}>;

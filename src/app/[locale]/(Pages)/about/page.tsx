@@ -1,22 +1,24 @@
 import BreadcrumbComponent from "@/components/shared/BreadcrumbComponent";
 import SectionHeader from "@/components/shared/Text/SectionHeader";
 import { Routes } from "@/constants/enums";
-import { useTranslations } from "next-intl";
+ import { getTranslations } from "next-intl/server";
 import Testimonials from "@/components/application/Testimonials";
 import FadeInUp from "@/components/application/Animation/FadeInUp";
+import { actionGetTestimonilasReviews } from "@/server/reviews/get";
 
-const AboutPage = () => {
-  const t = useTranslations("aboutPage");
-  const tShared = useTranslations("shared");
+const AboutPage = async () => {
+  const t = await getTranslations();
+
+  const reviews = await actionGetTestimonilasReviews();
   const cards = [
     {
-      title: t("cards.vision.title"),
-      description: t("cards.vision.description"),
+      title: t("aboutPage.cards.vision.title"),
+      description: t("aboutPage.cards.vision.description"),
     },
-    { title: t("cards.goal.title"), description: t("cards.goal.description") },
+    { title: t("aboutPage.cards.goal.title"), description: t("aboutPage.cards.goal.description") },
     {
-      title: t("cards.challenges.title"),
-      description: t("cards.challenges.description"),
+      title: t("aboutPage.cards.challenges.title"),
+      description: t("aboutPage.cards.challenges.description"),
     },
   ];
   return (
@@ -26,19 +28,19 @@ const AboutPage = () => {
           <div className="grid gap-6">
             <SectionHeader
               tag="h1"
-              title={t("title")}
+              title={t("aboutPage.title")}
               containerClassName="mx-auto text-center"
             />
             <BreadcrumbComponent
               href={Routes.ROOT}
-              pagePrev={tShared("pages.home")}
-              pageCurrent={tShared("pages.about")}
+              pagePrev={t("shared.pages.home")}
+              pageCurrent={t("shared.pages.about")}
             />
             <div>
               <section>
                 <SectionHeader
-                  title={t("story.title")}
-                  description={t("story.description")}
+                  title={t("aboutPage.story.title")}
+                  description={t("aboutPage.story.description")}
                   titleClassName="text-5xl!"
                 />
               </section>
@@ -57,15 +59,15 @@ const AboutPage = () => {
               </section>
               <section>
                 <SectionHeader
-                  title={t("offer.title")}
-                  description={t("offer.description")}
+                  title={t("aboutPage.offer.title")}
+                  description={t("aboutPage.offer.description")}
                   titleClassName="text-5xl!"
                 />
               </section>
             </div>
           </div>
         </div>
-        <Testimonials className="mt-8!" titleClassName="text-5xl!" />
+        <Testimonials className="mt-8!" titleClassName="text-5xl!" reviews={reviews.data} />
       </div>
     </FadeInUp>
   );

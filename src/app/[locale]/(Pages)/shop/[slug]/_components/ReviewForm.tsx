@@ -3,7 +3,7 @@
 import { ConfirmModal } from "@/components/shared/Modals/ConfirmModal";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { TReviewInitialData } from "@/lib/types";
+import { TUserReview } from "@/lib/types";
 import { actionDeleteReview } from "@/server/reviews/delete";
 import { actionReviewHandler } from "@/server/reviews/upsert";
 import { reviewSchema, TReview } from "@/validation/review";
@@ -16,7 +16,7 @@ import { toast } from "sonner";
 import AddRating from "./AddRating";
 
 type Props = {
-  review?: TReviewInitialData;
+  review?: TUserReview;
   productId: string;
   productSlug: string;
   type: "add" | "update";
