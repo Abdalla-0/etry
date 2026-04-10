@@ -15,25 +15,25 @@ const UserDropdown = ({ user }: { user: Session["user"] | null }) => {
     <>
       {user ? (
         <>
-          <DropdownMenuItem onClick={() => router.push(Routes.PROFILE)}>
+          <DropdownMenuItem onClick={() => router.push(Routes.PROFILE)} className="w-full ar:justify-end">
             {t("profile")}
           </DropdownMenuItem>
 
-          <DropdownMenuItem onClick={() => router.push(Routes.PROFILE_ORDERS)}>
+          <DropdownMenuItem onClick={() => router.push(Routes.PROFILE_ORDERS)} className="ar:justify-end">
             {t("orders")}
           </DropdownMenuItem>
 
-          <DropdownMenuItem onClick={actionLogout}>
+          <DropdownMenuItem onClick={actionLogout} className="w-full ar:justify-end">
             {t("logout")}
           </DropdownMenuItem>
         </>
       ) : (
         <>
-          <DropdownMenuItem onClick={() => router.push(Routes.LOGIN)}>
+          <DropdownMenuItem onClick={() => router.push(Routes.LOGIN)} className="w-full ar:justify-end">
             {t("login")}
           </DropdownMenuItem>
 
-          <DropdownMenuItem onClick={() => router.push(Routes.REGISTER)}>
+          <DropdownMenuItem onClick={() => router.push(Routes.REGISTER)} className="w-full ar:justify-end">
             {t("register")}
           </DropdownMenuItem>
         </>

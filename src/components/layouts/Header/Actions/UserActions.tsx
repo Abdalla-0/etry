@@ -3,15 +3,13 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { User2 } from "lucide-react";
-import { getTranslations } from "next-intl/server";
 import UserDropdown from "./UserDropdown";
 
 const UserActions = async () => {
   const session = await auth();
-  const t = await getTranslations("navbar");
   const user = session?.user || null;
 
   return (
