@@ -20,7 +20,7 @@ export type TProductCategory = ProductCategory & {
   category: TCategory;
 };
 
-export type TProduct = Prisma.ProductGetPayload<{
+type PrismaProduct = Prisma.ProductGetPayload<{
   include: {
     translations: true;
     categories: {
@@ -36,6 +36,10 @@ export type TProduct = Prisma.ProductGetPayload<{
   };
 }>;
 
+// 2. إضافة الخاصية الإضافية (isLiked) للنوع
+export type TProduct = PrismaProduct & {
+  isLiked?: boolean;
+};
 export interface IProductFilterOptions {
   limit?: number;
   pageNumber?: number;

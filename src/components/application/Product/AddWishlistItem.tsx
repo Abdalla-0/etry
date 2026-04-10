@@ -1,43 +1,44 @@
 "use client";
 import { TProduct } from "@/lib/types";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { toggleWishlistItem } from "@/store/wishlist/wishlistSlice";
+import { actionToggleUserWishlist } from "@/server/wishlist/toggle";
 import { Heart, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
 type Props = {
   product: TProduct;
+  initialIsLiked: boolean;
 };
-const AddWishlistItem = ({ product }: Props) => {
-  const dispatch = useAppDispatch();
-  const [isLoading, setIsLoading] = useState(false);
+const AddWishlistItem = ({ product, initialIsLiked }: Props) => {
+  const [isLiked, setIsLiked] = useState(initialIsLiked);
+  const [isPending, startTransition] = useTransition();
   const t = useTranslations("shared.messages");
 
-  const items = useAppSelector((state) => state.wishlist.items);
-
-  const isLiked = !!items[product.id];
-  const addToWishHandler = (e: React.MouseEvent) => {
-    setIsLoading(true);
-    e.stopPropagation();
-    dispatch(toggleWishlistItem(product.id));
-    setIsLoading(false);
-
-    if (!isLiked) {
-      toast.success(t("addedToWishlist"));
-    } else {
-      toast.info(t("removedFromWishlist"));
-    }
+  const handleClick = () => {
+    startTransition(async () => {
+      try {
+        const res = await actionToggleUserWishlist(product.id);
+        if (res.success) {
+          setIsLiked(res.isLiked ?? false);
+          toast.success(t(res.message));
+        } else {
+          toast.error(t(res.message));
+        }
+      } catch (error) {
+        console.log(error);
+        toast.error(t("error"));
+      }
+    });
   };
 
   return (
     <button
       className="element-center size-10 shadow-sm rounded-full bg-black/50 cursor-pointer transition-all"
-      onClick={addToWishHandler}
-      disabled={isLoading}
+      onClick={handleClick}
+      disabled={isPending}
     >
-      {isLoading ? (
+      {isPending ? (
         <Loader2 className="text-primary animate-spin" />
       ) : (
         <Heart

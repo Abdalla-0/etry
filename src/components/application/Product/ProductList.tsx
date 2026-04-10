@@ -1,13 +1,10 @@
 import PaginationComponent from "@/components/shared/PaginationComponent";
-import { Button } from "@/components/ui/button";
-import { Routes } from "@/constants/enums";
-import { Link } from "@/i18n/navigation";
 import { IProductFilterOptions, TProduct } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { actionGetProducts } from "@/server/produscts/get";
 import { getLocale, getTranslations } from "next-intl/server";
-import ProductCard from "./ProductCard";
 import LottieHandler from "../Feedback/LottieHandler/LottieHandler";
+import ProductCard from "./ProductCard";
 
 type Props = {
   className?: string;

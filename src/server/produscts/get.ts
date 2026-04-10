@@ -1,4 +1,5 @@
 "use server";
+import { auth } from "@/auth";
 import { Prisma } from "@/generated/prisma/client";
 import prisma from "@/lib/prisma";
 import { IProductFilterOptions } from "@/lib/types";
@@ -14,6 +15,8 @@ export const actionGetProducts = async (
   }: IProductFilterOptions = {},
 ) => {
   try {
+    const session = await auth();
+    const userId = session?.user?.id;
     let minPrice = 0;
     let maxPrice = 1000000;
     if (priceRange) {
@@ -67,14 +70,19 @@ export const actionGetProducts = async (
               },
             },
           },
+          wishlist: userId ? { where: { userId } } : false,
           variants: true,
         },
-        orderBy: { createdAt: "desc" },
+        // orderBy: { createdAt: "desc" },
       }),
       prisma.product.count({ where }),
     ]);
+    const productsWithLike = products.map((product) => ({
+      ...product,
+      isLiked: !!product.wishlist?.length, // لو المصفوفة فيها سجل يبقى true
+    }));
     return {
-      products,
+      products: productsWithLike,
       totalCount,
       totalPages: limit ? Math.ceil(totalCount / limit) : 1,
     };
@@ -134,7 +142,7 @@ export async function getSearchProducts(locale: string, query: string) {
 
 export const actionGetSingleProduct = async (slug: string, locale: string) => {
   try {
-    const products = await prisma.product.findUnique({
+    const product = await prisma.product.findUnique({
       where: { slug },
       include: {
         translations: {
@@ -154,7 +162,7 @@ export const actionGetSingleProduct = async (slug: string, locale: string) => {
         variants: true,
       },
     });
-    return products;
+    return product;
   } catch (error) {
     console.log(error);
   }

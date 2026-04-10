@@ -11,7 +11,6 @@ import {
 } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 import cart from "./cart/cartSlice";
-import wishlist from "./wishlist/wishlistSlice";
 
 const rootPersistConfig = {
   key: "root",
@@ -21,7 +20,6 @@ const rootPersistConfig = {
 
 const rootReducers = combineReducers({
   cart,
-  wishlist,
 });
 
 const persistedReducer = persistReducer(rootPersistConfig, rootReducers);

@@ -35,7 +35,7 @@ model User {
   Addresses     Address[]
   orders        Order[]
   sessions      Session[]
-  favorites     Favorite[]
+  wishlist      Wishlist[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -207,7 +207,7 @@ model Product {
   variants     ProductVariant[]
   reviews      Review[]
   orderItems   OrderItem[]
-  favorites    Favorite[]
+  wishlist     Wishlist[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -332,10 +332,10 @@ model CategoryTranslation {
 // }
 
 // ==========================
-// Favorite Model
+// Wishlist Model
 // ==========================
 
-model Favorite {
+model Wishlist {
   id        String @id @default(cuid())
   userId    String
   productId String

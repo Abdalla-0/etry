@@ -1,19 +1,23 @@
 "use server";
 
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 
-export async function actionGetWishlistProducts(
+// server/wishlist/get.ts
+export async function actionGetUserWishlist(
   locale: string,
-  productIds: string[],
+  pageNumber: number = 1,
+  limit: number = 4,
 ) {
-  try {
-    if (!productIds || productIds.length === 0) return [];
+  const session = await auth();
+  if (!session?.user) return { products: [], totalPages: 0 };
 
-    const products = await prisma.product.findMany({
+  const skip = (pageNumber - 1) * limit;
+
+  const [products, totalCount] = await Promise.all([
+    prisma.product.findMany({
       where: {
-        id: {
-          in: productIds,
-        },
+        wishlist: { some: { userId: session.user.id } },
       },
       include: {
         translations: { where: { language: locale } },
@@ -26,11 +30,29 @@ export async function actionGetWishlistProducts(
         },
         variants: true,
       },
-    });
+      skip: skip,
+      take: limit,
+    }),
+    prisma.wishlist.count({ where: { userId: session.user.id } }),
+  ]);
 
-    return products;
+  const productsWithLike = products.map((p) => ({ ...p, isLiked: true }));
+
+  return {
+    products: productsWithLike,
+    totalPages: Math.ceil(totalCount / limit),
+    totalCount,
+  };
+}
+
+export async function actionGetWishlistCount(userId: string) {
+  try {
+    const wishlistCount = await prisma.wishlist.count({
+      where: { userId },
+    });
+    return wishlistCount;
   } catch (error) {
-    console.error("Error fetching wishlist products:", error);
-    return [];
+    console.error("Error fetching wishlist count:", error);
+    return 0;
   }
 }

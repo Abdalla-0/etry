@@ -15,7 +15,10 @@ const Product = ({ product }: Props) => {
   return (
     <div className="relative rounded-2xl overflow-hidden">
       <div className="absolute top-4 end-4 z-10">
-        <AddWishlistItem product={product} />
+        <AddWishlistItem
+          product={product}
+          initialIsLiked={product.isLiked ?? false}
+        />
       </div>
       <Link
         href={`${Routes.SHOP}/${product.slug}`}

@@ -56,7 +56,15 @@ const ShopPage = async ({ searchParams }: Props) => {
                 <RateList />
               </Sidebar>
               <div className="md:pt-6 flex-5 space-y-4">
-                <Suspense key={queryString} fallback={<ProductListSkeleton />}>
+                <Suspense
+                  key={queryString}
+                  fallback={
+                    <ProductListSkeleton
+                      itemsCount={4}
+                      className="sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6"
+                    />
+                  }
+                >
                   <ProductList
                     className="sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6"
                     options={{

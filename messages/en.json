@@ -446,7 +446,9 @@
       "reviewAdded": "Review Added successfully",
       "reviewUpdated": "Review Updated successfully",
       "reviewDeleted": "Review Deleted successfully",
-      "mustLogin": "You must be logged in to add a review."
+      "haveToLogin": "You must log in to perform this action.",
+      "unauthorized": "You are not authorized to perform this action.",
+      "productNotFound": "Product not found."
     },
     "pages": {
       "about": "About Us",

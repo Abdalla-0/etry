@@ -6,9 +6,13 @@ import CartHeader from "./CartHeader";
 import SearchHeader from "./SearchHeader";
 import UserActions from "./UserActions";
 import WishlistHeader from "./WishlistHeader";
+import { auth } from "@/auth";
+import { actionGetWishlistCount } from "@/server/wishlist/get";
 
 const Actions = async () => {
-
+  const session = await auth();
+  const userId = session?.user?.id;
+  const wishlistCount = userId ? await actionGetWishlistCount(userId) : 0;
   return (
     <div className="flex items-center gap-4">
       <div className="hidden sm:flex items-center gap-4">
@@ -18,7 +22,7 @@ const Actions = async () => {
         </div>
         <SearchHeader />
         <CartHeader />
-        <WishlistHeader />
+        <WishlistHeader wishlistCount={wishlistCount} />
         <UserActions />
       </div>
       <div className="flex items-center gap-4">
