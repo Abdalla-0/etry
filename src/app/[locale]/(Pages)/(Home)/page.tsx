@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import FadeInUp from "@/components/application/Animation/FadeInUp";
 import {
   Ads,
@@ -11,7 +12,6 @@ import {
 import { actionGetTestimonilasReviews } from "@/server/reviews/get";
 
 export default async function Home() {
-  
   const reviews = await actionGetTestimonilasReviews();
 
   return (

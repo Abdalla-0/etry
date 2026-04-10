@@ -62,7 +62,10 @@ const ProductDetails = ({ product }: Props) => {
             <span className={inStock ? "text-[#28D786]" : "text-destructive"}>
               {inStock ? t("inStock") : t("stockOut")}
             </span>
-            <AddWishlistItem product={product} />
+            <AddWishlistItem
+              product={product}
+              initialIsLiked={product.isLiked ?? false}
+            />
           </div>
 
           <ProductVarients

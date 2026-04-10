@@ -49,7 +49,7 @@ const ProductList = async ({
           </div>
         )}
       </div>
-      {paination && totalPages > 1 && (
+      {paination && totalPages && totalPages > 1 && (
         <PaginationComponent
           pagesCount={Array.from({ length: totalPages }, (_, i) => i + 1)}
           pageNumber={options?.pageNumber || 1}

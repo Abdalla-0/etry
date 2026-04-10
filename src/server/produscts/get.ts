@@ -88,7 +88,7 @@ export const actionGetProducts = async (
     };
   } catch (error) {
     console.log(error);
-    throw new Error("messages.wrong");
+    return { success: false, message: "messages.error" };
   }
 };
 
