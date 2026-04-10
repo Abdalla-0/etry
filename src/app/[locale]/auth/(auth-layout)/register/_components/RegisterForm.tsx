@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import SocialProviders from "../../_components/SocialProviders";
 
 const RegisterForm = () => {
-  const t = useTranslations("auth");
+  const t = useTranslations("forms");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const form = useForm({
@@ -48,30 +48,30 @@ const RegisterForm = () => {
         <InputComponent
           control={form.control}
           name="name"
-          label={t("fields.name.label")}
+          label={t("labels.name")}
         />
         <InputComponent
           control={form.control}
           name="email"
-          label={t("fields.email.label")}
+          label={t("labels.email")}
           type="email"
         />
         <InputComponent
           control={form.control}
           name="phone"
-          label={t("fields.phone.label")}
+          label={t("labels.phone")}
           type="tel"
         />
         <InputComponent
           control={form.control}
           name="password"
-          label={t("fields.password.label")}
+          label={t("labels.password")}
           type="password"
         />
         <InputComponent
           control={form.control}
           name="confirmPassword"
-          label={t("fields.confirmPassword.label")}
+          label={t("labels.confirmPassword")}
           type="password"
         />
         <Button
@@ -80,7 +80,7 @@ const RegisterForm = () => {
           className="mt-6 text-xl font-medium"
           disabled={isPending}
         >
-          {isPending ? t("messages.loading") : t("registerPage.submit")}
+          {isPending ? t("messages.loading") : t("actions.submit")}
         </Button>
         <SocialProviders />
       </form>
