@@ -79,7 +79,7 @@ export const actionGetProducts = async (
     ]);
     const productsWithLike = products.map((product) => ({
       ...product,
-      isLiked: !!product.wishlist?.length, // لو المصفوفة فيها سجل يبقى true
+      isLiked: !!product.wishlist?.length, // check if the product is in the wishlist
     }));
     return {
       products: productsWithLike,

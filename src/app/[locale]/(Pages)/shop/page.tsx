@@ -24,6 +24,13 @@ const ShopPage = async ({ searchParams }: Props) => {
   const params = await searchParams;
   const queryString = JSON.stringify(params);
   const { category, price, rating, pageNumber } = params;
+  const filters = {
+    category,
+    priceRange: price,
+    rating: Number(rating),
+    limit: 6,
+    pageNumber: Number(pageNumber),
+  };
 
   //data
   const locale = await getLocale();
@@ -60,20 +67,14 @@ const ShopPage = async ({ searchParams }: Props) => {
                   key={queryString}
                   fallback={
                     <ProductListSkeleton
-                      itemsCount={4}
+                      itemsCount={6}
                       className="sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6"
                     />
                   }
                 >
                   <ProductList
                     className="sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6"
-                    options={{
-                      category,
-                      priceRange: price,
-                      rating: Number(rating),
-                      limit: 6,
-                      pageNumber: Number(pageNumber),
-                    }}
+                    filters={filters}
                     paination
                     route={Routes.SHOP}
                   />

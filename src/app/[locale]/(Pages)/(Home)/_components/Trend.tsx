@@ -1,9 +1,13 @@
-import ProductList from "@/components/application/Product/ProductList";
+import ProductGridList from "@/components/application/Product/ProductGridList";
 import SectionHeader from "@/components/shared/Text/SectionHeader";
 import { Routes } from "@/constants/enums";
+import { TProduct } from "@/lib/types";
 import { useTranslations } from "next-intl";
 
-const Trend = () => {
+type Props = {
+  products: TProduct[];
+};
+const Trend = ({ products }: Props) => {
   const t = useTranslations("homePage.trend");
   return (
     <section className="section-margin-lg">
@@ -15,11 +19,7 @@ const Trend = () => {
             action={true}
             actionLink={Routes.SHOP}
           />
-          <ProductList
-            className="lg:grid-cols-3"
-            options={{ category: "trend", limit: 4 }}
-            route={Routes.SHOP}
-          />
+          <ProductGridList items={products} />
         </div>
       </div>
     </section>

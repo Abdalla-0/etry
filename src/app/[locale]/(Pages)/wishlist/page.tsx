@@ -65,7 +65,7 @@ const WhishlistPage = async ({ searchParams }: Props) => {
                 pagePrev={tShared("pages.home")}
                 pageCurrent={tShared("pages.wishlist")}
               />
-              <Suspense fallback={<ProductListSkeleton />}>
+              <Suspense fallback={<ProductListSkeleton itemsCount={4}/>}>
                 <ProductGridList
                   items={products}
                   pagination={{

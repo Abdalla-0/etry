@@ -1,9 +1,12 @@
-import ProductList from "@/components/application/Product/ProductList";
+import ProductGridList from "@/components/application/Product/ProductGridList";
 import SectionHeader from "@/components/shared/Text/SectionHeader";
-import { Routes } from "@/constants/enums";
+import { TProduct } from "@/lib/types";
 import { useTranslations } from "next-intl";
 
-const Shop = () => {
+type Props = {
+  products: TProduct[];
+};
+const Shop = ({ products }: Props) => {
   const t = useTranslations("homePage.shop");
   return (
     <section className="section-margin-lg">
@@ -14,7 +17,7 @@ const Shop = () => {
             subtitle={t("subtitle")}
             action={true}
           />
-          <ProductList options={{ limit: 4 }} route={Routes.SHOP} />
+          <ProductGridList items={products} />
         </div>
       </div>
     </section>

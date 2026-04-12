@@ -10,8 +10,18 @@ import {
   Trend,
 } from "./_components";
 import { actionGetTestimonilasReviews } from "@/server/reviews/get";
+import { actionGetProducts } from "@/server/produscts/get";
+import { getLocale } from "next-intl/server";
 
 export default async function Home() {
+  const locale = await getLocale();
+
+  const { products: trenProducts } = await actionGetProducts(locale, {
+    limit: 4,
+    category: "trend",
+  });
+
+  const { products } = await actionGetProducts(locale, { limit: 4 });
   const reviews = await actionGetTestimonilasReviews();
 
   return (
@@ -25,21 +35,26 @@ export default async function Home() {
       <FadeInUp>
         <Categories />
       </FadeInUp>
-      <FadeInUp>
-        <Trend />
-      </FadeInUp>
+      {trenProducts && trenProducts.length > 0 ? (
+        <FadeInUp>
+          <Trend products={trenProducts} />
+        </FadeInUp>
+      ) : null}
 
       <FadeInUp>
         <Ads />
       </FadeInUp>
 
-      <FadeInUp>
-        <Shop />
-      </FadeInUp>
-
-      <FadeInUp>
-        <Testimonials reviews={reviews.data} />
-      </FadeInUp>
+      {products && products.length > 0 ? (
+        <FadeInUp>
+          <Shop products={products} />
+        </FadeInUp>
+      ) : null}
+      {reviews.data && reviews.data.length > 0 ? (
+        <FadeInUp>
+          <Testimonials reviews={reviews.data} />
+        </FadeInUp>
+      ) : null}
     </div>
   );
 }
