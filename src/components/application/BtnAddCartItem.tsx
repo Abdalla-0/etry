@@ -14,6 +14,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 type Props = {
   product: TCartItem;
+  inStock?: boolean;
   page?: string;
 };
 const BtnAddCartItem = ({ product, page }: Props) => {
@@ -73,7 +74,10 @@ const BtnAddCartItem = ({ product, page }: Props) => {
       {
         // add to cart button fro product page
         itemQuantity === 0 && page !== "cart" ? (
-          <Button onClick={addCartItemHandler}>
+          <Button
+            onClick={addCartItemHandler}
+            disabled={stock === 0 || isLoading}
+          >
             <ShoppingBag className={"mb-1"} />
             {t("addCartItem")}
           </Button>

@@ -44,9 +44,17 @@
       "title": "Our Features",
       "subtitle": "Why are our perfumes different?",
       "description": "Enjoy a luxurious fragrance experience built on quality, longevity, and attention to detail.",
-      "card": {
-        "description": "made with high-grade essential oils that elevate the aroma profile and ensure a smooth, long-lasting experience.",
-        "title": "High-quality essential oils"
+      "card-1": {
+        "title": "Professional Maceration",
+        "description": "We age our fragrances for specific periods to ensure perfect blending of ingredients, providing deeper longevity and stronger projection."
+      },
+      "card-2": {
+        "title": "High-quality essential oils",
+        "description": "made with high-grade essential oils that elevate the aroma profile and ensure a smooth, long-lasting experience."
+      },
+      "card-3": {
+        "title": "Long-lasting stability",
+        "description": "We guarantee exceptional diffusion and high-level longevity, so your fragrance will stay with you all day and leave an unforgettable impression."
       }
     },
     "ads": {

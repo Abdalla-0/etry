@@ -38,11 +38,11 @@ const ProductsForm = ({ type, product, categories }: Props) => {
       type === "add" ? addProductSchema : updateProductSchema,
     ),
     defaultValues: {
-      image: product?.image ?? null,
+      image: product?.image ?? "",
       name: product?.name ?? "",
       price: product?.price ?? 0,
       discount: product?.discount ?? 0,
-      maxQuantity: product?.maxQuantity ?? null,
+      maxQuantity: product?.maxQuantity ?? "",
       stock: product?.stock ?? 0,
       couponCode: product?.couponCode ?? "",
       couponDiscount: product?.couponDiscount ?? "",
@@ -59,8 +59,8 @@ const ProductsForm = ({ type, product, categories }: Props) => {
       // gallery: product?.gallery ?? [],
       // isPublished: product?.isPublished ?? false,
       translations: product?.translations?.map((tr) => ({
-        title: tr.title,
-        description: tr.description,
+        title: tr.title ?? "",
+        description: tr.description ?? "",
         longTitle: tr.longTitle ?? "",
         longDescription: tr.longDescription ?? "",
       })) ?? [

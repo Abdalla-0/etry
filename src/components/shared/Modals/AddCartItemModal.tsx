@@ -27,7 +27,6 @@ const AddCartItemModal = ({ product }: Props) => {
     finalPrice,
     currentPrice,
     inStock,
-    // cartItemPayload,
   } = useProduct(product);
 
   const currentProductToAddToCart = {
@@ -57,7 +56,7 @@ const AddCartItemModal = ({ product }: Props) => {
           alt="Product Image"
           width={200}
           height={200}
-          className="object-contain col-auto rounded-lg border border-primary border-dashed"
+          className="object-cover col-auto rounded-lg border border-primary border-dashed size-60"
         />
         <h1 className="h5">{product.translations[0].title}</h1>
         <p className="text-sm">{product.translations[0].description}</p>
@@ -70,9 +69,9 @@ const AddCartItemModal = ({ product }: Props) => {
         <div className="flex justify-between items-center mt-4 text-sm max-sm:w-full">
           <div className="flex items-center gap-2 min-w-40">
             <span>EGP {finalPrice}</span>
-            {product.discount && product.discount > 0 && (
-              <del className="line-through text-muted">EGP {currentPrice}</del>
-            )}
+            {product.discount && product.discount > 0 ? (
+              <del className="text-muted line-through">EGP{currentPrice}</del>
+            ) : null}
           </div>
           <BtnAddCartItem product={cartItem} />
         </div>
