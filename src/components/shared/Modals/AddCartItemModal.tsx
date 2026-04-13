@@ -77,7 +77,7 @@ const AddCartItemModal = ({ product }: Props) => {
         </div>
         <div className="grid grid-cols-2 gap-2 mt-4 border-t border-muted/20 pt-4 w-full">
           <Button asChild variant={"outline"}>
-            <Link href={Routes.CART} target="_blank">
+            <Link href={Routes.CART}>
               {t("viewCart")} <ShoppingBag />
             </Link>
           </Button>

@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import slugify from "slugify";
 import crypto from "crypto";
+import slugify from "slugify";
+import { twMerge } from "tailwind-merge";
 import { TCartItem, TProduct } from "./types";
 
 export function cn(...inputs: ClassValue[]) {

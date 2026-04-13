@@ -31,7 +31,7 @@ const Product = ({ product }: Props) => {
           className="object-cover"
         />
       </Link>
-      <div className="grid gap-2 p-4 bg-card">
+      <div className="grid gap-2 p-4 bg-layer-gradient">
         <div className="text-muted line-clamp-1">
           {product?.categories
             .map((cat) => cat.category.translations[0]?.title)

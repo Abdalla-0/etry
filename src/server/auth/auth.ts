@@ -1,8 +1,6 @@
 "use server";
 import { signIn, signOut } from "@/auth";
-import {
-  generateVerificationToken
-} from "@/lib/generateToken";
+import { generateVerificationToken } from "@/lib/generateToken";
 import { sendVerificationEmail } from "@/lib/mail";
 import prisma from "@/lib/prisma";
 import { TServerActionResponse } from "@/lib/types";
@@ -41,16 +39,23 @@ export const actionLogin = async (
       return { success: true, message: "messages.verifyEmailSend" };
     }
 
-    await signIn("credentials", {
+    const result = await signIn("credentials", {
       email,
       password,
       redirect: false,
     });
+
+    if (!result || result.error) {
+      return { success: false, message: "validations.invalidEmailOrPassword" };
+    }
   } catch (error) {
     if (error instanceof AuthError) {
       switch (error.type) {
         case "CredentialsSignin":
-          return { success: false, message: "validations.invalidEmailOrPassword" };
+          return {
+            success: false,
+            message: "validations.invalidEmailOrPassword",
+          };
         default:
           return { success: false, message: "messages.error" };
       }

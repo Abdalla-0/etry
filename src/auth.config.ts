@@ -17,6 +17,13 @@ export default {
           if (validation.success) {
             const user = await prisma.user.findUnique({
               where: { email: data.email },
+              select: {
+                id: true,
+                email: true,
+                password: true,
+                role: true,
+                phone: true,
+              },
             });
 
             if (!user || !user.password) return null;

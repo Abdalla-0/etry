@@ -3,11 +3,14 @@ import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { Routes } from "@/constants/enums";
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 
 const SocialProviders = () => {
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl") || "/";
   const t = useTranslations("auth");
   const socialLoginHandler = (provider: "google") => {
-    signIn(provider, { redirectTo: Routes.PROFILE });
+    signIn(provider, { redirectTo: callbackUrl || Routes.PROFILE });
   };
   return (
     <>

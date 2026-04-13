@@ -1,10 +1,17 @@
+import { auth } from "@/auth";
 import NavTabs from "./_components/NavTabs";
+import { redirect } from "@/i18n/navigation";
+import { Routes } from "@/constants/enums";
+import { getLocale } from "next-intl/server";
 
 const AdminDashboardLayout = async ({
   children,
 }: {
   children: React.ReactNode;
 }) => {
+  const session = await auth();
+  const locale = await getLocale();
+  if (session?.user?.role !== "ADMIN") redirect({ href: Routes.ROOT, locale });
   return (
     <div className="section-margin">
       <div className="container max-w-250">

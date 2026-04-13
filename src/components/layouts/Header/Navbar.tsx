@@ -11,6 +11,7 @@ const Navbar = () => {
   const pathname = usePathname();
   const session = useSession();
   const isAdminRoute = pathname.startsWith(Routes.ADMIN);
+  
   return (
     <ul className="hidden md:flex gap-6">
       {NavItems.map((item) => {
@@ -30,7 +31,7 @@ const Navbar = () => {
           </li>
         );
       })}
-      {session.data?.user.role === UserRole.ADMIN && (
+      {session.data?.user?.role === UserRole.ADMIN && (
         <li>
           <Link
             href={Routes.ADMIN_PRODUCTS}

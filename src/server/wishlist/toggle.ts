@@ -8,9 +8,10 @@ export async function actionToggleUserWishlist(productId: string) {
   try {
     // Check if the user is authenticated
     const session = await auth();
-    if (!session?.user) return { success: false, message: "haveToLogin" };
 
-    const userId = session.user.id;
+    const userId = session?.user?.id;
+
+    if (!userId) return { success: false, message: "haveToLogin" };
 
     // Check if the product exists
     const product = await prisma.product.findUnique({

@@ -1,15 +1,12 @@
 import { NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
-import { Routes } from "./constants/enums";
-import authConfig from "./auth.config";
-import NextAuth from "next-auth";
-
-export const { auth } = NextAuth(authConfig);
+import { Routes, UserRole } from "./constants/enums";
+import { auth } from "@/auth";
 
 const intlMiddleware = createMiddleware(routing);
 
-const protectedRoutes = ["/profile", "/checkout", "/cart"];
+const protectedRoutes = ["/profile", "/checkout", "/cart", "/wishlist"];
 
 export default auth(async function middleware(req) {
   const { pathname } = req.nextUrl;
@@ -25,8 +22,13 @@ export default auth(async function middleware(req) {
 
   const isAuthPage = pathnameWithoutLocale.startsWith("/auth");
 
-  if (isAuthPage && isUserLoggedIn)
-    return NextResponse.redirect(new URL(Routes.PROFILE, req.nextUrl));
+  if (isAuthPage && isUserLoggedIn) {
+    const callbackUrl = req.nextUrl.searchParams.get("callbackUrl");
+
+    return NextResponse.redirect(
+      new URL(callbackUrl || Routes.PROFILE, req.nextUrl),
+    );
+  }
 
   const isProtectedRoute = protectedRoutes.some((route) =>
     pathnameWithoutLocale.startsWith(route),
@@ -34,7 +36,24 @@ export default auth(async function middleware(req) {
 
   if (isProtectedRoute && !isUserLoggedIn) {
     const loginUrl = new URL(Routes.LOGIN, req.nextUrl);
+    loginUrl.searchParams.set("callbackUrl", req.nextUrl.pathname);
     return NextResponse.redirect(loginUrl);
+  }
+
+  const isAdminPage = pathnameWithoutLocale.startsWith("/admin");
+
+  if (isAdminPage) {
+    if (!isUserLoggedIn) {
+      const loginUrl = new URL(Routes.LOGIN, req.url);
+
+      loginUrl.searchParams.set("callbackUrl", pathname);
+
+      return NextResponse.redirect(loginUrl);
+    }
+
+    if (req.auth?.user?.role !== UserRole.ADMIN) {
+      return NextResponse.redirect(new URL(Routes.ROOT, req.url));
+    }
   }
 
   return intlMiddleware(req);

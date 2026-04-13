@@ -13,7 +13,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import SocialProviders from "../../_components/SocialProviders";
 
-const LoginForm = () => {
+const LoginForm = ({ callbackUrl }: { callbackUrl: string }) => {
   const t = useTranslations("forms");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -33,7 +33,9 @@ const LoginForm = () => {
       if (res.success) {
         form.reset();
         toast.success(t(res.message));
-        router.push(Routes.PROFILE);
+        const isValidCallback =
+          callbackUrl.startsWith("/") && !callbackUrl.startsWith("//");
+        router.push(isValidCallback ? callbackUrl : Routes.PROFILE);
         router.refresh();
       } else {
         toast.error(t(res.message));
