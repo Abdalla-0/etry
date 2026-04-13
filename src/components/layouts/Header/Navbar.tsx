@@ -13,7 +13,7 @@ const Navbar = () => {
   const isAdminRoute = pathname.startsWith(Routes.ADMIN);
   
   return (
-    <ul className="hidden md:flex gap-6">
+    <ul className="hidden lg:flex gap-6">
       {NavItems.map((item) => {
         const isActive = pathname === item.href;
         return (

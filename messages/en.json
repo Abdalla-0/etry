@@ -79,6 +79,11 @@
     "trend": {
       "subtitle": "Discover all that's new in the world of perfumes",
       "title": "Explore Trend Perfumes"
+    },
+    "contact": {
+      "title": "Contact Us",
+      "subtitle": "We're here to help",
+      "description": "Have a question about an order or our perfumes? Send us a message and we'll get back to you."
     }
   },
   "shopPage": {
@@ -183,6 +188,13 @@
       }
     }
   },
+  "contactPage": {
+    "title": "Contact Us",
+    "subtitle": "We would love to hear from you",
+    "description": "Ask about orders, products, or partnerships. Fill out the form and our team will respond as soon as possible.",
+    "formTitle": "Send a message",
+    "formDescription": "All fields are required. We store your message securely and never share it with third parties."
+  },
   "profile": {
     "profile": {
       "overview": {
@@ -248,12 +260,14 @@
       "newPassword": "New Password",
       "confirmNewPassword": "Confirm New Password",
       "rating": "Select at least one star",
-      "comment": "Your Comment"
+      "comment": "Your Comment",
+      "message": "Message"
     },
     "placeholders": {
       "preferEnglish": "Preferably in english",
       "search": "Discover the best distinctive perfumes...",
-      "comment": "Share your experience with this product..."
+      "comment": "Share your experience with this product...",
+      "contactMessage": "How can we help you?"
     },
     "validations": {
       "name": {
@@ -335,6 +349,11 @@
       },
       "rating": {
         "required": "Select at least one star for rating."
+      },
+      "message": {
+        "required": "Message is required.",
+        "min": "Please write at least 10 characters.",
+        "max": "Message is too long."
       }
     },
     "actions": {
@@ -374,7 +393,8 @@
       "categoryAdded": "Category added successfully.",
       "categoryUpdated": "Category updated successfully.",
       "productAdded": "Product added successfully.",
-      "productUpdated": "Product updated successfully."
+      "productUpdated": "Product updated successfully.",
+      "contactSent": "Your message has been received. We will get back to you soon."
     }
   },
   "auth": {
@@ -466,6 +486,7 @@
       "cart": "Cart",
       "checkout": "Checkout",
       "wishlist": "Wishlist",
+      "contact": "Contact",
       "profile": {
         "main": "Profile",
         "orders": "Orders",

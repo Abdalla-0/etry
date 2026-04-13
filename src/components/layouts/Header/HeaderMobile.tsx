@@ -12,8 +12,8 @@ const HeaderMobile = async () => {
     <header className="sm:hidden fixed bottom-0 left-0 w-full p-4 bg-card shadow-t-lg z-20 mt-13 md:mt-0">
       <div className="flex items-center justify-between gap-4">
         <CartHeader />
-        <SearchHeader />
         <WishlistHeader wishlistCount={wishlistCount} />
+        <SearchHeader />
         <UserActions />
       </div>
     </header>

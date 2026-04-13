@@ -345,3 +345,24 @@ model Wishlist {
 
   @@unique([userId, productId])
 }
+
+// ==========================
+// Contact (public inquiries)
+// ==========================
+enum MessageStatus {
+  NEW
+  READ
+  REPLIED
+}
+
+model Contact {
+  id        String        @id @default(uuid())
+  name      String
+  email     String
+  message   String        @db.Text
+  status    MessageStatus @default(NEW)
+  isRead    Boolean       @default(false)
+  createdAt DateTime      @default(now())
+
+  @@index([createdAt])
+}

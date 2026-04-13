@@ -4,8 +4,7 @@ import { getLocale } from "next-intl/server";
 
 const AddProductPage = async () => {
   const locale = await getLocale();
-  const categories = await actionGetCategories(locale, 4);
-  // const sizes = await actionGetCategories(locale, 4);
+  const categories = await actionGetCategories(locale);
   return (
     <div className="space-y-5">
       <h1 className="text-center">Add Product</h1>

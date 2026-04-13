@@ -1,5 +1,5 @@
 "use client";
-import { InputComponent } from "@/components/shared/Form";
+import { InputComponent } from "@/components/shared/FormComponents";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { actionChangePassword } from "@/server/profile/change-password";

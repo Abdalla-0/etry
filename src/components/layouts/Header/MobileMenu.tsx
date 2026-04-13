@@ -6,7 +6,7 @@ import SideMenu from "./SideMenu";
 const MobileMenu = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
         <ChartNoAxesGantt
           className={

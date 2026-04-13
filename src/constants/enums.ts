@@ -13,6 +13,7 @@ export enum Routes {
   ROOT = "/",
   SHOP = "/shop",
   ABOUT = "/about",
+  CONTACT = "/contact",
   WISHLIST = "/wishlist",
   CART = "/cart",
   CHECKOUT = "/checkout",

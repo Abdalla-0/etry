@@ -1,6 +1,6 @@
 "use client";
-import { InputComponent } from "@/components/shared/Form";
-import RadioGroupComponent from "@/components/shared/Form/RadioGroupComponent";
+import { InputComponent } from "@/components/shared/FormComponents";
+import RadioGroupComponent from "@/components/shared/FormComponents/RadioGroupComponent";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { useRouter } from "@/i18n/navigation";

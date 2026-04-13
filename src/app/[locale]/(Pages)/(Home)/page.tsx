@@ -12,6 +12,7 @@ import {
 import { actionGetTestimonilasReviews } from "@/server/reviews/get";
 import { actionGetProducts } from "@/server/produscts/get";
 import { getLocale } from "next-intl/server";
+import ContactUs from "./_components/ContactUs";
 
 export default async function Home() {
   const locale = await getLocale();
@@ -55,6 +56,10 @@ export default async function Home() {
           <Testimonials reviews={reviews.data} />
         </FadeInUp>
       ) : null}
+      
+      <FadeInUp>
+        <ContactUs />
+      </FadeInUp>
     </div>
   );
 }

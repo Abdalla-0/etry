@@ -26,7 +26,7 @@ const Hero = () => {
               </Button>
             </div>
           </div>
-          <div className="order-first md:order-0 p-4">
+          <div className="order-first md:order-0 p-4 overflow-hidden">
             <Image
               src={HeroImg}
               alt="Hero Image"

@@ -27,7 +27,7 @@ const Footer = () => {
     },
   ];
   return (
-    <footer className="section-margin-lg p-4 lg:pt-10 bg-card">
+    <footer className="section-margin-lg p-4 lg:pt-10 bg-layer-gradient">
       <div className="container">
         <div className="grid gap-6">
           <div className="grid md:grid-cols-3 gap-10">

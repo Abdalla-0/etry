@@ -1,6 +1,6 @@
 "use client";
-import { InputComponent } from "@/components/shared/Form";
-import UploadImage from "@/components/shared/Form/UploadImage";
+import { InputComponent } from "@/components/shared/FormComponents";
+import UploadImage from "@/components/shared/FormComponents/UploadImage";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { TCategory, TProduct } from "@/lib/types";
@@ -19,7 +19,7 @@ import { toast } from "sonner";
 import BtnBack from "./BtnBack";
 import CategoriesCheckboxes from "./CategoriesCheckboxes";
 import SizesSelectOptions from "./SizesSelectOptions";
-import TextareaComponent from "@/components/shared/Form/TextareaComponent";
+import TextareaComponent from "@/components/shared/FormComponents/TextareaComponent";
 
 type Props = {
   type: "add" | "update";
