@@ -57,6 +57,7 @@
 
   /* cuustom-properties  */
   --shadow-t-lg: 0 -0.125rem 0.5rem 0 hsl(0 0% 0% / 0.05), 0 4px 6px -1px hsl(0 0% 0% / 0.05);
+  --gradient: linear-gradient(to bottom right, var(--background), var(--card), var(--background));
 }
 
 .dark {
@@ -110,6 +111,7 @@
 
   /* cuustom-properties  */
   --shadow-t-lg: 0 0.25rem 1rem 0 hsl(0 0% 0% / 0.20), 0 4px 6px -1px hsl(0 0% 0% / 0.20);
+  --gradient: linear-gradient(to bottom right, var(--background), var(--card), var(--background));
 }
 
 @theme inline {
@@ -170,6 +172,7 @@
 
   /* custom properties  */
   --shadow-t-lg: var(--shadow-t-lg);
+  --background-image-gradient: var(--gradient);
 }
 
 body {

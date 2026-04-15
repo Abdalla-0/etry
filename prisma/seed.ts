@@ -41,7 +41,7 @@ async function clearSeedData() {
   //   });
 
   // Remove dependent rows first (DB FKs may not CASCADE on product delete).
-  
+
   await prisma.orderItem.deleteMany({});
   await prisma.wishlist.deleteMany({});
   await prisma.review.deleteMany({});
@@ -49,8 +49,6 @@ async function clearSeedData() {
   await prisma.productCategory.deleteMany({});
   await prisma.productTranslation.deleteMany({});
   await prisma.product.deleteMany({});
-
-  // Remove Categories
   await prisma.category.deleteMany({});
 }
 
@@ -435,6 +433,119 @@ async function seedProducts(catMap: CatMap) {
     });
   }
 }
+async function seedReviews() {
+  const SEED_USERS = [
+    { name: "أحمد علي", email: "ahmed@example.com" },
+    { name: "Sarah Johnson", email: "sarah@example.com" },
+    { name: "محمد محمود", email: "mohamed@example.com" },
+    { name: "Elena Rodriguez", email: "elena@example.com" },
+    { name: "عمر خالد", email: "omar@example.com" },
+    { name: "Jessica Smith", email: "jess@example.com" },
+  ];
+
+  const REVIEWS_POOL = [
+    {
+      rating: 5,
+      comment: "عطر مذهل، الثبات يدوم لأكثر من 12 ساعة وفوحانه ممتاز جداً.",
+      date: "2023-06-01",
+    },
+    {
+      rating: 5,
+      comment:
+        "Authentic scent, fast shipping, and great packaging. Highly recommended!",
+      date: "2023-07-02",
+    },
+    {
+      rating: 4,
+      comment: "رائحة جميلة جداً وفخمة، لكن السعر مرتفع قليلاً مقارنة بالحجم.",
+      date: "2024-08-03",
+    },
+    {
+      rating: 5,
+      comment:
+        "The best oriental fragrance I've ever used. Perfect for winter nights.",
+      date: "2025-02-04",
+    },
+    {
+      rating: 3,
+      comment:
+        "الرائحة جيدة لكن الثبات لم يكن كما توقعت، ربما يحتاج لظروف جوية معينة.",
+      date: "2026-03-05",
+    },
+    {
+      rating: 5,
+      comment: "I get compliments every time I wear this! A masterpiece.",
+      date: "2026-04-06",
+    },
+  ];
+  // 1. إنشاء/التأكد من وجود الـ 6 مستخدمين
+  const userIds: string[] = [];
+  for (const u of SEED_USERS) {
+    const user = await prisma.user.upsert({
+      where: { email: u.email },
+      update: {},
+      create: {
+        email: u.email,
+        name: u.name,
+      },
+    });
+    userIds.push(user.id);
+  }
+
+  // 2. جلب المنتجات الموجودة
+  const products = await prisma.product.findMany();
+
+  if (products.length === 0) {
+    console.log("No products found. Please seed products first.");
+    return;
+  }
+
+  for (const product of products) {
+    console.log(`Adding 6 reviews for product: ${product.slug}`);
+
+    for (let i = 0; i < userIds.length; i++) {
+      const reviewData = REVIEWS_POOL[i]; // كل مستخدم بياخد تقييم مختلف من المصفوفة
+
+      await prisma.review.upsert({
+        where: {
+          userId_productId: {
+            userId: userIds[i],
+            productId: product.id,
+          },
+        },
+        update: {
+          rating: reviewData.rating,
+          comment: reviewData.comment,
+          createdAt: new Date(reviewData.date),
+        },
+        create: {
+          rating: reviewData.rating,
+          comment: reviewData.comment,
+          createdAt: new Date(reviewData.date),
+          userId: userIds[i],
+          productId: product.id,
+        },
+      });
+    }
+
+    // 3. حساب التقييمات وتحديث المنتج
+    const stats = await prisma.review.aggregate({
+      where: { productId: product.id },
+      _avg: { rating: true },
+      _count: { rating: true },
+    });
+
+    await prisma.product.update({
+      where: { id: product.id },
+      data: {
+        // استخدم Math.round لو عايز أرقام صحيحة زي الأكشن بتاعك
+        // أو سيبها Float لو عايز دقة أكتر (مثلاً 4.5 نجمة)
+        averageRating: Math.round(stats._avg.rating ?? 0),
+        reviewsCount: stats._count.rating,
+      },
+    });
+  }
+}
 
 // async function seedBlog() {
 //   const blogCats = [
@@ -698,8 +809,8 @@ async function seedProducts(catMap: CatMap) {
 // }
 
 async function main() {
-  console.log("Clearing previous seed data (seed-* slugs)...");
-  await clearSeedData();
+  // console.log("Clearing previous seed data (seed-* slugs)...");
+  // await clearSeedData();
 
   console.log("Seeding 5 shop categories...");
   const catMap = await seedCategories();
@@ -709,6 +820,9 @@ async function main() {
 
   //   console.log("Seeding blog (4 categories + 10 posts)...");
   //   await seedBlog();
+
+  console.log("Seeding Reviews...");
+  await seedReviews();
 
   console.log("Seed completed.");
 }

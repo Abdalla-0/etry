@@ -32,8 +32,8 @@ const ProductDetails = ({ product }: Props) => {
   );
 
   return (
-    <section className="flex flex-col md:flex-row gap-4 md:gap-10">
-      <div className="relative max-h-125 h-125 w-1/3 rounded-lg overflow-hidden">
+    <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 lg:gap-10">
+      <div className="xl:col-span-2 max-h-125 h-125 relative rounded-lg overflow-hidden">
         <Image
           src={product?.image}
           alt="Product Image"
@@ -41,7 +41,7 @@ const ProductDetails = ({ product }: Props) => {
           className="object-cover"
         />
       </div>
-      <div className="flex flex-col gap-4 flex-1">
+      <div className="xl:col-span-3 flex flex-col gap-4">
         <div>
           <h1 className="text-3xl">{product.translations[0].title}</h1>
           <p className="text-muted-foreground">
@@ -87,8 +87,7 @@ const ProductDetails = ({ product }: Props) => {
             ) : null}
           </div>
 
-            <BtnAddCartItem product={cartItem} />
-
+          <BtnAddCartItem product={cartItem} />
         </div>
 
         <hr />

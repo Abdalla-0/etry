@@ -34,20 +34,20 @@ const Testimonials = ({
               reviews.map((item, index) => (
                 <div
                   key={index}
-                  className="relative flex flex-col gap-6 card-dashed bg-card mt-8 pt-12!"
+                  className="relative flex flex-col gap-6 card-dashed bg-gradient mt-8 pt-12!"
                 >
                   <span className="absolute -top-8 start-4 size-15 rounded-full bg-primary element-center">
                     <Quote size={36} strokeWidth={0.6} className="text-black" />
                   </span>
                   <ProductRate rating={item.rating} />
-                  <p className="line-clamp-7 text-xl">{item.comment}</p>
+                  <p className="line-clamp-7 text-xl min-h-18">{item.comment}</p>
                   <div className="flex items-center gap-4">
                     <span className="element-center size-20 bg-muted rounded-full">
                       <User2 size={40} />
                     </span>
-                    <div>
+                    <div className="flex-1">
                       <span>{item.user.name}</span>
-                      <p className="text-muted">
+                      <p className="text-muted line-clamp-1">
                         {item.product.translations[0]?.title}
                       </p>
                     </div>

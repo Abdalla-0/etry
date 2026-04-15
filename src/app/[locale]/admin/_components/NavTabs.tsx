@@ -65,7 +65,7 @@ const NavTabs = ({ unreadCount }: { unreadCount: number }) => {
               <div className="relative">
                 <item.icon className="size-5" />
                 {item.value === "messages" && unreadCount > 0 && (
-                  <span className="absolute bottom-2 end-2 bg-destructive text-gray-100 text-xs size-5 element-center rounded-full">
+                  <span className="absolute bottom-2.5 end-2.5 bg-destructive text-gray-100 text-xs size-5 element-center rounded-full">
                     {unreadCount}
                   </span>
                 )}

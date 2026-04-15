@@ -16,7 +16,7 @@ export default function AuthLayout({
   const t = useTranslations("shared.pages");
   return (
     <div className="container section-margin">
-      <div className="mx-auto max-w-200 py-10 px-4 md:px-10 rounded-2xl md:rounded-3xl bg-card">
+      <div className="mx-auto max-w-200 py-10 px-4 md:px-10 rounded-2xl md:rounded-3xl bg-gradient">
         <Tabs value={activeTab}>
           <TabsList className="w-full p-4">
             <TabsTrigger value="login" className="p-0">

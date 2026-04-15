@@ -86,6 +86,7 @@ const ContactMessagesTable = ({
           setActiveRow(null);
           toast.success(t(result.message));
           router.refresh();
+          setOpenModal(false);
         } else {
           toast.error(t(result?.message || "shared.messages.error"));
         }

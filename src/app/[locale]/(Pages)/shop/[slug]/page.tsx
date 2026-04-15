@@ -20,7 +20,7 @@ const ProductPage = async ({ params }: Props) => {
 
   const result = await actionGetProductReviews(product.id, {
     skip: 0,
-    take: 2,
+    take: 5,
   });
   const reviews = result.success ? result.data : [];
 
