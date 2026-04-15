@@ -2,7 +2,8 @@ import { clsx, type ClassValue } from "clsx";
 import crypto from "crypto";
 import slugify from "slugify";
 import { twMerge } from "tailwind-merge";
-import { TCartItem, TProduct } from "./types";
+import { PaginationParams, TCartItem, TProduct } from "./types";
+import { DEFAULT_LIMIT } from "@/constants/variables";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -44,3 +45,21 @@ export const mapProductToCartItem = (
     maxQuantity: product.maxQuantity || 0,
   };
 };
+
+
+export function getPaginationQuery(params: PaginationParams) {
+  const limit = Number(params.limit) || DEFAULT_LIMIT;
+  const page = Math.max(1, Number(params.pageNumber) || 1);
+  const skip = (page - 1) * limit;
+  const search = params.search?.trim() || "";
+
+  return { limit, page, skip, search };
+}
+
+
+export class AuthRequired extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AuthRequired";
+  }
+}

@@ -17,3 +17,6 @@ export const ACCEPTED_IMAGE_TYPES = [
 ];
 
 export const APP_NAME = "Etry";
+
+
+export const DEFAULT_LIMIT = 4;

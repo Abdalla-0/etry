@@ -108,3 +108,19 @@ export type TTestiomnialsReviews = Prisma.ReviewGetPayload<{
     };
   };
 }>;
+
+
+export interface PaginationParams {
+  pageNumber?: number | string;
+  limit?: number | string;
+  search?: string;
+}
+
+export type TAdminMessages = {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  isRead: boolean;
+  createdAt: string;
+};

@@ -5,9 +5,12 @@ import prisma from "@/lib/prisma";
 import { uploadImage } from "@/lib/uploadImage";
 import { addProductSchema } from "@/validation/product";
 import { revalidatePath } from "next/cache";
+import { requireAdmin } from "../server-utils";
+import { AuthRequired } from "@/lib/utils";
 
 export const actionUpdateProduct = async (formData: FormData, id: string) => {
   try {
+    await requireAdmin();
     const name = formData.get("name") as string;
     const imageFile = formData.get("image") as File | null;
     const translations = formData.get("translations") as string;
@@ -115,6 +118,12 @@ export const actionUpdateProduct = async (formData: FormData, id: string) => {
 
     return { success: true, message: "messages.productUpdated" };
   } catch (error) {
+    if (error instanceof AuthRequired) {
+      return {
+        success: false,
+        message: error.message,
+      };
+    }
     console.log(error);
     return { success: false, message: "messages.error" };
   }

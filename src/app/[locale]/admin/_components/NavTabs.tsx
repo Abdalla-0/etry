@@ -3,10 +3,15 @@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Routes } from "@/constants/enums";
 import { Link, usePathname } from "@/i18n/navigation";
-import { Package, SquaresExclude, Users2Icon } from "lucide-react";
+import {
+  MessageCircle,
+  Package,
+  SquaresExclude,
+  Users2Icon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 
-const NavTabs = () => {
+const NavTabs = ({ unreadCount }: { unreadCount: number }) => {
   const pathname = usePathname();
 
   const t = useTranslations("admin.navTabs");
@@ -30,6 +35,12 @@ const NavTabs = () => {
       icon: Users2Icon,
       title: t("users"),
     },
+    {
+      value: "messages",
+      href: Routes.ADMIN_MESSAGES,
+      icon: MessageCircle,
+      title: t("messages"),
+    },
   ];
 
   const getActiveTab = () => {
@@ -51,7 +62,14 @@ const NavTabs = () => {
             }
           >
             <Link href={item.href} className="flex items-center gap-2">
-              <item.icon className="size-5" />
+              <div className="relative">
+                <item.icon className="size-5" />
+                {item.value === "messages" && unreadCount > 0 && (
+                  <span className="absolute bottom-2 end-2 bg-destructive text-gray-100 text-xs size-5 element-center rounded-full">
+                    {unreadCount}
+                  </span>
+                )}
+              </div>
               {item.title}
             </Link>
           </TabsTrigger>

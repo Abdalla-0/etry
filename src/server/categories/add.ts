@@ -2,11 +2,13 @@
 
 import prisma from "@/lib/prisma";
 import { uploadImage } from "@/lib/uploadImage";
-import { generateSlug } from "@/lib/utils";
+import { AuthRequired, generateSlug } from "@/lib/utils";
 import { categorySchema } from "@/validation/category";
+import { requireAdmin } from "../server-utils";
 
 export const actionAddCategory = async (formData: FormData) => {
   try {
+    await requireAdmin();
     const locale = formData.get("locale") as string;
     const name = formData.get("name") as string;
     const imageFile = formData.get("image") as File | null;
@@ -55,6 +57,12 @@ export const actionAddCategory = async (formData: FormData) => {
 
     return { success: true, message: "messages.categoryAdded" };
   } catch (error) {
+    if (error instanceof AuthRequired) {
+      return {
+        success: false,
+        message: error.message,
+      };
+    }
     console.log(error);
     return { success: false, message: "messages.error" };
   }

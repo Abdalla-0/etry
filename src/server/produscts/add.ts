@@ -3,7 +3,7 @@
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "../server-utils";
 import { uploadImage } from "@/lib/uploadImage";
-import { generateSlug } from "@/lib/utils";
+import { AuthRequired, generateSlug } from "@/lib/utils";
 import { addProductSchema } from "@/validation/product";
 
 export const actionAddProduct = async (formData: FormData) => {
@@ -91,6 +91,12 @@ export const actionAddProduct = async (formData: FormData) => {
 
     return { success: true, message: "messages.productAdded" };
   } catch (error) {
+    if (error instanceof AuthRequired) {
+      return {
+        success: false,
+        message: error.message,
+      };
+    }
     console.log(error);
     return { success: false, message: "messages.error" };
   }

@@ -8,12 +8,37 @@
       "noCategories": "لم يتم العثور على أي تصنيفات.",
       "categoryNotFound": "لم يتم العثور على الفئة.",
       "noProducts": "لم يتم العثور على منتجات.",
-      "productNotFound": "المنتج غير موجود."
+      "productNotFound": "المنتج غير موجود.",
+      "messagesNotFound": "لم يتم العثور على الرسالة.",
+      "messageDeleted": "تم حذف الرسالة بنجاح."
     },
     "navTabs": {
       "products": "المنتجات",
       "categories": "الفئات",
-      "users": "المستخدمين"
+      "users": "المستخدمين",
+      "messages": "الرسائل"
+    },
+    "contact": {
+      "title": "رسائل التواصل",
+      "description": "استفسارات واردة من نموذج التواصل في الموقع.",
+      "empty": "لا توجد رسائل بعد.",
+      "search": "بحث",
+      "searchPlaceholder": "ابحث بالاسم أو البريد أو نص الرسالة…",
+      "columns": {
+        "name": "الاسم",
+        "email": "البريد",
+        "preview": "معاينة",
+        "date": "التاريخ",
+        "actions": "إجراءات"
+      },
+      "view": "عرض",
+      "delete": "حذف",
+      "dialogTitle": "تفاصيل الرسالة",
+      "dialogDescription": "عرض كامل لاستفسار التواصل: الاسم والبريد والتاريخ ونص الرسالة.",
+      "fullMessage": "الرسالة",
+      "close": "إغلاق",
+      "replyViaEmail": "الرد عبر البريد",
+      "replySubjectPrefix": "رد"
     }
   },
   "footer": {
@@ -389,7 +414,9 @@
       "categoryUpdated": "تم تحديث الفئة بنجاح.",
       "productAdded": "تمت إضافة المنتج بنجاح.",
       "productUpdated": "تم تحديث المنتج بنجاح.",
-      "contactSent": "تم استلام رسالتك. سنعود إليك قريباً."
+      "contactSent": "تم استلام رسالتك. سنعود إليك قريباً.",
+      "unauthorized": "يجب عليك تسجيل الدخول لتنفيذ هذا الإجراء.",
+      "forbidden": "غير مسموح لك بتنفيذ هذا الإجراء."
     }
   },
   "auth": {
@@ -530,10 +557,11 @@
       "title": "تأكيد الحذف",
       "description": "هل أنت متأكد من رغبتك في حذف هذا {item}؟ لا يمكن التراجع عن هذا الإجراء.",
       "cancel": "إلغاء",
-      "confirm": "حذف"
-    },
-    "items": {
-      "review": "التقييم"
+      "confirm": "حذف",
+      "items": {
+        "review": "التقييم",
+        "message": "الرسالة"
+      }
     }
   }
 }
