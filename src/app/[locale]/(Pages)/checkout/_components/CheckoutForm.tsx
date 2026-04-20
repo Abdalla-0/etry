@@ -5,10 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { useRouter } from "@/i18n/navigation";
 import { TCartItem } from "@/lib/types";
-import { createOrderAction } from "@/server/order";
+import { actionCreateOrder } from "@/server/order";
 import { ClearCart } from "@/store/cart/cartSlice";
-import { getCartFinalTotalSelector } from "@/store/cart/selectors";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppDispatch } from "@/store/hooks";
 import { checkoutSchema, TCheckoutSchema } from "@/validation/checkout";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Banknote, CreditCard } from "lucide-react";
@@ -22,7 +21,6 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
   const tForms = useTranslations("forms");
   const tActions = useTranslations("shared.actions");
   const [isPending, startTransition] = useTransition();
-  const cartFinalTotal = useAppSelector(getCartFinalTotalSelector);
   const dispatch = useAppDispatch();
   const router = useRouter();
   const form = useForm<TCheckoutSchema>({
@@ -45,36 +43,29 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
   ];
 
   const onSubmit = async (values: TCheckoutSchema) => {
+    const cartData = cartItems.map((item) => ({
+      productId: item.productId,
+      variantId: item.variantId || null,
+      quantity: item.quantity,
+    }));
     startTransition(async () => {
-      const result = await createOrderAction(values, cartItems, cartFinalTotal);
+      const result = await actionCreateOrder(values, cartData);
 
       if (result.success) {
         if (values.paymentMethod === "CASH") {
           dispatch(ClearCart());
-          toast.success("تم استلام طلبك بنجاح");
+          toast.success(t("checkoutPage.messages.success"));
           form.reset();
           router.push(`/checkout/success?orderId=${result.orderId}`);
-          return;
-        }
-
-        const response = await fetch("/api/checkout", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            cartItems,
-            orderId: result.orderId,
-          }),
-        });
-
-        const { url, error } = await response.json();
-
-        if (url) {
-          window.location.href = url;
         } else {
-          toast.error(error || "فشل بدء عملية الدفع");
+          if (result.url) {
+            window.location.href = result.url;
+          } else {
+            toast.error(t("checkoutPage.messages.error"));
+          }
         }
       } else {
-        toast.error("حدث خطأ أثناء إتمام الطلب");
+        toast.error(t(result.message || "shared.messages.error"));
       }
     });
   };

@@ -2,6 +2,7 @@
 import FadeInUp from "@/components/application/Animation/FadeInUp";
 import SearchProductsSkeleton from "@/components/application/Feedback/Skeleton/SearchProductsSkeleton";
 import { Routes } from "@/constants/enums";
+import { SEARCH_DELAY } from "@/constants/variables";
 import { Link } from "@/i18n/navigation";
 import { TProduct } from "@/lib/types";
 import { getSearchProducts } from "@/server/produscts/get";
@@ -57,7 +58,7 @@ const SearchHeader = () => {
       } finally {
         setIsLoading(false);
       }
-    }, 400);
+    }, SEARCH_DELAY);
 
     return () => clearTimeout(delay);
   }, [locale, text]);

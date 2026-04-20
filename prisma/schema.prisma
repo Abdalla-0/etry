@@ -109,7 +109,9 @@ model Address {
 enum OrderStatus {
   PENDING
   PAID
-  COMPLETED
+  PROCESSING
+  SHIPPED
+  DELIVERED
   CANCELLED
 }
 
@@ -119,9 +121,9 @@ model Order {
 
   subTotal    Float
   deliveryFee Float
-  totalPrice  Float
   discount    Float   @default(0)
   couponCode  String?
+  totalPrice  Float
 
   userEmail  String
   phone      String

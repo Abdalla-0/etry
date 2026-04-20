@@ -2,7 +2,7 @@
 import { auth } from "@/auth";
 import { Prisma } from "@/generated/prisma/client";
 import prisma from "@/lib/prisma";
-import { IProductFilterOptions } from "@/lib/types";
+import { IProductOptions } from "@/lib/types";
 
 export const actionGetProducts = async (
   locale: string,
@@ -12,7 +12,9 @@ export const actionGetProducts = async (
     priceRange,
     pageNumber,
     rating,
-  }: IProductFilterOptions = {},
+    search,
+    sort = { field: "createdAt", order: "desc" },
+  }: IProductOptions = {},
 ) => {
   try {
     const session = await auth();
@@ -26,6 +28,11 @@ export const actionGetProducts = async (
     }
 
     const where: Prisma.ProductWhereInput = {
+      ...(search && {
+        translations: {
+          some: { title: { contains: search, mode: "insensitive" } },
+        },
+      }),
       ...(priceRange && {
         price: {
           gte: minPrice,
@@ -55,7 +62,6 @@ export const actionGetProducts = async (
         },
       }),
     };
-
     const [products, totalCount] = await Promise.all([
       prisma.product.findMany({
         where,
@@ -70,10 +76,14 @@ export const actionGetProducts = async (
               },
             },
           },
-          wishlist: userId ? { where: { userId } } : false,
+          ...(userId && {
+            wishlist: {
+              where: { userId },
+            },
+          }),
           variants: true,
         },
-        // orderBy: { createdAt: "desc" },
+        orderBy: { [sort.field]: sort.order },
       }),
       prisma.product.count({ where }),
     ]);

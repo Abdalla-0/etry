@@ -48,6 +48,7 @@ const SideMenu: FC<SidebarProps> = ({ isOpen, onClose }) => {
                 "transition-all hover:text-primary",
                 pathname === item?.href && "text-primary",
               )}
+              onClick={onClose}
             >
               {t(item.key)}
             </Link>

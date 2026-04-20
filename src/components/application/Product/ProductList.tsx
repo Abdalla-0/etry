@@ -1,5 +1,5 @@
 import PaginationComponent from "@/components/shared/PaginationComponent";
-import { IProductFilterOptions, TProduct } from "@/lib/types";
+import { IProductOptions, TProduct } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { actionGetProducts } from "@/server/produscts/get";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -8,7 +8,7 @@ import ProductCard from "./ProductCard";
 
 type Props = {
   className?: string;
-  filters?: IProductFilterOptions;
+  options?: IProductOptions;
   paination?: boolean;
   route: string;
   items?: TProduct[];
@@ -16,13 +16,13 @@ type Props = {
 
 const ProductList = async ({
   className,
-  filters,
+  options,
   paination = false,
   route,
   items,
 }: Props) => {
   const locale = await getLocale();
-  const { products, totalPages } = await actionGetProducts(locale, filters);
+  const { products, totalPages } = await actionGetProducts(locale, options);
   const productsToRender = items ?? products;
   const t = await getTranslations("shopPage");
   return (
@@ -52,7 +52,7 @@ const ProductList = async ({
       {paination && totalPages && totalPages > 1 && (
         <PaginationComponent
           pagesCount={Array.from({ length: totalPages }, (_, i) => i + 1)}
-          pageNumber={filters?.pageNumber || 1}
+          pageNumber={options?.pageNumber || 1}
           route={route}
         />
       )}

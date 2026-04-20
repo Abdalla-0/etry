@@ -168,6 +168,10 @@
         "continueShopping": "Continue Shopping",
         "trackOrder": "Track My Order"
       }
+    },
+    "messages": {
+      "success": "Your order has been received successfully.",
+      "error": "Payment failed, please try again."
     }
   },
   "wishlistPage": {
@@ -245,6 +249,22 @@
       "wishlist": "Wishlist",
       "settings": "Settings",
       "logout": "Logout"
+    },
+    "orderPage": {
+      "back": "Back to Orders",
+      "orderId": "Order",
+      "placedOn": "Placed on",
+      "items": "Items",
+      "totalAmount": "Total Amount",
+      "orderItems": "Order Items",
+      "deliveryAddress": "Delivery Address",
+      "orderSummary": "Order Summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "discount": "Discount",
+      "total": "Total",
+      "quantity": "Quantity",
+      "each": "each"
     }
   },
   "notFoundPage": {
@@ -565,6 +585,40 @@
         "review": "Review",
         "message": "Message"
       }
+    }
+  },
+  "tables": {
+    "orders": {
+      "searchPlaceholder": "Search by ID or Product Name...",
+      "sort": {
+        "title": "Sort By",
+        "label": "Sort Orders By",
+        "newst": "Newest",
+        "oldest": "Oldest",
+        "priceHighToLow": "Price: High to Low",
+        "priceLowToHigh": "Price: Low to High"
+      },
+      "columns": {
+        "id": "Order ID",
+        "items": "Items",
+        "count": "{count} Items",
+        "date": "Date",
+        "status": "Status",
+        "price": "Total Price",
+        "currency": "EGP {amount}",
+        "actions": "Actions"
+      },
+      "cells": {
+        "items": "Items"
+      },
+      "statuses": {
+        "pending": "Pending",
+        "paid": "Paid",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "rowsSelection": "{selected} of {total} row(s) selected.",
+      "empty": "No orders found."
     }
   }
 }

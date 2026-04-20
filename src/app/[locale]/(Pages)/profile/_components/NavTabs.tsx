@@ -3,13 +3,20 @@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Routes } from "@/constants/enums";
 import { Link, usePathname } from "@/i18n/navigation";
-import { Heart, Package, Settings2, User2 } from "lucide-react";
+import { Package, Settings2, User2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useMemo } from "react";
 
 const NavTabs = () => {
-  const pathname = usePathname().split("/").pop() || "profile";
+  const pathname = usePathname();
 
   const t = useTranslations("profile.tabs");
+
+  const activeTab = useMemo(() => {
+    if (pathname.includes(Routes.PROFILE_ORDERS)) return "orders";
+    if (pathname.includes(Routes.PROFILE_SETTINGS)) return "settings";
+    return "profile";
+  }, [pathname]);
 
   const tabTriggerData = [
     {
@@ -24,12 +31,6 @@ const NavTabs = () => {
       icon: Package,
       title: t("orders"),
     },
-    // {
-    //   value: "wishlist",
-    //   href: Routes.WISHLIST,
-    //   icon: Heart,
-    //   title: t("wishlist"),
-    // },
     {
       value: "settings",
       href: Routes.PROFILE_SETTINGS,
@@ -39,7 +40,7 @@ const NavTabs = () => {
   ];
 
   return (
-    <Tabs value={pathname}>
+    <Tabs value={activeTab}>
       <TabsList className="p-3 gap-2 md:gap-4 rounded-2xl md:rounded-full flex-wrap gap-y-4 bg-layer-gradient">
         {tabTriggerData.map((item, index) => (
           <TabsTrigger
@@ -49,7 +50,10 @@ const NavTabs = () => {
               "text-base px-2 py-1 md:px-4 md:py-2 hover:bg-black/10 flex-0 transition-all duration-300"
             }
           >
-            <Link href={item.href} className="flex items-center gap-1 max-sm:text-sm">
+            <Link
+              href={item.href}
+              className="flex items-center gap-1 max-sm:text-sm"
+            >
               <item.icon className="size-5" />
               <span>{item.title}</span>
             </Link>

@@ -168,6 +168,10 @@
         "continueShopping": "مواصلة التسوق",
         "trackOrder": "تتبع الطلب"
       }
+    },
+    "messages": {
+      "success": "تم استلام طلبك بنجاح.",
+      "error": "فشلت عملية الدفع، يرجى المحاولة مرة أخرى."
     }
   },
   "wishlistPage": {
@@ -245,6 +249,22 @@
       "address": "العناوين",
       "settings": "الاعدادات",
       "logout": "تسجيل الخروج"
+    },
+    "orderPage": {
+      "back": "الرجوع للطلبات",
+      "orderId": "رقم الطلب",
+      "placedOn": "تم الطلب في",
+      "items": "عدد المنتجات",
+      "totalAmount": "الإجمالي",
+      "orderItems": "المنتجات",
+      "deliveryAddress": "عنوان التوصيل",
+      "orderSummary": "ملخص الطلب",
+      "subtotal": "المجموع",
+      "shipping": "الشحن",
+      "discount": "الخصم",
+      "total": "الإجمالي",
+      "quantity": "الكمية",
+      "each": "للوحدة"
     }
   },
   "notFoundPage": {
@@ -562,6 +582,40 @@
         "review": "التقييم",
         "message": "الرسالة"
       }
+    }
+  },
+  "tables": {
+    "orders": {
+      "searchPlaceholder": "ابحث برقم الطلب او اسم المنتج...",
+      "sort": {
+        "title": "ترتيب حسب",
+        "label": "ترتيب الطلبات حسب",
+        "newst": "الأحدث",
+        "oldest": "الأقدم",
+        "priceHighToLow": "السعر: من الأعلى إلى الأقل",
+        "priceLowToHigh": "السعر: من الأقل إلى الأعلى"
+      },
+      "columns": {
+        "id": "رقم الطلب",
+        "items": "المنتجات",
+        "count": "{count} منتجات",
+        "date": "التاريخ",
+        "status": "الحالة",
+        "price": "إجمالي السعر",
+        "currency": "{amount} ج.م",
+        "actions": "إجراءات"
+      },
+      "cells": {
+        "items": "منتج"
+      },
+      "statuses": {
+        "pending": "قيد الانتظار",
+        "paid": "تم الدفع",
+        "delivered": "تم التوصيل",
+        "cancelled": "ملغي"
+      },
+      "rowsSelection": "تم تحديد {selected} من أصل {total} صفوف.",
+      "empty": "لا يوجد طلبات"
     }
   }
 }

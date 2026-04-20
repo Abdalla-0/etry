@@ -12,7 +12,7 @@ export const checkoutSchema = z.object({
   state: z.string().min(2, { message: "forms.validations.state.required" }),
   zipCode: z.string().min(3, { message: "forms.validations.zipCode.required" }),
   phone: z.string().min(10, { message: "forms.validations.phone.required" }),
-  paymentMethod: z.enum(["CASH", "CARD", "PAYPAL"], {
+  paymentMethod: z.enum(["CASH", "CARD"], {
     message: "forms.validations.payment.required",
   }),
 });

@@ -9,14 +9,23 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { useSearchParams } from "next/navigation";
 import { useTransition } from "react";
 type Props = {
   pagesCount: number[];
   pageNumber: number;
   route: string;
+  varient?: "page" | "table";
+  className?: string;
 };
-const PaginationComponent = ({ pagesCount, pageNumber, route }: Props) => {
+const PaginationComponent = ({
+  pagesCount,
+  pageNumber,
+  route,
+  className,
+  varient = "page",
+}: Props) => {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
@@ -28,11 +37,12 @@ const PaginationComponent = ({ pagesCount, pageNumber, route }: Props) => {
 
   return (
     <Pagination
-      className={
+      className={cn(
         isPending
           ? "opacity-50 pointer-events-none transition-opacity"
-          : "transition-opacity"
-      }
+          : "transition-opacity",
+        className,
+      )}
     >
       <PaginationContent>
         <PaginationItem>
@@ -49,18 +59,20 @@ const PaginationComponent = ({ pagesCount, pageNumber, route }: Props) => {
             </Link>
           )}
         </PaginationItem>
-        {pagesCount.map((page) => (
-          <PaginationItem key={page}>
-            <Link
-              href={createPageURL(page)}
-              onClick={() => startTransition(() => {})}
-            >
-              <PaginationLink isActive={page === pageNumber}>
-                {page}
-              </PaginationLink>
-            </Link>
-          </PaginationItem>
-        ))}
+
+        {varient === "page" &&
+          pagesCount.map((page) => (
+            <PaginationItem key={page}>
+              <Link
+                href={createPageURL(page)}
+                onClick={() => startTransition(() => {})}
+              >
+                <PaginationLink isActive={page === pageNumber}>
+                  {page}
+                </PaginationLink>
+              </Link>
+            </PaginationItem>
+          ))}
         {pagesCount.length > 5 && pageNumber < pagesCount.length - 2 && (
           <PaginationItem>
             <PaginationEllipsis />

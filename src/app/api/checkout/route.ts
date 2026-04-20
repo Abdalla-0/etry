@@ -1,50 +1,59 @@
-import { stripe } from "@/lib/stripe";
-import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { NextRequest, NextResponse } from "next/server";
+import Stripe from "stripe";
+import prisma from "@/lib/prisma";
 
-export async function POST(req: Request) {
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+
+export async function GET(req: NextRequest) {
+  // 1. الحصول على الـ ID من الـ URL
+  const { searchParams } = new URL(req.url);
+  const orderId = searchParams.get("orderId");
+
+  if (!orderId)
+    return NextResponse.json({ error: "Missing Order ID" }, { status: 400 });
+
   try {
-    const session = await auth();
-    if (!session?.user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    // 2. جلب الأوردر ومنتجاته من الداتابيز (أضمن من الكلاينت)
+    const order = await prisma.order.findUnique({
+      where: { id: orderId },
+      include: { products: true }, // تأكد إن اسم العلاقة عندك صح في الـ Schema
+    });
 
-    const { cartItems, orderId } = await req.json();
+    if (!order)
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
 
-    const origin = req.headers.get("origin");
+    // 3. تحضير بيانات Stripe
+    const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] =
+      order.products.map((item) => {
+        const images = item.productImage ? [item.productImage] : [];
+        return {
+          price_data: {
+            currency: "usd",
+            product_data: {
+              name: item.productName,
+              images: images as string[], // عمل Type Assertion هنا لإقناع TypeScript
+            },
+            unit_amount: Math.round(item.priceAtPurchase * 100),
+          },
+          quantity: item.quantity,
+        };
+      });
 
-    // تجهيز المنتجات بالشكل اللي سترايب بيفهمه
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const line_items = cartItems.map((item: any) => ({
-      price_data: {
-        currency: "egp",
-        product_data: {
-          name: item.title,
-          images: [item.image],
-        },
-        unit_amount: Math.round(item.price * 100),
-      },
-      quantity: item.quantity,
-    }));
-
-    // إنشاء جلسة الدفع
-    const stripeSession = await stripe.checkout.sessions.create({
+    // 4. إنشاء جلسة الدفع
+    const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items,
       mode: "payment",
-      // الروابط اللي هيرجع ليها بعد الدفع
-      success_url: `${origin}/checkout/success?orderId=${orderId}`,
-      cancel_url: `${origin}/checkout/cancel`,
-      metadata: {
-        orderId, // مهم جداً عشان نربط الدفع بالأوردر في الداتابيز لاحقاً
-        userId: session.user.id,
-      },
+      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/checkout/success?orderId=${orderId}`,
+      cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/checkout/cancel`,
+      metadata: { orderId },
     });
 
-    return NextResponse.json({ url: stripeSession.url });
+    // 5. التوجيه (Redirect) المباشر لصفحة سترايب
+    return NextResponse.redirect(session.url!);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
-    console.error("STRIPE_ERROR", error);
+    console.error("Stripe Error:", error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

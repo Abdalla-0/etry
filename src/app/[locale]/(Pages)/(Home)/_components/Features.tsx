@@ -37,7 +37,7 @@ const Features = () => {
             {featuresData.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col items-center justify-center text-center gap-2 card-dashed"
+                className="flex flex-col items-center justify-center text-center gap-2 card-dashed overflow-hidden"
               >
                 {item.icon}
 

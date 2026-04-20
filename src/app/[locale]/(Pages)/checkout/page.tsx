@@ -12,9 +12,7 @@ import { useEffect, useState } from "react";
 import CheckoutForm from "./_components/CheckoutForm";
 
 const CheckoutPage = () => {
-  const t = useTranslations("checkoutPage");
-  const tCart = useTranslations("cartPage");
-  const tShared = useTranslations("shared");
+  const t = useTranslations();
   const cart = useAppSelector((state) => state.cart.cartItems);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -38,13 +36,13 @@ const CheckoutPage = () => {
                 <section>
                   <SectionHeader
                     tag="h1"
-                    title={t("title")}
+                    title={t("checkoutPage.title")}
                     containerClassName="mx-auto text-center"
                   />
                   <BreadcrumbComponent
                     href={Routes.ROOT}
-                    pagePrev={tShared("pages.home")}
-                    pageCurrent={tShared("pages.checkout")}
+                    pagePrev={t("shared.pages.home")}
+                    pageCurrent={t("shared.pages.checkout")}
                   />
                 </section>
                 <section className="grid lg:grid-cols-3 gap-6 md:gap-8">
@@ -60,9 +58,9 @@ const CheckoutPage = () => {
       ) : (
         <LottieHandler
           type="empty"
-          title={tCart("emptyTitle")}
-          description={tCart("emptyDescription")}
-          actionText={tCart("callToAction")}
+          title={t("cartPage.emptyTitle")}
+          description={t("cartPage.emptyDescription")}
+          actionText={t("cartPage.callToAction")}
         />
       )}
     </>

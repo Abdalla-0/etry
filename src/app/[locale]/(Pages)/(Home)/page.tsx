@@ -19,7 +19,7 @@ export default async function Home() {
 
   const { products: trenProducts } = await actionGetProducts(locale, {
     limit: 4,
-    category: "trend",
+    category: "trending",
   });
 
   const { products } = await actionGetProducts(locale, { limit: 4 });

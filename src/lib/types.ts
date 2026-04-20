@@ -7,6 +7,7 @@ import {
 } from "@/generated/prisma/client";
 
 import { Prisma } from "@/generated/prisma/client";
+import { OrderStatus } from "@/generated/prisma/client";
 import { useTranslations } from "next-intl";
 
 export type TServerActionResponse = { success: boolean; message: string };
@@ -40,13 +41,25 @@ type PrismaProduct = Prisma.ProductGetPayload<{
 export type TProduct = PrismaProduct & {
   isLiked?: boolean;
 };
-export interface IProductFilterOptions {
+export interface IProductOptions {
   limit?: number;
   pageNumber?: number;
   category?: string;
   priceRange?: string;
   rating?: number;
+  search?: string;
+  sort?: {
+    field: keyof Prisma.ProductOrderByWithRelationInput;
+    order: "asc" | "desc";
+  };
 }
+
+export type TSort = {
+  field: "totalPrice" | "createdAt" | "status";
+  order: "asc" | "desc";
+};
+
+export type TOrderStatus = OrderStatus;
 
 export type TCartItem = {
   slug: string;
@@ -108,7 +121,6 @@ export type TTestiomnialsReviews = Prisma.ReviewGetPayload<{
     };
   };
 }>;
-
 
 export interface PaginationParams {
   pageNumber?: number | string;

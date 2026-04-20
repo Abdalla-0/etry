@@ -24,7 +24,7 @@ const ShopPage = async ({ searchParams }: Props) => {
   const params = await searchParams;
   const queryString = JSON.stringify(params);
   const { category, price, rating, pageNumber } = params;
-  const filters = {
+  const options = {
     category,
     priceRange: price,
     rating: Number(rating),
@@ -74,7 +74,7 @@ const ShopPage = async ({ searchParams }: Props) => {
                 >
                   <ProductList
                     className="sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6"
-                    filters={filters}
+                    options={options}
                     paination
                     route={Routes.SHOP}
                   />

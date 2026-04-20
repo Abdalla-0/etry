@@ -78,7 +78,7 @@ const OrderSuccessPage = () => {
               </Link>
             </Button>
             <Button asChild variant="secondary" size={"lg"}>
-              <Link href={Routes.PROFILE}>
+              <Link href={Routes.PROFILE_ORDERS}>
                 <Package className="ml-2 w-5 h-5" />
                 {t("actions.trackOrder")}
               </Link>

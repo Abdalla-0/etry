@@ -20,3 +20,5 @@ export const APP_NAME = "Etry";
 
 
 export const DEFAULT_LIMIT = 4;
+
+export const SEARCH_DELAY = 500;

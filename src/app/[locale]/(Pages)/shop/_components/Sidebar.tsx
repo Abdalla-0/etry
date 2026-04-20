@@ -1,15 +1,25 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { useOutsideClick } from "@/hooks/useOutsideClick";
+import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { ListFilter, X } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 const Sidebar = ({ children }: { children: React.ReactNode }) => {
   const t = useTranslations("shopPage");
   const [isOpen, setIsOpen] = useState(false);
   const sidebarToggler = () => setIsOpen(false);
   const sidebarRef = useOutsideClick<HTMLDivElement>(sidebarToggler);
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
+  const isRTL = locale === "ar";
+  useEffect(() => {
+    const sidebarToggler = () => setIsOpen(false);
+    sidebarToggler();
+  }, [pathname, searchParams]);
   return (
     <div>
       <Button
@@ -22,21 +32,29 @@ const Sidebar = ({ children }: { children: React.ReactNode }) => {
       </Button>
       <div
         className={cn(
-          "w-60 h-full border-e border-style py-6 overflow-auto",
-          "max-md:fixed max-md:top-0 max-md:start-0 max-md:bg-background max-md:transition-all max-md:duration-300 max-md:z-20 max-md:ps-6",
-          isOpen
-            ? "max-md:translate-x-0"
-            : "max-md:-translate-x-full max-md:ar:translate-x-full",
+          "max-md:fixed inset-y-0 h-screen start-0 z-50 w-full max-md:bg-black/50 transition-all duration-300",
+          isRTL ? "max-md:translate-x-full" : "max-md:-translate-x-full",
+          isOpen && "max-md:translate-x-0",
         )}
       >
-        <button
-          className="md:hidden text-foreground hover:text-primary/80 transition-all cursor-pointer flex pe-4 mb-4 ms-auto"
-          onClick={sidebarToggler}
+        <div
+          className={cn(
+            "w-60 h-full border-e border-style py-6 overflow-auto",
+            "max-md:fixed max-md:top-0 max-md:start-0 max-md:bg-background max-md:transition-all max-md:duration-300 max-md:z-20 max-md:ps-6",
+            isOpen
+              ? "max-md:translate-x-0"
+              : "max-md:-translate-x-full max-md:ar:translate-x-full",
+          )}
         >
-          <X />
-        </button>
-        <div className="grid gap-10" ref={sidebarRef}>
-          {children}
+          <button
+            className="md:hidden text-foreground hover:text-primary/80 transition-all cursor-pointer flex pe-4 mb-4 ms-auto"
+            onClick={sidebarToggler}
+          >
+            <X />
+          </button>
+          <div className="grid gap-10" ref={sidebarRef}>
+            {children}
+          </div>
         </div>
       </div>
     </div>
