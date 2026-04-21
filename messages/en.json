@@ -523,7 +523,10 @@
       "reviewDeleted": "Review Deleted successfully",
       "haveToLogin": "You must log in to perform this action.",
       "unauthorized": "You are not authorized to perform this action.",
-      "productNotFound": "Product not found."
+      "productNotFound": "Product not found.",
+      "orderNoutFound": "Order not found.",
+      "cannotCancelOrder": "Cannot cancel an order that has been shipped.",
+      "orderCancelled": "Order cancelled successfully."
     },
     "pages": {
       "about": "About Us",
@@ -583,7 +586,9 @@
       "confirm": "Delete",
       "items": {
         "review": "Review",
-        "message": "Message"
+        "message": "Message",
+        "product": "Product",
+        "order": "Order"
       }
     }
   },

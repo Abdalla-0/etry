@@ -2,7 +2,7 @@ import { actionGetUserOrders } from "@/server/order/get";
 
 import { DataTable } from "@/components/shared/DataTable/DataTable";
 import { TSort } from "@/lib/types";
-import { getColumns } from "./_components/columns";
+import { GetColumns } from "./_components/columns";
 
 type Props = {
   searchParams: Promise<{
@@ -34,7 +34,7 @@ const page = async ({ searchParams }: Props) => {
 
   return (
     <DataTable
-      columns={getColumns}
+      columns={GetColumns}
       translationKey="orders"
       data={data || []}
       rowCount={totalCount || 0}

@@ -16,7 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Routes } from "@/constants/enums";
-import { _Translator, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import PaginationComponent from "../PaginationComponent";
 import DataTableSearch from "./DataTableSearch";
@@ -24,7 +24,7 @@ import { DataTableSkeleton } from "./DataTableSkeleton";
 import { DataTableSort } from "./DataTableSort";
 
 interface DataTableProps<TData, TValue> {
-  columns: (t: _Translator) => ColumnDef<TData, TValue>[];
+  columns: () => ColumnDef<TData, TValue>[];
   data: TData[];
   rowCount: number;
   pageNumber: number;
@@ -33,7 +33,7 @@ interface DataTableProps<TData, TValue> {
 }
 
 export function DataTable<TData, TValue>({
-  columns: getColumns,
+  columns: GetColumns,
   data,
   rowCount,
   pageNumber,
@@ -42,7 +42,7 @@ export function DataTable<TData, TValue>({
 }: DataTableProps<TData, TValue>) {
   const [rowSelection, setRowSelection] = useState({});
   const t = useTranslations(`tables.${translationKey}`);
-  const columns = getColumns(t);
+  const columns = GetColumns();
   // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data,

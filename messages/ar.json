@@ -520,7 +520,10 @@
       "reviewUpdated": "تم تحديث المراجعة بنجاح",
       "reviewDeleted": "تم حذف المراجعة بنجاح",
       "unauthorized": "غير مصرح لك بتنفيذ هذا الإجراء.",
-      "productNotFound": "المنتج غير موجود."
+      "productNotFound": "المنتج غير موجود.",
+      "orderNoutFound": "الطلب غير موجود.",
+      "cannotCancelOrder": "لا يمكن إلغاء طلب تم شحنه.",
+      "orderCancelled": "تم إلغاء الطلب بنجاح."
     },
     "pages": {
       "about": "معلومات عنا",
@@ -580,7 +583,9 @@
       "confirm": "حذف",
       "items": {
         "review": "التقييم",
-        "message": "الرسالة"
+        "message": "الرسالة",
+        "product": "المنتج",
+        "order": "الطلب"
       }
     }
   },

@@ -23,6 +23,7 @@ export async function actionGetUserOrders(options: Props = {}) {
     const user = await requireUser();
     const where: Prisma.OrderWhereInput = {
       userId: user.id,
+      status: { not: "CANCELLED" },
       ...(search && {
         OR: [
           { id: { contains: search, mode: "insensitive" } },
@@ -52,7 +53,6 @@ export async function actionGetUserOrders(options: Props = {}) {
       }),
       prisma.order.count({ where }),
     ]);
-
     return { success: true, data: orders, totalCount };
   } catch (error) {
     console.log(error);
