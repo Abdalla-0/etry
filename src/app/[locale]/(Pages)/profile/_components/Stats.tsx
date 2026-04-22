@@ -1,24 +1,33 @@
 import { Ttranslations } from "@/lib/types";
-import { Heart, Package, ShoppingBag } from "lucide-react";
+import { AlertCircle, Heart, Package, ShoppingBag } from "lucide-react";
 
-const Stats = ({ t }: { t: Ttranslations }) => {
+type Props = {
+  userStats: {
+    activeCount: number;
+    wishlistCount: number;
+    totalCount: number;
+  };
+  t: Ttranslations;
+  isError?: boolean;
+};
+const Stats = ({ t, userStats, isError }: Props) => {
   const stats = [
     {
       id: 1,
-      value: 3,
-      label: t("overview.stats.totalOrders"),
+      value: userStats.totalCount,
+      label: t("profile.profile.overview.stats.totalOrders"),
       icon: <Package size={32} className="text-primary" />,
     },
     {
       id: 2,
-      value: 0,
-      label: t("overview.stats.wishlistItems"),
+      value: userStats.wishlistCount,
+      label: t("profile.profile.overview.stats.wishlistItems"),
       icon: <Heart size={32} className="text-primary" />,
     },
     {
       id: 3,
-      value: 0,
-      label: t("overview.stats.activeOrders"),
+      value: userStats.activeCount,
+      label: t("profile.profile.overview.stats.activeOrders"),
       icon: <ShoppingBag size={32} className="text-primary" />,
     },
   ];
@@ -27,8 +36,16 @@ const Stats = ({ t }: { t: Ttranslations }) => {
       {stats.map((stat) => (
         <div
           key={stat.id}
-          className="border border-primary border-dashed rounded-2xl bg-card p-5 transition-all hover:shadow-md"
+          className="relative border border-primary border-dashed rounded-2xl bg-card p-5 transition-all hover:shadow-md"
         >
+          {isError && (
+            <div
+              className="absolute top-2 right-2 text-destructive"
+              title={t("shared.messages.error")}
+            >
+              <AlertCircle size={16} />
+            </div>
+          )}
           <div className="flex items-center justify-between">
             <div className="grid gap-1">
               <span className="text-2xl font-bold text-primary">

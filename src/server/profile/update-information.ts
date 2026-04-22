@@ -2,27 +2,32 @@
 import prisma from "@/lib/prisma";
 import { uploadImage } from "@/lib/uploadImage";
 import { updateInfoSchema } from "@/validation/profile";
+import { requireUser } from "../server-utils";
+import { revalidatePath } from "next/cache";
+import { Routes } from "@/constants/enums";
 
-const actionUpdateInfo = async (formData: FormData, userId: string) => {
+const actionUpdateInfo = async (formData: FormData) => {
   try {
-    const validation = updateInfoSchema.safeParse(
-      Object.fromEntries(formData.entries()),
-    );
+    const user = await requireUser();
+    const userId = user.id;
+
+    const rawData = {
+      name: formData.get("name"),
+      phone: formData.get("phone"),
+    };
+    const validation = updateInfoSchema.safeParse(rawData);
 
     if (!validation.success) {
       return { success: false, message: validation.error.issues[0].message };
     }
 
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    if (!user) return { success: false, message: "messages.userNotFound" };
-
     const imageFile = formData.get("image") as File | null;
 
-    let imageUrl;
+    let imageUrl: string | undefined;
 
-    if (imageFile && imageFile.size > 0) {
+    if (imageFile && imageFile.size > 0 && imageFile.name !== "undefined") {
       imageUrl = await uploadImage({
-        file: imageFile as File,
+        file: imageFile,
         folder: "users",
         publicId: userId,
       });
@@ -36,9 +41,11 @@ const actionUpdateInfo = async (formData: FormData, userId: string) => {
         ...(imageUrl && { image: imageUrl }),
       },
     });
+
+    revalidatePath(Routes.PROFILE);
     return {
       success: true,
-      message: "messages.successUpdateProfile",
+      message: "forms.messages.successUpdateProfile",
       user: {
         name: updatedUser.name,
         phone: updatedUser.phone,
@@ -47,7 +54,7 @@ const actionUpdateInfo = async (formData: FormData, userId: string) => {
     };
   } catch (error) {
     console.log(error);
-    return { success: false, message: "messages.error" };
+    return { success: false, message: "forms.messages.error" };
   }
 };
 

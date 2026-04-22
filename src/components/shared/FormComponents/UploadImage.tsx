@@ -3,7 +3,6 @@
 import { FormField, FormMessage } from "@/components/ui/form";
 import { CameraIcon } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
 import { Control, FieldValues, Path } from "react-hook-form";
 
 type UploadImageProps<T extends FieldValues> = {
@@ -18,33 +17,36 @@ const UploadImage = <T extends FieldValues>({
   control,
   name,
   currentImage,
+  label,
 }: UploadImageProps<T>) => {
-  const [filePreview, setFilePreview] = useState<string | null>(
-    currentImage ?? null,
-  );
-
   return (
-    <div className="group mx-auto md:mx-0 relative size-50 overflow-hidden rounded-full element-center">
-      {filePreview && (
-        <Image
-          src={filePreview}
-          alt="Profile Image"
-          width={100}
-          height={100}
-          className="object-cover size-50"
-        />
-      )}
-      <div className="absolute inset-0 bg-gray-50/20 hover:bg-gray-200/10 element-center">
-        <FormField
-          control={control}
-          name={name}
-          render={({ field: { onChange } }) => (
-            <div className="element-center flex-col gap-2">
+    <FormField
+      control={control}
+      name={name}
+      render={({ field: { onChange, value } }) => {
+        const displayImage =
+          (value as unknown) instanceof File
+            ? URL.createObjectURL(value)
+            : value || currentImage;
+
+        return (
+          <div className="group mx-auto md:mx-0 relative size-50 overflow-hidden rounded-full element-center border-2 border-dashed border-gray-300">
+            {displayImage && (
+              <Image
+                src={displayImage}
+                alt="Profile Image"
+                fill
+                className="object-cover"
+              />
+            )}
+
+            <div className="absolute inset-0 bg-black/50 opacity-50 transition-opacity element-center">
               <label
                 htmlFor={`${name}-upload`}
-                className="border rounded-full size-50 element-center cursor-pointer"
+                className="cursor-pointer element-center flex-col gap-1 text-white size-full"
               >
-                <CameraIcon className="size-10 text-gray-400 group-hover:text-gray-500" />
+                <CameraIcon className="size-8" />
+                <span className="text-xs font-medium">{label}</span>
               </label>
               <input
                 type="file"
@@ -53,18 +55,17 @@ const UploadImage = <T extends FieldValues>({
                 className="hidden"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
-                  if (!file) return;
-
-                  onChange(file);
-                  setFilePreview(URL.createObjectURL(file));
+                  if (file) {
+                    onChange(file);
+                  }
                 }}
               />
-              <FormMessage className="bg-black/85 p-2 text-center absolute bottom-4 w-full left-1/2 -translate-x-1/2 -translate-y-1/2" />
             </div>
-          )}
-        />
-      </div>
-    </div>
+            <FormMessage className="absolute bottom-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded" />
+          </div>
+        );
+      }}
+    />
   );
 };
 

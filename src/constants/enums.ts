@@ -28,7 +28,7 @@ export enum Routes {
   // Profile
   PROFILE = "/profile",
   PROFILE_ORDERS = "/profile/orders",
-  PROFILE_ANALYTICS = "/profile/analytics",
+  PROFILE_REVIEWS = "/profile/reviews",
   PROFILE_SETTINGS = "/profile/settings",
 
   // Admin

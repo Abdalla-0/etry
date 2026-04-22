@@ -1,9 +1,11 @@
+"use client";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { TProduct, TProductReview, TUserReview } from "@/lib/types";
 import { useTranslations } from "next-intl";
 import ReviewForm from "./ReviewForm";
 import ReviewList from "./ReviewList";
+import { useEffect, useState } from "react";
 type Props = {
   product: TProduct;
   userReview?: TUserReview;
@@ -17,6 +19,22 @@ const ProductOverview = ({
   totalCount,
 }: Props) => {
   const t = useTranslations("productPage");
+  const [activeTab, setActiveTab] = useState("description");
+
+  useEffect(() => {
+    if (window.location.hash === "#userReview") {
+      const reviewsHandler = () => {
+        setActiveTab("reviews");
+      };
+      reviewsHandler();
+      setTimeout(() => {
+        const element = document.getElementById("userReview");
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+    }
+  }, []);
 
   const tabTriggerData = [
     {
@@ -31,7 +49,7 @@ const ProductOverview = ({
 
   return (
     <section className="mt-4 w-full max-w-2xl">
-      <Tabs defaultValue="description">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="p-2 gap-2 md:gap-4 rounded-full flex-wrap">
           {tabTriggerData.map((item, index) => (
             <TabsTrigger

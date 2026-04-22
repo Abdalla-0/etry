@@ -1,3 +1,4 @@
+import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
 import { Ttranslations } from "@/lib/types";
 import {
@@ -12,34 +13,34 @@ const QuickActions = ({ t }: { t: Ttranslations }) => {
   const actions = [
     {
       id: 1,
-      label: t("quickActions.viewOrders"),
+      label: t("profile.profile.quickActions.viewOrders"),
       icon: <ShoppingBag size={20} />,
-      href: "/orders",
+      href: Routes.PROFILE_ORDERS,
     },
     {
       id: 2,
-      label: t("quickActions.myWishlist"),
+      label: t("profile.profile.quickActions.myWishlist"),
       icon: <Heart size={20} />,
-      href: "/wishlist",
+      href: Routes.WISHLIST,
     },
     {
       id: 3,
-      label: t("quickActions.accountSettings"),
+      label: t("profile.profile.quickActions.accountSettings"),
       icon: <Settings size={20} />,
-      href: "/settings",
+      href: Routes.PROFILE_SETTINGS,
     },
     {
       id: 4,
-      label: t("quickActions.browseProducts"),
+      label: t("profile.profile.quickActions.browseProducts"),
       icon: <LayoutGrid size={20} />,
-      href: "/shop",
+      href: Routes.SHOP,
     },
   ];
 
   return (
     <div className="grid gap-3">
       <h3 className="text-lg font-semibold mb-2 uppercase tracking-wider">
-        {t("quickActions.title")}
+        {t("profile.profile.quickActions.title")}
       </h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

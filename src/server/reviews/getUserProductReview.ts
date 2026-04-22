@@ -1,12 +1,12 @@
 "use server";
 
 import prisma from "@/lib/prisma";
+import { requireUser } from "../server-utils";
 
-export async function actionGetUserProductReview(
-  productId: string,
-  userId: string,
-) {
+export async function actionGetUserProductReview(productId: string) {
   try {
+    const user = await requireUser();
+    const userId = user?.id;
     const review = await prisma.review.findUnique({
       where: {
         userId_productId: {

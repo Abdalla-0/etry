@@ -46,7 +46,6 @@ export const mapProductToCartItem = (
   };
 };
 
-
 export function getPaginationQuery(params: PaginationParams) {
   const limit = Number(params.limit) || DEFAULT_LIMIT;
   const page = Math.max(1, Number(params.pageNumber) || 1);
@@ -56,10 +55,16 @@ export function getPaginationQuery(params: PaginationParams) {
   return { limit, page, skip, search };
 }
 
-
 export class AuthRequired extends Error {
   constructor(message: string) {
     super(message);
     this.name = "AuthRequired";
   }
 }
+
+export const formatDate = (date: Date, locale: string) =>
+  new Date(date).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });

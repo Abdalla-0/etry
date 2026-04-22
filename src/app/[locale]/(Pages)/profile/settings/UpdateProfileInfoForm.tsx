@@ -14,7 +14,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 const UpdateProfileInfoForm = ({ user }: { user: Session["user"] }) => {
-  const t = useTranslations("forms");
+  const t = useTranslations();
   const [isPending, startTransition] = useTransition();
   const { update } = useSession();
 
@@ -30,24 +30,23 @@ const UpdateProfileInfoForm = ({ user }: { user: Session["user"] }) => {
   const onSubmit = (data: TUpdateInfoSchema) => {
     startTransition(async () => {
       const formData = new FormData();
-      Object.entries(data).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && key !== "image") {
-          formData.append(key, String(value));
-        } else {
-          if (data.image instanceof File) {
-            formData.append("image", data.image);
-          }
-        }
-      });
-      const res = await actionUpdateInfo(formData, user.id);
+      formData.append("name", data.name);
+      formData.append("phone", data.phone || "");
+
+      if (data.image instanceof File) {
+        formData.append("image", data.image);
+      } else if (typeof data.image === "string") {
+        formData.append("image", data.image);
+      }
+
+      const res = await actionUpdateInfo(formData);
       if (res.success) {
         toast.success(t(res.message));
         await update({
-          user: {
-            name: res.user?.name,
-            phone: res.user?.phone,
-            image: res.user?.image,
-          },
+          ...user,
+          name: res.user?.name,
+          phone: res.user?.phone,
+          image: res.user?.image,
         });
       } else {
         toast.error(t(res.message));
@@ -60,17 +59,17 @@ const UpdateProfileInfoForm = ({ user }: { user: Session["user"] }) => {
         <UploadImage
           control={form.control}
           name="image"
-          label="Upload Image"
+          label={t("forms.labels.image")}
         />
         <InputComponent
           control={form.control}
           name="name"
-          label={t("labels.name")}
+          label={t("forms.labels.name")}
         />
         <InputComponent
           control={form.control}
           name="phone"
-          label={t("labels.phone")}
+          label={t("forms.labels.phone")}
           type="tel"
         />
         <Button
@@ -79,7 +78,7 @@ const UpdateProfileInfoForm = ({ user }: { user: Session["user"] }) => {
           className="mt-6 text-xl font-medium"
           disabled={isPending}
         >
-          {t(isPending ? "messages.loading" : "actions.save")}
+          {t(isPending ? "shared.messages.loading" : "shared.actions.save")}
         </Button>
       </form>
     </Form>

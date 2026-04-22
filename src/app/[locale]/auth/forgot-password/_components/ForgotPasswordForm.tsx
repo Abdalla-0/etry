@@ -13,7 +13,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 const ForgotPasswordForm = () => {
-  const t = useTranslations("auth");
+  const t = useTranslations();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const form = useForm({
@@ -47,7 +47,7 @@ const ForgotPasswordForm = () => {
         <InputComponent
           control={form.control}
           name="email"
-          label={t("fields.email.label")}
+          label={t("forms.labels.email")}
           type="email"
         />
         <Button
@@ -56,7 +56,7 @@ const ForgotPasswordForm = () => {
           className="mt-6 text-xl font-medium"
           disabled={isPending}
         >
-          {isPending ? t("messages.loading") : t("forgotPasswordPage.submit")}
+          {isPending ? t("shaed.messages.loading") : t("auth.forgotPasswordPage.submit")}
         </Button>
         <Button
           variant={"link"}
@@ -64,7 +64,7 @@ const ForgotPasswordForm = () => {
           className="text-xl font-medium"
           asChild
         >
-          <Link href={Routes.LOGIN}>{t("forgotPasswordPage.back")}</Link>
+          <Link href={Routes.LOGIN}>{t("auth.forgotPasswordPage.back")}</Link>
         </Button>
       </form>
     </Form>

@@ -1,10 +1,10 @@
 "use server";
 
-import { auth } from "@/auth";
 import { Routes } from "@/constants/enums";
 import prisma from "@/lib/prisma";
 import { TReview } from "@/validation/review";
 import { revalidatePath } from "next/cache";
+import { requireUser } from "../server-utils";
 
 export async function actionReviewHandler(
   data: TReview,
@@ -13,11 +13,8 @@ export async function actionReviewHandler(
 ) {
   try {
     // 1. Check if the user is authenticated
-    const session = await auth();
-    const userId = session?.user?.id;
-
-    if (!userId)
-      return { success: false, message: "shared.messages.haveToLogin" };
+    const user = await requireUser();
+    const userId = user?.id;
 
     // 2. Use Transaction to ensure that all steps are completed or fail together
     await prisma.$transaction(async (tx) => {

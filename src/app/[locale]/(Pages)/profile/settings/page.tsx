@@ -1,36 +1,32 @@
 import { auth } from "@/auth";
-import { CreditCard, RotateCcwKey, UserPen } from "lucide-react";
+import { RotateCcwKey, UserPen } from "lucide-react";
 import ChangePasswordForm from "./ChangePasswordForm";
 import UpdateProfileInfoForm from "./UpdateProfileInfoForm";
+import { getTranslations } from "next-intl/server";
 
 const ProfileSettingsPage = async () => {
+  const t = await getTranslations("profile.settingsPage");
   const session = await auth();
 
   const data = [
     {
-      title: "Update Account Information",
-      description: "Manage your personal details and profile information.",
+      title: t("infoCard.title"),
+      description: t("infoCard.description"),
       icon: UserPen,
       form: UpdateProfileInfoForm,
     },
     {
-      title: "Change Password",
-      description: "Enter your current password to set a new one.",
+      title: t("passwordCard.title"),
+      description: t("passwordCard.description"),
       icon: RotateCcwKey,
-      form: ChangePasswordForm,
-    },
-    {
-      title: "Payment Methods",
-      description: "Enter your current password to set a new one.",
-      icon: CreditCard,
       form: ChangePasswordForm,
     },
   ];
   return (
     <div className="space-y-6">
       <div className="grid gap-1">
-        <h6>Account Settings</h6>
-        <p className="text-muted">Manage your account preferences and security settings.</p>
+        <h6>{t("title")}</h6>
+        <p className="text-muted">{t("description")}</p>
       </div>
       <div className="grid md:grid-cols-2 gap-6">
         {data.map((item, index) => (

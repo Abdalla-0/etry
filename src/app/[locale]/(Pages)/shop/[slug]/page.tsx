@@ -29,7 +29,7 @@ const ProductPage = async ({ params }: Props) => {
   const userId = session?.user?.id;
 
   const existingReview = userId
-    ? await actionGetUserProductReview(product.id, userId)
+    ? await actionGetUserProductReview(product.id)
     : null;
 
   const tShared = await getTranslations("shared");

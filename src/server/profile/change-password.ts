@@ -5,25 +5,28 @@ import {
   changePasswordSchema,
 } from "@/validation/profile";
 import bcrypt from "bcryptjs";
+import { requireUser } from "../server-utils";
 
-export const actionChangePassword = async (
-  data: TChangePasswordSchema,
-  userId: string,
-) => {
+export const actionChangePassword = async (data: TChangePasswordSchema) => {
   try {
-    const validation = changePasswordSchema.safeParse(data);
+    const user = await requireUser();
+    const userId = user?.id;
 
+    const validation = changePasswordSchema.safeParse(data);
     if (!validation.success)
       return { success: false, message: validation.error.issues[0].message };
 
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    if (!user || !user.password)
+    const userFromDB = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { password: true },
+    });
+    if (!userFromDB || !userFromDB.password)
       return { success: false, message: "messages.passwordNotSet" };
 
     const { currentPassword, newPassword } = validation.data;
     const isPasswordMatch = await bcrypt.compare(
       currentPassword,
-      user.password!,
+      userFromDB.password!,
     );
 
     if (!isPasswordMatch)

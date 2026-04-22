@@ -17,9 +17,9 @@ const ProductVarients = ({
 }: Props) => {
   if (!variants || variants.length === 0) return null;
   return (
-    <div className="grid grid-cols-4 mt-4 items-center">
+    <div className="flex gap-6 items-center justify-between mt-4">
       <span className="font-medium">{t("size")}</span>
-      <div className="col-span-3 flex flex-wrap gap-4">
+      <div className="col-span-3 flex flex-wrap gap-3">
         {variants.map((variant) => (
           <button
             key={variant.id}

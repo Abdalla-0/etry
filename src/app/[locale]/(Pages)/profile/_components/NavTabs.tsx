@@ -3,7 +3,7 @@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Routes } from "@/constants/enums";
 import { Link, usePathname } from "@/i18n/navigation";
-import { Package, Settings2, User2 } from "lucide-react";
+import { Package, Settings2, Star, User2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 
@@ -14,6 +14,7 @@ const NavTabs = () => {
 
   const activeTab = useMemo(() => {
     if (pathname.includes(Routes.PROFILE_ORDERS)) return "orders";
+    if (pathname.includes(Routes.PROFILE_REVIEWS)) return "reviews";
     if (pathname.includes(Routes.PROFILE_SETTINGS)) return "settings";
     return "profile";
   }, [pathname]);
@@ -30,6 +31,12 @@ const NavTabs = () => {
       href: Routes.PROFILE_ORDERS,
       icon: Package,
       title: t("orders"),
+    },
+    {
+      value: "reviews",
+      href: Routes.PROFILE_REVIEWS,
+      icon: Star,
+      title: t("reviews"),
     },
     {
       value: "settings",

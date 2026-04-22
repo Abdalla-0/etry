@@ -2,21 +2,20 @@
 import { InputComponent } from "@/components/shared/FormComponents";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
+import { Routes } from "@/constants/enums";
 import { actionChangePassword } from "@/server/profile/change-password";
 import {
   TChangePasswordSchema,
   changePasswordSchema,
 } from "@/validation/profile";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { signOut } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { Session } from "next-auth";
-import { signOut } from "next-auth/react";
-import { Routes } from "@/constants/enums";
 
-const UpdatePasswordForm = ({ user }: { user: Session["user"] }) => {
+const UpdatePasswordForm = () => {
   const t = useTranslations("forms");
   const [isPending, startTransition] = useTransition();
 
@@ -31,7 +30,7 @@ const UpdatePasswordForm = ({ user }: { user: Session["user"] }) => {
 
   const onSubmit = (data: TChangePasswordSchema) => {
     startTransition(async () => {
-      const res = await actionChangePassword(data, user.id);
+      const res = await actionChangePassword(data);
       if (res?.success) {
         toast.success(t(res?.message));
         form.reset();

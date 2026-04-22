@@ -7,6 +7,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { User2 } from "lucide-react";
 import UserDropdown from "./UserDropdown";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 const UserActions = async () => {
   const session = await auth();
@@ -17,10 +19,22 @@ const UserActions = async () => {
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          size="icon"
-          className="text-foreground dark:border-white/10"
+          size="icon-lg"
+          className={cn(
+            "relative text-foreground overflow-hidden ",
+            user?.image ? "border-ring" : "dark:border-white/10",
+          )}
         >
-          <User2 className={"icon-nav"} />
+          {user?.image ? (
+            <Image
+              src={user.image}
+              fill
+              alt="Profile Image"
+              className="object-cover"
+            />
+          ) : (
+            <User2 className={"icon-nav"} />
+          )}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
