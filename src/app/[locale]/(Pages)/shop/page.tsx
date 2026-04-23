@@ -10,6 +10,22 @@ import { CategoriesList, PriceList, RateList } from "./_components";
 import Sidebar from "./_components/Sidebar";
 import FadeInUp from "@/components/application/Animation/FadeInUp";
 
+// meta data
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("shop.title"),
+    description: t("shop.description"),
+  };
+}
+
 type Props = {
   searchParams: Promise<{
     category?: string;

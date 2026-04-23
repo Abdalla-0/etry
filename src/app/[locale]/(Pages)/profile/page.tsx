@@ -5,6 +5,24 @@ import QuickActions from "./_components/QuickActions";
 import Stats from "./_components/Stats";
 import { getUserStats } from "@/server/profile";
 
+// meta data
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("profile.main"),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
+
 const ProfilePage = async () => {
   const session = await auth();
   const t = await getTranslations();

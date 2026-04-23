@@ -58,14 +58,14 @@ const LoginForm = ({ callbackUrl }: { callbackUrl: string }) => {
           label={t("labels.password")}
           type="password"
         />
-        <div className="flex items-center justify-between">
-          <CheckboxComponent
+        <div className="flex items-center justify-end">
+          {/* <CheckboxComponent
             control={form.control}
             id="remember"
             name="remember"
             label={t("labels.remember")}
             className="rounded"
-          />
+          /> */}
           <Button
             variant={"link"}
             type="button"

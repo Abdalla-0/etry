@@ -4,6 +4,24 @@ import ChangePasswordForm from "./ChangePasswordForm";
 import UpdateProfileInfoForm from "./UpdateProfileInfoForm";
 import { getTranslations } from "next-intl/server";
 
+// meta data
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("profile.settings"),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
+
 const ProfileSettingsPage = async () => {
   const t = await getTranslations("profile.settingsPage");
   const session = await auth();

@@ -1,17 +1,45 @@
 import BreadcrumbComponent from "@/components/shared/BreadcrumbComponent";
 import { Routes } from "@/constants/enums";
-import { actionGetSingleProduct } from "@/server/produscts/get";
+import {
+  actionGetProductMetadata,
+  actionGetSingleProduct,
+} from "@/server/produscts/get";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { auth } from "@/auth";
+import { actionGetProductReviews } from "@/server/reviews/get";
 import { actionGetUserProductReview } from "@/server/reviews/getUserProductReview";
 import ProductDetails from "./_components/ProductDetails";
 import ProductOverview from "./_components/ProductOverview";
-import { actionGetProductReviews } from "@/server/reviews/get";
 
 type Props = { params: Promise<{ slug: string; locale: string }> };
 
+// meta data
+export async function generateMetadata({ params }: Props) {
+  const { locale, slug } = await params;
+  const { data } = await actionGetProductMetadata(slug, locale);
+  return {
+    title: data?.title || "Product Not Found",
+    description: data?.description?.slice(0, 160) || "",
+
+    openGraph: {
+      // images: data?.mainImage ? [data.mainImage] : [],
+      images: data?.mainImage
+        ? [
+            {
+              url: data.mainImage,
+              width: 1200,
+              height: 630,
+              alt: data?.title || "Product Not Found",
+            },
+          ]
+        : [],
+    },
+  };
+}
+
+// main
 const ProductPage = async ({ params }: Props) => {
   const { slug, locale } = await params;
   const product = await actionGetSingleProduct(slug, locale);

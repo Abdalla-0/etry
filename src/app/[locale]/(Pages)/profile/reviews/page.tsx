@@ -8,7 +8,25 @@ import { ArrowRight, Star } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 
-const page = async () => {
+// meta data
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("profile.reviews"),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
+
+const reviewsPage = async () => {
   const { data: reviews } = await actionGetUserReviews();
   const locale = await getLocale();
   const t = await getTranslations("profile.reviewsPage");
@@ -81,4 +99,4 @@ const page = async () => {
   );
 };
 
-export default page;
+export default reviewsPage;

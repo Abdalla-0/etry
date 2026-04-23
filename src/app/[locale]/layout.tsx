@@ -7,12 +7,29 @@ import { Directions, Languages } from "@/constants/enums";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import "@/styles/globals.css";
-import type { Metadata } from "next";
 import { SessionProvider } from "next-auth/react";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Cairo, Nunito, Poppins, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const brandName = t("brandName");
+
+  return {
+    title: {
+      template: `%s | ${brandName}`,
+      default: brandName,
+    },
+    description: t("defaultDescription"),
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -42,11 +59,6 @@ const nunito = Nunito({
   subsets: ["latin"],
   variable: "--font-nunito",
 });
-
-export const metadata: Metadata = {
-  title: "Etry",
-  description: "The best place to find the best perfumes.",
-};
 
 export default async function RootLayout({
   children,

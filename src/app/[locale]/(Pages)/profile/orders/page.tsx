@@ -3,6 +3,25 @@ import { actionGetUserOrders } from "@/server/order/get";
 import { DataTable } from "@/components/shared/DataTable/DataTable";
 import { TSort } from "@/lib/types";
 import { GetColumns } from "./_components/columns";
+import { getTranslations } from "next-intl/server";
+
+// meta data
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("profile.orders"),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
 
 type Props = {
   searchParams: Promise<{

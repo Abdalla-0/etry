@@ -1,10 +1,26 @@
 import BreadcrumbComponent from "@/components/shared/BreadcrumbComponent";
 import SectionHeader from "@/components/shared/Text/SectionHeader";
 import { Routes } from "@/constants/enums";
- import { getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import Testimonials from "@/components/application/Testimonials";
 import FadeInUp from "@/components/application/Animation/FadeInUp";
 import { actionGetTestimonilasReviews } from "@/server/reviews/get";
+
+// meta data
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("about.title"),
+    description: t("about.description"),
+  };
+}
 
 const AboutPage = async () => {
   const t = await getTranslations();
@@ -15,7 +31,10 @@ const AboutPage = async () => {
       title: t("aboutPage.cards.vision.title"),
       description: t("aboutPage.cards.vision.description"),
     },
-    { title: t("aboutPage.cards.goal.title"), description: t("aboutPage.cards.goal.description") },
+    {
+      title: t("aboutPage.cards.goal.title"),
+      description: t("aboutPage.cards.goal.description"),
+    },
     {
       title: t("aboutPage.cards.challenges.title"),
       description: t("aboutPage.cards.challenges.description"),
@@ -67,7 +86,11 @@ const AboutPage = async () => {
             </div>
           </div>
         </div>
-        <Testimonials className="mt-8!" titleClassName="text-5xl!" reviews={reviews.data} />
+        <Testimonials
+          className="mt-8!"
+          titleClassName="text-5xl!"
+          reviews={reviews.data}
+        />
       </div>
     </FadeInUp>
   );

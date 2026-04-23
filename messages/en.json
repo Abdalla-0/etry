@@ -1,4 +1,30 @@
 {
+  "Metadata": {
+    "brandName": "Etry: Online Perfume Store",
+    "defaultDescription": "The best place to find the best perfumes.",
+    "home": {
+      "title": "Etry | Discover The Art of Luxury Perfumes & Rare Scents",
+      "description": "Experience true luxury with Etry. Discover an exclusive collection of premium oriental and international fragrances. Shop now for the finest scents."
+    },
+    "shop": {
+      "title": "Shop - Browse Luxury Perfumes",
+      "description": "Explore our wide range of men's, women's, and oriental perfumes. We offer the best prices and finest international scents all in one place."
+    },
+    "about": {
+      "title": "About Us - A Passion for Luxury Scents",
+      "description": "Discover the story of Etry. We pride ourselves on offering the finest authentic perfumes and oils that embody elegance and luxury since our inception."
+    },
+    "contact": {
+      "title": "Contact Us - We Are Here to Help",
+      "description": "Have questions about our perfumes? Contact the Etry customer service team now. We are available to answer your inquiries and provide support for the best shopping experience."
+    },
+    "profile": {
+      "main": "My Profile",
+      "orders": "My Orders",
+      "reviews": "My Reviews",
+      "settings": "Account Settings"
+    }
+  },
   "admin": {
     "actions": {
       "addCategory": "Add Category",

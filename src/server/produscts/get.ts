@@ -177,3 +177,30 @@ export const actionGetSingleProduct = async (slug: string, locale: string) => {
     console.log(error);
   }
 };
+
+export async function actionGetProductMetadata(slug: string, locale: string) {
+  try {
+    const product = await prisma.product.findUnique({
+      where: { slug },
+      select: {
+        translations: {
+          where: { language: locale },
+          select: { title: true, description: true },
+        },
+        image: true,
+        slug: true,
+      },
+    });
+    if (!product)
+      return { success: false, message: "shared.messages.productNotFound" };
+    const data = {
+      title: product.translations[0].title,
+      description: product.translations[0].description,
+      mainImage: product.image,
+    };
+    return { success: true, message: "shared.messages.success", data };
+  } catch (error) {
+    console.log(error);
+    return { success: false, message: "shared.messages.error" };
+  }
+}

@@ -4,7 +4,23 @@ import ImgSrc from "@/assets/images/shared/contact.jpg";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
-const page = async () => {
+// meta data
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("contact.title"),
+    description: t("contact.description"),
+  };
+}
+
+const ContactUsPage = async () => {
   const t = await getTranslations("contactPage");
   return (
     <section className="section-margin">
@@ -34,4 +50,4 @@ const page = async () => {
   );
 };
 
-export default page;
+export default ContactUsPage;
