@@ -40,12 +40,17 @@ export async function GET(req: NextRequest) {
       });
 
     // 4. إنشاء جلسة الدفع
+
+    const host = req.headers.get("host");
+    const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
+    const domain = `${protocol}://${host}`;
+
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items,
       mode: "payment",
-      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/checkout/success?orderId=${orderId}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/checkout/cancel`,
+      success_url: `${domain}/checkout/success?orderId=${orderId}`,
+      cancel_url: `${domain}/checkout/cancel`,
       metadata: { orderId },
     });
 

@@ -490,7 +490,8 @@
       "productUpdated": "Product updated successfully.",
       "contactSent": "Your message has been received. We will get back to you soon.",
       "unauthorized": "You must log in to perform this action.",
-      "forbidden": "You are not allowed to perform this action."
+      "forbidden": "You are not allowed to perform this action.",
+      "alreadyVerified": "Email already verified."
     }
   },
   "auth": {

@@ -56,7 +56,7 @@ const ForgotPasswordForm = () => {
           className="mt-6 text-xl font-medium"
           disabled={isPending}
         >
-          {isPending ? t("shaed.messages.loading") : t("auth.forgotPasswordPage.submit")}
+          {isPending ? t("forms.messages.loading") : t("auth.forgotPasswordPage.submit")}
         </Button>
         <Button
           variant={"link"}

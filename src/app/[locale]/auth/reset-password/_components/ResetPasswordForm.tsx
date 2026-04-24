@@ -15,7 +15,7 @@ import { toast } from "sonner";
 
 const ResetPasswordForm = () => {
   const token = useSearchParams().get("token");
-  const t = useTranslations("auth");
+  const t = useTranslations();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const form = useForm({
@@ -52,13 +52,13 @@ const ResetPasswordForm = () => {
           <InputComponent
             control={form.control}
             name="password"
-            label={t("fields.password.label")}
+            label={t("forms.labels.password")}
             type="password"
           />
           <InputComponent
             control={form.control}
             name="confirmPassword"
-            label={t("fields.confirmPassword.label")}
+            label={t("forms.labels.confirmPassword")}
             type="password"
           />
           <input
@@ -72,7 +72,7 @@ const ResetPasswordForm = () => {
             className="mt-6 text-xl font-medium"
             disabled={isPending}
           >
-            {isPending ? t("messages.loading") : t("resetPasswordPage.submit")}
+            {isPending ? t("forms.messages.loading") : t("auth.resetPasswordPage.submit")}
           </Button>
           <Button
             variant={"link"}
@@ -80,7 +80,7 @@ const ResetPasswordForm = () => {
             className="text-xl font-medium"
             asChild
           >
-            <Link href={Routes.LOGIN}>{t("resetPasswordPage.back")}</Link>
+            <Link href={Routes.LOGIN}>{t("auth.resetPasswordPage.back")}</Link>
           </Button>
         </form>
       </Form>

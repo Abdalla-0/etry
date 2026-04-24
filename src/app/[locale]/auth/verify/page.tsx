@@ -10,7 +10,7 @@ interface Props {
 }
 
 const VerifyPage = async ({ searchParams }: Props) => {
-  const t = await getTranslations("auth.VerifyPage");
+  const t = await getTranslations();
   const { token } = await searchParams;
   const res = await actionVerifyEmail(token);
 
@@ -19,22 +19,22 @@ const VerifyPage = async ({ searchParams }: Props) => {
       {res.success ? (
         <div className="element-center flex-col gap-2">
           <Verified className="text-green-700 size-25" />
-          <h1 className="text-green-700">{t("success.title")}</h1>
+          <h1 className="text-green-700">{t("auth.VerifyPage.success.title")}</h1>
 
-          <p className="text-green-600 text-xl">{t("success.message")}</p>
+          <p className="text-green-600 text-xl">{t("auth.VerifyPage.success.message")}</p>
         </div>
       ) : (
         <div className="element-center flex-col gap-2">
           <CircleX className="text-red-700 size-25" />
 
-          <h1 className="text-red-700">{t("error.title")}</h1>
+          <h1 className="text-red-700">{t("auth.VerifyPage.error.title")}</h1>
 
-          <p className="text-red-600 text-xl">{t("error.message")}</p>
+          <p className="text-red-600 text-xl">{t(res.message)}</p>
         </div>
       )}
 
       <Button asChild>
-        <Link href={Routes.LOGIN}>{t("action")}</Link>
+        <Link href={Routes.LOGIN}>{t("auth.VerifyPage.action")}</Link>
       </Button>
     </section>
   );

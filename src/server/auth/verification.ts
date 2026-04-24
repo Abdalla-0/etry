@@ -17,36 +17,47 @@ export const actionVerifyEmail = async (
   token: string,
 ): Promise<TServerActionResponse> => {
   try {
+    if (!token)
+      return { success: false, message: "forms.messages.tokenNotFound" };
+
     const verificationToken = await prisma.verificationToken.findUnique({
       where: { token },
     });
 
     if (!verificationToken)
-      return { success: false, message: "messages.tokenNotFound" };
+      return { success: false, message: "forms.messages.tokenNotFound" };
 
     const isExpired = new Date(verificationToken.expires) < new Date();
 
-    if (isExpired) return { success: false, message: "messages.tokenExpired" };
+    if (isExpired)
+      return { success: false, message: "forms.messages.tokenExpired" };
 
     const user = await prisma.user.findUnique({
       where: { email: verificationToken.email },
+      select: { id: true, emailVerified: true },
     });
 
-    if (!user) return { success: false, message: "messages.userNotFound" };
+    if (!user)
+      return { success: false, message: "forms.messages.userNotFound" };
 
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { emailVerified: new Date() },
-    });
+    if (user.emailVerified)
+      return { success: true, message: "forms.messages.alreadyVerified" };
 
-    await prisma.verificationToken.delete({
-      where: { id: verificationToken.id },
-    });
+    await prisma.$transaction([
+      prisma.user.update({
+        where: { id: user.id },
+        data: { emailVerified: new Date() },
+      }),
+      prisma.verificationToken.delete({ where: { id: verificationToken.id } }),
+    ]);
 
-    return { success: true, message: "messages.successVerify" };
+    return { success: true, message: "forms.messages.successVerify" };
   } catch (error) {
-    console.log(error);
-    return { success: false, message: "messages.error" };
+    console.error(
+      "Verification Error:",
+      error instanceof Error ? error.message : "Unknown error",
+    );
+    return { success: false, message: "forms.messages.error" };
   }
 };
 
@@ -65,7 +76,8 @@ export const actionForgotPassword = async (
       where: { email },
     });
 
-    if (!user) return { success: false, message: "messages.userNotFound" };
+    if (!user)
+      return { success: false, message: "forms.messages.userNotFound" };
 
     const resetPasswordToken = await generateResetPasswordToken(email);
 
@@ -74,10 +86,10 @@ export const actionForgotPassword = async (
       resetPasswordToken.token,
     );
 
-    return { success: true, message: "messages.resetPasswordSend" };
+    return { success: true, message: "forms.messages.resetPasswordSend" };
   } catch (error) {
     console.log(error);
-    return { success: false, message: "messages.error" };
+    return { success: false, message: "forms.messages.error" };
   }
 };
 
@@ -97,17 +109,19 @@ export const actionResetPassword = async (
     });
 
     if (!resetPasswordToken)
-      return { success: false, message: "messages.tokenNotFound" };
+      return { success: false, message: "forms.messages.tokenNotFound" };
 
     const isExpired = new Date(resetPasswordToken.expires) < new Date();
 
-    if (isExpired) return { success: false, message: "messages.tokenExpired" };
+    if (isExpired)
+      return { success: false, message: "forms.messages.tokenExpired" };
 
     const user = await prisma.user.findUnique({
       where: { email: resetPasswordToken.email },
     });
 
-    if (!user) return { success: false, message: "messages.userNotFound" };
+    if (!user)
+      return { success: false, message: "forms.messages.userNotFound" };
 
     const salt = await bcrypt.genSalt(10);
     const hashPassword = await bcrypt.hash(password, salt);
@@ -120,10 +134,10 @@ export const actionResetPassword = async (
     await prisma.resetPasswordToken.delete({
       where: { id: resetPasswordToken.id },
     });
-    return { success: true, message: "messages.successResetPassword" };
+    return { success: true, message: "forms.messages.successResetPassword" };
   } catch (error) {
     console.log(error);
-    return { success: false, message: "messages.error" };
+    return { success: false, message: "forms.messages.error" };
   }
 };
 
