@@ -446,7 +446,7 @@
         "max": "Message is too long."
       },
       "comment": {
-        "min": "Please write at least 10 characters.",
+        "min": "Please write at least 2 characters.",
         "max": "Comment is too long. Please write at most 1000 characters."
       }
     },

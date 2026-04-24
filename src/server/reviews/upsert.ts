@@ -2,9 +2,10 @@
 
 import { Routes } from "@/constants/enums";
 import prisma from "@/lib/prisma";
-import { TReview } from "@/validation/review";
+import { reviewSchema, TReview } from "@/validation/review";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "../server-utils";
+import { AuthRequired } from "@/lib/utils";
 
 export async function actionReviewHandler(
   data: TReview,
@@ -16,7 +17,12 @@ export async function actionReviewHandler(
     const user = await requireUser();
     const userId = user?.id;
 
-    // 2. Use Transaction to ensure that all steps are completed or fail together
+    // 2. Validate the data
+    const validation = reviewSchema.safeParse(data);
+    if (!validation.success)
+      return { success: false, message: validation.error.issues[0].message };
+    
+    // 3. Use Transaction to ensure that all steps are completed or fail together
     await prisma.$transaction(async (tx) => {
       // a- create or update review
       await tx.review.upsert({
@@ -57,11 +63,17 @@ export async function actionReviewHandler(
       });
     });
 
-    // 3. Revalidate the page
+    // 4. Revalidate the page
     revalidatePath(`${Routes.SHOP}/${productSlug}`);
     return { success: true };
   } catch (error) {
     console.error("Review Error:", error);
+    if (error instanceof AuthRequired) {
+      return {
+        success: false,
+        message: error.message,
+      };
+    }
     return { success: false, message: "shared.messages.error" };
   }
 }

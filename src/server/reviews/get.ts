@@ -1,7 +1,6 @@
 "use server";
 
 import prisma from "@/lib/prisma";
-import { requireUser } from "../server-utils";
 type Pagination = {
   skip?: number;
   take?: number;
@@ -12,14 +11,9 @@ export async function actionGetProductReviews(
   pagination?: Pagination,
 ) {
   try {
-    const user = await requireUser();
-    const userId = user?.id;
     const [reviews, totalCount] = await Promise.all([
       prisma.review.findMany({
-        where: {
-          ...(productId && { productId }),
-          ...(userId && { userId }),
-        },
+        where: { productId },
         skip: pagination?.skip,
         take: pagination?.take,
         include: {
@@ -29,10 +23,7 @@ export async function actionGetProductReviews(
         orderBy: { createdAt: "desc" },
       }),
       prisma.review.count({
-        where: {
-          ...(productId && { productId }),
-          ...(userId && { userId }),
-        },
+        where: { productId },
       }),
     ]);
 

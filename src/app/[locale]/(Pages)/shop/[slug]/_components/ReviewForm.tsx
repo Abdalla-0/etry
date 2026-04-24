@@ -80,7 +80,11 @@ const AddReviewForm = ({ review, productId, productSlug, type }: Props) => {
   };
 
   return (
-    <form id="userReview" onSubmit={handleSubmit(onSubmit)} className="space-y-6 pt-6">
+    <form
+      id="userReview"
+      onSubmit={handleSubmit(onSubmit)}
+      className="space-y-6 pt-6"
+    >
       <h3 className="text-2xl font-bold tracking-tight">
         {t(
           type === "add" ? "productPage.writeReview" : "productPage.editReview",
@@ -122,6 +126,11 @@ const AddReviewForm = ({ review, productId, productSlug, type }: Props) => {
               />
             )}
           />
+          {errors.comment && (
+            <p className="text-destructive text-xs mt-1">
+              {t(errors.comment.message!)}
+            </p>
+          )}
         </div>
 
         <div className="flex justify-between">

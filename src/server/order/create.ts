@@ -5,6 +5,7 @@ import { checkoutSchema, TCheckoutSchema } from "@/validation/checkout";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "../server-utils";
 import { Routes } from "@/constants/enums";
+import { AuthRequired } from "@/lib/utils";
 
 export async function actionCreateOrder(
   checkoutData: TCheckoutSchema,
@@ -154,9 +155,19 @@ export async function actionCreateOrder(
     }
     // 4. تحديث الكاش وإرجاع النجاح
     revalidatePath(Routes.PROFILE_ORDERS);
-    return { success: true, orderId: newOrder.id };
+    return {
+      success: true,
+      message: "checkoutPage.messages.success",
+      orderId: newOrder.id,
+    };
   } catch (error) {
     console.error("Order Action Error:", error);
+    if (error instanceof AuthRequired) {
+      return {
+        success: false,
+        message: error.message,
+      };
+    }
     return { success: false, message: "shared.messages.error" };
   }
 }

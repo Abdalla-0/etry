@@ -17,9 +17,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
-  const t = useTranslations("checkoutPage");
-  const tForms = useTranslations("forms");
-  const tActions = useTranslations("shared.actions");
+  const t = useTranslations();
   const [isPending, startTransition] = useTransition();
   const dispatch = useAppDispatch();
   const router = useRouter();
@@ -38,8 +36,16 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
   });
 
   const methods = [
-    { id: "CASH", label: t("cashOnDelivery"), icon: <Banknote size={20} /> },
-    { id: "CARD", label: t("creditCard"), icon: <CreditCard size={20} /> },
+    {
+      id: "CASH",
+      label: t("checkoutPage.cashOnDelivery"),
+      icon: <Banknote size={20} />,
+    },
+    {
+      id: "CARD",
+      label: t("checkoutPage.creditCard"),
+      icon: <CreditCard size={20} />,
+    },
   ];
 
   const onSubmit = async (values: TCheckoutSchema) => {
@@ -53,10 +59,10 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
 
       if (result.success) {
         if (values.paymentMethod === "CASH") {
-          dispatch(ClearCart());
-          toast.success(t("checkoutPage.messages.success"));
+          toast.success(t(result.message || "checkoutPage.messages.success"));
           form.reset();
           router.push(`/checkout/success?orderId=${result.orderId}`);
+          dispatch(ClearCart());
         } else {
           if (result.url) {
             window.location.href = result.url;
@@ -76,22 +82,22 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
         {/* Contact Information */}
         <div className="lg:col-span-2 space-y-8">
           <section className="space-y-4">
-            <h3 className="h5">{t("contactInfo")}</h3>
+            <h3 className="h5">{t("checkoutPage.contactInfo")}</h3>
             <div className="grid md:grid-cols-3 gap-4">
               <InputComponent
                 control={form.control}
                 name="firstName"
-                label={tForms("labels.firstName")}
+                label={t("forms.labels.firstName")}
               />
               <InputComponent
                 control={form.control}
                 name="lastName"
-                label={tForms("labels.lastName")}
+                label={t("forms.labels.lastName")}
               />
               <InputComponent
                 control={form.control}
                 name="phone"
-                label={tForms("labels.phone")}
+                label={t("forms.labels.phone")}
                 type="tel"
               />
             </div>
@@ -99,35 +105,35 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
           <hr className="border-dashed border-muted/50" />
           {/* Billing Address */}
           <section className="space-y-4">
-            <h3 className="h5">{t("shippingAddress")}</h3>
+            <h3 className="h5">{t("checkoutPage.shippingAddress")}</h3>
 
             <InputComponent
               control={form.control}
               name="address"
-              label={tForms("labels.address")}
+              label={t("forms.labels.address")}
             />
             <div className="grid md:grid-cols-3 gap-4">
               <InputComponent
                 control={form.control}
                 name="city"
-                label={tForms("labels.city")}
+                label={t("forms.labels.city")}
               />
               <InputComponent
                 control={form.control}
                 name="state"
-                label={tForms("labels.state")}
+                label={t("forms.labels.state")}
               />
               <InputComponent
                 control={form.control}
                 name="zipCode"
-                label={tForms("labels.zipCode")}
+                label={t("forms.labels.zipCode")}
               />
             </div>
           </section>
           <hr className="border-dashed border-muted/50" />
           {/* Payment Methods */}
           <section className="space-y-4">
-            <h3 className="h5">{t("paymentMethods")}</h3>
+            <h3 className="h5">{t("checkoutPage.paymentMethods")}</h3>
             <RadioGroupComponent
               control={form.control}
               name="paymentMethod"
@@ -138,7 +144,7 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
           {/* Actions Buttons */}
           <div className="flex gap-4">
             <Button type="submit" disabled={isPending} className="flex-1">
-              {tActions("placeOrder")}
+              {t("shared.actions.placeOrder")}
             </Button>
             <Button
               variant={"outline"}
@@ -147,7 +153,7 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
               className="flex-1"
               onClick={() => form.reset()}
             >
-              {tActions("cancel")}
+              {t("shared.actions.cancel")}
             </Button>
           </div>
         </div>
