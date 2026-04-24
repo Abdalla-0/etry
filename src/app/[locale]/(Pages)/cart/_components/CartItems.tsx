@@ -1,4 +1,5 @@
 import BtnAddCartItem from "@/components/application/BtnAddCartItem";
+import ProductPrice from "@/components/application/Product/ProductPrice";
 import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
 import { TCartItem } from "@/lib/types";
@@ -57,14 +58,10 @@ const CartItems = ({ cart }: { cart: TCartItem[] }) => {
                   </span>
                 )}
                 {/* price  */}
-                <div className="flex gap-2">
-                  <span>
-                    {item.discount ? item.price - item.discount : item.price}
-                  </span>
-                  {item.discount && (
-                    <del className="text-muted line-through">{item.price}</del>
-                  )}
-                </div>
+                <ProductPrice
+                  productPrice={item.price}
+                  productDiscount={item.discount}
+                />
               </div>
               {/* actions  */}
               <div className="flex gap-6 items-center justify-between">

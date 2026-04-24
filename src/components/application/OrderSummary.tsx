@@ -13,6 +13,8 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Button } from "../ui/button";
 import OrderSummarySkeleton from "./Feedback/Skeleton/OrderSummarySkeleton";
+import { formatCurrency } from "@/lib/utils";
+import ProductPrice from "./Product/ProductPrice";
 
 type Props = {
   showProducts?: boolean;
@@ -52,7 +54,10 @@ const OrderSummary = ({
               <h3 className="h5 mb-4">{tOrder("products")}</h3>
               <div className="grid gap-2">
                 {products?.map((product) => (
-                  <div key={product.productId} className="flex gap-2 border-dashed border-b border-muted/20 pb-2 last:border-0 last:pb-0">
+                  <div
+                    key={product.productId}
+                    className="flex gap-2 border-dashed border-b border-muted/20 pb-2 last:border-0 last:pb-0"
+                  >
                     <div className="relative border border-primary border-dashed rounded-lg w-20 h-25 overflow-hidden">
                       <Image
                         src={product.image}
@@ -74,18 +79,10 @@ const OrderSummary = ({
                         {product.quantity}x
                       </span>
                       {/* price  */}
-                      <div className="flex gap-2">
-                        <span>
-                          {product.discount
-                            ? product.price - product.discount
-                            : product.price}
-                        </span>
-                        {product.discount && (
-                          <del className="text-muted line-through">
-                            {product.price}
-                          </del>
-                        )}
-                      </div>
+                      <ProductPrice
+                        productPrice={product.price}
+                        productDiscount={product.discount}
+                      />
                     </div>
                   </div>
                 ))}
@@ -96,19 +93,19 @@ const OrderSummary = ({
         )}
         <div>
           <h3 className="h5 mb-4">{tOrder("paymentSummary")}</h3>
-          <div className="flex products-center justify-between">
+          <div className="flex items-center justify-between">
             <span>{tOrder("subtotal")}</span>
-            <span>EGP{cartSubtotal}</span>
+            <span>{formatCurrency(cartSubtotal)}</span>
           </div>
           <div className="flex products-center justify-between">
             <span>{tOrder("discount")}</span>
-            <span>EGP{cartTotalDiscount}</span>
+            <span>{formatCurrency(cartTotalDiscount)}</span>
           </div>
         </div>
         <hr className="border-muted/50" />
         <div className="flex products-center justify-between">
           <span className="h5">{tOrder("total")}</span>
-          <span className="h5">EGP{cartFinalTotal}</span>
+          <span className="h5">{formatCurrency(cartFinalTotal)}</span>
         </div>
 
         {showButton && (

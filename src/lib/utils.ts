@@ -9,6 +9,18 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export const formatCurrency = (number: number) => {
+  const CURRENCY_FORMATTER = new Intl.NumberFormat("en-EG", {
+    currency: "EGP",
+    style: "currency",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  return CURRENCY_FORMATTER.format(number);
+};
+
+
+
 export function generateSlug(name: string) {
   if (!name) throw new Error("Name is required");
 

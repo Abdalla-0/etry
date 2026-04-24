@@ -1,5 +1,5 @@
 "use client";
-import { CheckboxComponent, InputComponent } from "@/components/shared/FormComponents";
+import { InputComponent } from "@/components/shared/FormComponents";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { Routes } from "@/constants/enums";

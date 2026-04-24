@@ -1,6 +1,7 @@
+import { BASE_URL } from "@/constants/variables";
+import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
-import prisma from "@/lib/prisma";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -41,16 +42,14 @@ export async function GET(req: NextRequest) {
 
     // 4. إنشاء جلسة الدفع
 
-    const host = req.headers.get("host");
-    const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
-    const domain = `${protocol}://${host}`;
+
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items,
       mode: "payment",
-      success_url: `${domain}/checkout/success?orderId=${orderId}`,
-      cancel_url: `${domain}/checkout/cancel`,
+      success_url: `${BASE_URL}/checkout/success?orderId=${orderId}`,
+      cancel_url: `${BASE_URL}/checkout/cancel`,
       metadata: { orderId },
     });
 

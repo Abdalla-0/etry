@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import ProductRate from "../ProductRate";
 import AddWishlistItem from "./AddWishlistItem";
+import ProductPrice from "./ProductPrice";
 type Props = {
   product: TProduct;
 };
@@ -53,19 +54,10 @@ const Product = ({ product }: Props) => {
                 {product.translations[0]?.title}
               </h3>
             </Link>
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-lg flex items-center gap-1">
-                EGP{" "}
-                {product.discount
-                  ? product.price - product.discount
-                  : product.price}
-              </span>
-              {product.discount && product.discount > 0 ? (
-                <del className="text-muted line-through">
-                  EGP{product.price}
-                </del>
-              ) : null}
-            </div>
+            <ProductPrice
+              productPrice={product.price}
+              productDiscount={product.discount}
+            />
           </div>
           <AddCartItemModal product={product} />
         </div>
