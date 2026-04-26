@@ -4,6 +4,7 @@ import slugify from "slugify";
 import { twMerge } from "tailwind-merge";
 import { PaginationParams, TCartItem, TProduct } from "./types";
 import { DEFAULT_LIMIT } from "@/constants/variables";
+import { getProductData } from "./product";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -18,8 +19,6 @@ export const formatCurrency = (number: number) => {
   });
   return CURRENCY_FORMATTER.format(number);
 };
-
-
 
 export function generateSlug(name: string) {
   if (!name) throw new Error("Name is required");
@@ -39,6 +38,7 @@ export const mapProductToCartItem = (
   variantId?: string,
 ): TCartItem => {
   const variant = product.variants?.find((v) => v.id === variantId);
+  const { basePrice, discount, stock } = getProductData(product, variantId);
 
   return {
     slug: product.slug,
@@ -50,10 +50,10 @@ export const mapProductToCartItem = (
     categories: product.categories.map(
       (cat) => cat.category.translations[0]?.title || "",
     ),
-    price: variant?.price ?? product.price,
-    discount: product.discount || 0,
+    price: basePrice,
+    discount: discount,
     sizeLabel: variant?.sizeLabel,
-    stock: variant?.stock ?? product.stock,
+    stock: stock,
     maxQuantity: product.maxQuantity || 0,
   };
 };

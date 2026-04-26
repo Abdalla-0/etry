@@ -37,10 +37,10 @@ type PrismaProduct = Prisma.ProductGetPayload<{
   };
 }>;
 
-// 2. إضافة الخاصية الإضافية (isLiked) للنوع
 export type TProduct = PrismaProduct & {
   isLiked?: boolean;
 };
+
 export interface IProductOptions {
   limit?: number;
   pageNumber?: number;

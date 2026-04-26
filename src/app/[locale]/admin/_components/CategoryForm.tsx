@@ -77,7 +77,7 @@ const CategoriesForm = ({ type, category }: Props) => {
           label="Upload Image"
           currentImage={category?.image as string | null}
         />
-        <div className="flex-1 space-y-6">
+        <div className="min-w-0 space-y-6">
           <InputComponent
             control={form.control}
             name={"name"}

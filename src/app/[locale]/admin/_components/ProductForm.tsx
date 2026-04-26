@@ -55,6 +55,7 @@ const ProductsForm = ({ type, product, categories }: Props) => {
           sizeLabel: variant.sizeLabel,
           price: variant.price,
           stock: variant.stock,
+          discount: variant.discount,
         })) ?? [],
       // gallery: product?.gallery ?? [],
       // isPublished: product?.isPublished ?? false,
@@ -111,7 +112,7 @@ const ProductsForm = ({ type, product, categories }: Props) => {
   return (
     <Form {...form}>
       <form
-        className="flex flex-col md:flex-row gap-10"
+        className="grid md:grid-cols-[auto_1fr] gap-10"
         onSubmit={form.handleSubmit(onSubmit)}
       >
         <UploadImage
@@ -120,7 +121,7 @@ const ProductsForm = ({ type, product, categories }: Props) => {
           label="Upload Image"
           currentImage={product?.image as string | null}
         />
-        <div className="flex-1 space-y-6">
+        <div className="min-w-0 space-y-6">
           <InputComponent
             control={form.control}
             name={"name"}

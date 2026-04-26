@@ -14,6 +14,7 @@ import CartItems from "./_components/CartItems";
 
 const CartPage = () => {
   const cart = useAppSelector((state) => state.cart.cartItems);
+  
   const t = useTranslations("cartPage");
   const tShared = useTranslations("shared");
   const dispatch = useAppDispatch();

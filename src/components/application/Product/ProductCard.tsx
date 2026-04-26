@@ -2,16 +2,20 @@
 import AddCartItemModal from "@/components/shared/Modals/AddCartItemModal";
 import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
+import { getProductData } from "@/lib/product";
 import { TProduct } from "@/lib/types";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import ProductRate from "../ProductRate";
 import AddWishlistItem from "./AddWishlistItem";
 import ProductPrice from "./ProductPrice";
+
 type Props = {
   product: TProduct;
 };
-const Product = ({ product }: Props) => {
+const ProductCard = ({ product }: Props) => {
+  const { basePrice, finalPrice, hasDiscount, hasStock } =
+    getProductData(product);
   const t = useTranslations("shared.productProps");
   return (
     <div className="relative rounded-2xl overflow-hidden">
@@ -42,7 +46,7 @@ const Product = ({ product }: Props) => {
           rating={product.averageRating}
           reviewsCount={product.reviewsCount}
         />
-        {product?.stock > 0 || product?.variants?.some((v) => v.stock > 0) ? (
+        {hasStock ? (
           <p className="text-muted text-sm">{t("inStock")}</p>
         ) : (
           <p className="text-destructive text-sm">{t("stockOut")}</p>
@@ -55,8 +59,9 @@ const Product = ({ product }: Props) => {
               </h3>
             </Link>
             <ProductPrice
-              productPrice={product.price}
-              productDiscount={product.discount}
+              basePrice={basePrice}
+              finalPrice={finalPrice}
+              hasDiscount={hasDiscount}
             />
           </div>
           <AddCartItemModal product={product} />
@@ -66,4 +71,4 @@ const Product = ({ product }: Props) => {
   );
 };
 
-export default Product;
+export default ProductCard;

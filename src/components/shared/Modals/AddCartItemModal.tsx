@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 import CustomModal from "./CustomModal";
+import ProductPrice from "@/components/application/Product/ProductPrice";
 
 type Props = {
   product: TProduct;
@@ -25,16 +26,18 @@ const AddCartItemModal = ({ product }: Props) => {
     selectedVariant,
     setSelectedVariant,
     finalPrice,
-    currentPrice,
-    inStock,
+    basePrice,
+    stock,
+    hasDiscount,
+    hasStock,
   } = useProduct(product);
 
   const currentProductToAddToCart = {
     ...product,
     variantId: selectedVariant?.id,
     sizeLabel: selectedVariant?.sizeLabel,
-    price: selectedVariant?.price || product.price,
-    stock: selectedVariant?.stock ?? product.stock,
+    price: basePrice,
+    stock: stock,
   };
   const cartItem = mapProductToCartItem(
     currentProductToAddToCart,
@@ -45,7 +48,7 @@ const AddCartItemModal = ({ product }: Props) => {
       open={open}
       setOpen={setOpen}
       trigger={
-        <Button size={"icon-xl"} className="shadow-brand" disabled={!inStock}>
+        <Button size={"icon-xl"} className="shadow-brand" disabled={!hasStock}>
           <ShoppingCart className="size-6 stroke-black/50" />
         </Button>
       }
@@ -66,13 +69,12 @@ const AddCartItemModal = ({ product }: Props) => {
           setSelectedVariant={setSelectedVariant}
           t={t}
         />
-        <div className="flex justify-between items-center mt-4 text-sm max-sm:w-full">
-          <div className="flex items-center gap-2 min-w-40">
-            <span>EGP {finalPrice}</span>
-            {product.discount && product.discount > 0 ? (
-              <del className="text-muted line-through">EGP{currentPrice}</del>
-            ) : null}
-          </div>
+        <div className="flex justify-between gap-4 items-center mt-4 text-sm max-sm:w-full">
+          <ProductPrice
+            basePrice={basePrice}
+            finalPrice={finalPrice}
+            hasDiscount={hasDiscount}
+          />
           <BtnAddCartItem product={cartItem} />
         </div>
         <div className="grid grid-cols-2 gap-2 mt-4 border-t border-muted/20 pt-4 w-full">

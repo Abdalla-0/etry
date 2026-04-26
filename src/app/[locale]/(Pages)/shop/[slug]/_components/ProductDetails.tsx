@@ -2,11 +2,12 @@
 
 import BtnAddCartItem from "@/components/application/BtnAddCartItem";
 import AddWishlistItem from "@/components/application/Product/AddWishlistItem";
+import ProductPrice from "@/components/application/Product/ProductPrice";
 import ProductVarients from "@/components/application/Product/ProductVarients";
 import ProductRate from "@/components/application/ProductRate";
 import { useProduct } from "@/hooks/useProduct";
 import { TProduct } from "@/lib/types";
-import { mapProductToCartItem } from "@/lib/utils";
+import { formatCurrency, mapProductToCartItem } from "@/lib/utils";
 import { getItemTotalPriceSelector } from "@/store/cart/selectors";
 import { useAppSelector } from "@/store/hooks";
 import { useTranslations } from "next-intl";
@@ -18,12 +19,14 @@ type Props = {
 
 const ProductDetails = ({ product }: Props) => {
   const t = useTranslations("shared.productProps");
+
   const {
     selectedVariant,
     setSelectedVariant,
+    basePrice,
     finalPrice,
-    currentPrice,
-    inStock,
+    hasDiscount,
+    hasStock,
   } = useProduct(product);
 
   const cartItem = mapProductToCartItem(product, selectedVariant?.id);
@@ -60,8 +63,8 @@ const ProductDetails = ({ product }: Props) => {
             reviewsCount={product.reviewsCount}
           />
           <div className="flex items-center gap-4 relative">
-            <span className={inStock ? "text-[#28D786]" : "text-destructive"}>
-              {inStock ? t("inStock") : t("stockOut")}
+            <span className={hasStock ? "text-[#28D786]" : "text-destructive"}>
+              {hasStock ? t("inStock") : t("stockOut")}
             </span>
             <AddWishlistItem
               product={product}
@@ -80,13 +83,11 @@ const ProductDetails = ({ product }: Props) => {
         <hr />
 
         <div className="flex justify-between gap-10 items-center">
-          <div className="flex items-center gap-2 font-bold">
-            <span>EGP {finalPrice}</span>
-            {product.discount && product.discount > 0 ? (
-              <del className="text-muted">EGP {currentPrice}</del>
-            ) : null}
-          </div>
-
+          <ProductPrice
+            basePrice={basePrice}
+            finalPrice={finalPrice}
+            hasDiscount={hasDiscount}
+          />
           <BtnAddCartItem product={cartItem} />
         </div>
 
@@ -95,7 +96,7 @@ const ProductDetails = ({ product }: Props) => {
         <div className="flex justify-between gap-10">
           <span className="h6 font-bold text-lg">{t("subtotal")}</span>
           <span className="h6 font-bold text-lg text-primary">
-            EGP {productTotalPrice || finalPrice}
+            {formatCurrency(productTotalPrice || finalPrice)}
           </span>
         </div>
       </div>

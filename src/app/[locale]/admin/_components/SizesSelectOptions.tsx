@@ -38,8 +38,10 @@ const SizesSelectOptions = ({
   });
 
   const addOption = () => {
-    // خلي المسميات هنا مطابقة للـ Prisma Schema (size وليس label)
-    onChange([...value, { size: "", sizeLabel: "", price: 0, stock: 0 }]);
+    onChange([
+      ...value,
+      { size: "", sizeLabel: "", price: 0, stock: 0, discount: 0 },
+    ]);
   };
 
   const removeOption = (indexToRemove: number) => {
@@ -54,7 +56,9 @@ const SizesSelectOptions = ({
       updated[index].volume = sizeInfo?.vol || 0;
     } else {
       updated[index][field] =
-        field === "price" || field === "stock" ? Number(newValue) : newValue;
+        field === "price" || field === "stock" || field === "discount"
+          ? Number(newValue)
+          : newValue;
     }
     onChange(updated);
   };
@@ -76,84 +80,98 @@ const SizesSelectOptions = ({
       )}
 
       {value.length > 0 && (
-        <ul className="space-y-3">
+        <ul className="space-y-6  divide-y divide-muted/30">
           {value.map((item: any, index: number) => {
             return (
-              <li
-                key={index}
-                className="flex gap-3 items-end animate-in fade-in slide-in-from-top-1"
-              >
-                {/* 1. اختيار الحجم التقني (الـ Enum) */}
-                <div className="flex-1 space-y-1">
-                  <Label className="text-xs">Size Value</Label>
-                  <Select
-                    value={item.size}
-                    onValueChange={(val) => handleUpdate(index, "size", val)}
+              <li key={index} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  {/* size */}
+                  <div className="flex-1 space-y-1">
+                    <Label className="text-xs">Size Value</Label>
+                    <Select
+                      value={item.size}
+                      onValueChange={(val) => handleUpdate(index, "size", val)}
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder={placeholder} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {getAvailableOptions(index).map((s) => (
+                          <SelectItem key={s.value} value={s.value}>
+                            {s.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* size label */}
+                  <div className="space-y-1">
+                    <Label className="text-xs">Size Name</Label>
+                    <Input
+                      type="text"
+                      placeholder="size label"
+                      value={item.sizeLabel || ""}
+                      onChange={(e) =>
+                        handleUpdate(index, "sizeLabel", e.target.value)
+                      } // Update label
+                      className="h-10"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex gap-3 items-end animate-in fade-in slide-in-from-top-1 pb-6">
+                  {/* price*/}
+                  <div className="space-y-1">
+                    <Label className="text-xs">Price</Label>
+                    <Input
+                      type="number"
+                      value={item.price || ""}
+                      placeholder="0"
+                      onChange={(e) =>
+                        handleUpdate(index, "price", e.target.value)
+                      }
+                      className="h-10"
+                    />
+                  </div>
+
+                  {/* stock */}
+                  <div className="space-y-1">
+                    <Label className="text-xs">Stock</Label>
+                    <Input
+                      type="number"
+                      value={item.stock || ""}
+                      placeholder="0"
+                      onChange={(e) =>
+                        handleUpdate(index, "stock", e.target.value)
+                      }
+                      className="h-10"
+                    />
+                  </div>
+                  {/* discount */}
+                  <div className="space-y-1">
+                    <Label className="text-xs">Discount</Label>
+                    <Input
+                      type="number"
+                      value={item.discount || ""}
+                      placeholder="0"
+                      onChange={(e) =>
+                        handleUpdate(index, "discount", e.target.value)
+                      }
+                      className="h-10"
+                    />
+                  </div>
+                  {/* delete option */}
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="text-destructive hover:bg-destructive/10 mb-0.5"
+                    onClick={() => removeOption(index)}
                   >
-                    <SelectTrigger>
-                      <SelectValue placeholder={placeholder} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {getAvailableOptions(index).map((s) => (
-                        <SelectItem key={s.value} value={s.value}>
-                          {s.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
                 </div>
-
-                {/* 2. حقل اسم الحجم المخصص (الذي سيظهر للعميل) */}
-                <div className="w-40 space-y-1">
-                  <Label className="text-xs">Size Name</Label>
-                  <Input
-                    type="text"
-                    placeholder="size label"
-                    value={item.sizeLabel || ""}
-                    onChange={(e) =>
-                      handleUpdate(index, "sizeLabel", e.target.value)
-                    } // تحديث الـ label
-                    className="h-10"
-                  />
-                </div>
-
-                {/* حقل السعر */}
-                <div className="w-24 space-y-1">
-                  <Label className="text-xs">Price</Label>
-                  <Input
-                    type="number"
-                    value={item.price || ""}
-                    placeholder="0"
-                    onChange={(e) =>
-                      handleUpdate(index, "price", e.target.value)
-                    }
-                    className="h-10"
-                  />
-                </div>
-
-                {/* حقل المخزون */}
-                <div className="w-24 space-y-1">
-                  <Label className="text-xs">Stock</Label>
-                  <Input
-                    type="number"
-                    value={item.stock || ""}
-                    placeholder="0"
-                    onChange={(e) =>
-                      handleUpdate(index, "stock", e.target.value)
-                    }
-                    className="h-10"
-                  />
-                </div>
-
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="text-destructive hover:bg-destructive/10 mb-0.5"
-                  onClick={() => removeOption(index)}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
               </li>
             );
           })}

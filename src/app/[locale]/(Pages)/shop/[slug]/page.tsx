@@ -45,6 +45,7 @@ const ProductPage = async ({ params }: Props) => {
   const product = await actionGetSingleProduct(slug, locale);
 
   if (!product) return notFound();
+  
 
   const result = await actionGetProductReviews(product.id, {
     skip: 0,

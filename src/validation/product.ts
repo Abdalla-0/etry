@@ -16,6 +16,7 @@ const VariantSchema = z.object({
     .min(1, { message: "forms.validations.sizeLabelRequired" }),
   price: z.coerce.number().min(1),
   stock: z.coerce.number().min(0),
+  discount: z.coerce.number().optional(),
 });
 
 const productTranslationsSchema = z.object({

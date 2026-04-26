@@ -30,13 +30,14 @@ const UploadImage = <T extends FieldValues>({
             : value || currentImage;
 
         return (
-          <div className="group mx-auto md:mx-0 relative size-50 overflow-hidden rounded-full element-center border-2 border-dashed border-gray-300">
+          <div className="group mx-auto md:mx-0 relative size-50 overflow-hidden rounded-full element-center shrink-0 border-2 border-dashed border-gray-400">
             {displayImage && (
               <Image
                 src={displayImage}
                 alt="Profile Image"
                 fill
                 className="object-cover"
+                priority
               />
             )}
 

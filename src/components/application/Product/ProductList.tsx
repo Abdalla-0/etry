@@ -24,6 +24,7 @@ const ProductList = async ({
   const locale = await getLocale();
   const { products, totalPages } = await actionGetProducts(locale, options);
   const productsToRender = items ?? products;
+
   const t = await getTranslations("shopPage");
   return (
     <>

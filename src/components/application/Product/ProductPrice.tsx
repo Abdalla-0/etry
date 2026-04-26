@@ -1,24 +1,21 @@
 import { formatCurrency } from "@/lib/utils";
 
 type Props = {
-  productPrice: number;
-  productDiscount?: number | null;
+  basePrice: number;
+  finalPrice: number;
+  hasDiscount: boolean;
 };
-const ProductPrice = ({ productPrice, productDiscount }: Props) => {
+const ProductPrice = ({ basePrice, finalPrice, hasDiscount }: Props) => {
   return (
     <div className="flex items-center gap-2">
-      <span className="font-bold flex items-center gap-1">
-        {formatCurrency(
-          productDiscount
-            ? Math.max(productPrice - productDiscount, 0)
-            : productPrice,
-        )}
+      <span className="font-bold text-lg flex items-center gap-1">
+        {formatCurrency(finalPrice)}
       </span>
-      {productDiscount && productDiscount > 0 ? (
+      {hasDiscount && (
         <del className="text-muted line-through">
-          {formatCurrency(productPrice)}
+          {formatCurrency(basePrice)}
         </del>
-      ) : null}
+      )}
     </div>
   );
 };

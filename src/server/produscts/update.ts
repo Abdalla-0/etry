@@ -110,6 +110,7 @@ export const actionUpdateProduct = async (formData: FormData, id: string) => {
             sizeLabel: variant.sizeLabel,
             price: variant.price,
             stock: variant.stock,
+            discount: variant.discount,
           })),
         },
       },

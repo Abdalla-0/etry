@@ -18,18 +18,23 @@ export async function actionCreateOrder(
   try {
     const user = await requireUser();
 
-    const validatedData = checkoutSchema.parse(checkoutData);
+    const validation = checkoutSchema.safeParse(checkoutData);
+
+    if (!validation.success)
+      return { success: false, message: validation.error.issues[0].message };
+
     // 1. Retrieve complete data (products and their variants)
     const dbProducts = await prisma.product.findMany({
       where: { id: { in: cartData.map((i) => i.productId) } },
       include: { variants: true },
     });
 
-    let subTotal = 0; // إجمالي السعر بعد الخصم
+    let subTotal = 0;
     const deliveryFee = 100;
     let totalDiscount = 0;
     const outOfStockItems: string[] = [];
     const notFoundItems: string[] = [];
+
     // 2. Preparing Order Items data and calculating the price
     const orderItemsData = cartData.map((item) => {
       const product = dbProducts.find((p) => p.id === item.productId);
@@ -96,18 +101,18 @@ export async function actionCreateOrder(
       (item): item is NonNullable<typeof item> => item !== null,
     );
 
-    // 3. بدابة الترانزاكشن (يا الكل يتسجل يا مفيش حاجة تتسجل)
+    // 3. Creating the order
     const newOrder = await prisma.$transaction(async (tx) => {
       // 1. إنشاء الأوردر الأساسي
       const order = await tx.order.create({
         data: {
           userId: user.id,
           userEmail: user.email!,
-          phone: validatedData.phone,
-          street: validatedData.address,
-          city: validatedData.city,
-          country: validatedData.state,
-          postalCode: validatedData.zipCode,
+          phone: validation.data.phone,
+          street: validation.data.address,
+          city: validation.data.city,
+          country: validation.data.state,
+          postalCode: validation.data.zipCode,
           subTotal: subTotal,
           discount: totalDiscount,
           deliveryFee: deliveryFee,
@@ -129,7 +134,7 @@ export async function actionCreateOrder(
         },
       });
 
-      // 2. تحديث المخزن لكل قطعة
+      // 2. update stock for each item
       for (const item of cartData) {
         if (item.variantId) {
           await tx.productVariant.update({
@@ -146,14 +151,14 @@ export async function actionCreateOrder(
 
       return order;
     });
-    if (validatedData.paymentMethod === "CARD") {
+    if (validation.data.paymentMethod === "CARD") {
       return {
         success: true,
         orderId: newOrder.id,
         url: `/api/checkout?orderId=${newOrder.id}`,
       };
     }
-    // 4. تحديث الكاش وإرجاع النجاح
+    // 4. refresh the profile page
     revalidatePath(Routes.PROFILE_ORDERS);
     return {
       success: true,
