@@ -49,7 +49,7 @@ export interface IProductOptions {
   rating?: number;
   search?: string;
   sort?: {
-    field: keyof Prisma.ProductOrderByWithRelationInput;
+    field: "totalPrice" | "price" | "createdAt" | "status" | "discount";
     order: "asc" | "desc";
   };
 }
@@ -135,4 +135,10 @@ export type TAdminMessages = {
   message: string;
   isRead: boolean;
   createdAt: string;
+};
+
+export type SortOption = {
+  label: string;
+  field: string;
+  order: "asc" | "desc";
 };

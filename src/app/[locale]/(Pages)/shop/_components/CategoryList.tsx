@@ -25,6 +25,7 @@ const CategoriesList = ({ categories }: Props) => {
 
     if (slug) {
       params.set("category", slug);
+      params.set("pageNumber", "1");
     } else {
       params.delete("category");
     }

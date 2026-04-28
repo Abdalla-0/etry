@@ -28,6 +28,7 @@ const PriceList = () => {
     const params = new URLSearchParams(searchParams.toString());
     if (value) {
       params.set("price", value);
+      params.set("pageNumber", "1");
     } else {
       params.delete("price");
     }
@@ -42,7 +43,11 @@ const PriceList = () => {
       <div className="flex justify-between items-center">
         <span className="text-xl">{t("price.title")}</span>
       </div>
-      <RadioGroup value={selectedPrice} onValueChange={handlePriceChange} disabled={isPending}>
+      <RadioGroup
+        value={selectedPrice}
+        onValueChange={handlePriceChange}
+        disabled={isPending}
+      >
         {data.map((item, index) => (
           <div key={index} className="flex items-center gap-3">
             <RadioGroupItem id={`price-${index}`} value={item.value} />

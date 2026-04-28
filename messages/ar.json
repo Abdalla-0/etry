@@ -329,6 +329,7 @@
       "city": "المدينة",
       "zipCode": "الرمز البريدي",
       "price": "السعر",
+      "maxPrice": "السعر الأقصى",
       "discount": "الخصم",
       "maxQuantity": "الحد الأقصى للكمية",
       "description": "الوصف",
@@ -402,6 +403,9 @@
       },
       "price": {
         "required": "السعر مطلوب."
+      },
+      "maxPrice": {
+        "required": "الحد الأقصى للسعر مطلوب."
       },
       "stock": {
         "required": "المخزون مطلوب."
@@ -669,6 +673,26 @@
       },
       "rowsSelection": "تم تحديد {selected} من أصل {total} صفوف.",
       "empty": "لا يوجد طلبات"
+    },
+    "products": {
+      "searchPlaceholder": "ابحث باسم المنتج...",
+      "sort": {
+        "title": "ترتيب حسب",
+        "label": "ترتيب المنتجات حسب",
+        "newst": "الأحدث",
+        "oldest": "الأقدم",
+        "priceHighToLow": "السعر: من الأعلى إلى الأقل",
+        "priceLowToHigh": "السعر: من الأقل إلى الأعلى"
+      },
+      "columns": {
+        "id": "رقم المنتج",
+        "title": "اسم المنتج",
+        "size": "الحجم",
+        "price": "سعر المنتج",
+        "actions": "إجراءات"
+      },
+      "rowsSelection": "تم تحديد {selected} من أصل {total} صفوف.",
+      "empty": "لا يوجد منتجات"
     }
   }
 }

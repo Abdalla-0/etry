@@ -22,6 +22,7 @@ const RateList = () => {
 
     if (value) {
       params.set("rating", value);
+      params.set("pageNumber", "1");
     } else {
       params.delete("rating");
     }

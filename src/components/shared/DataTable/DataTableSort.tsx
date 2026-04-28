@@ -14,23 +14,20 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { _Translator } from "next-intl";
+import { SortOption } from "@/lib/types";
 
 type Props = {
   t: _Translator;
   startTransition: React.TransitionStartFunction;
+  sortOptions: SortOption[];
 };
 
-export function DataTableSort({ t, startTransition }: Props) {
+export function DataTableSort({ t, startTransition, sortOptions }: Props) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
 
-  const sortOptions = [
-    { label: t("sort.newst"), field: "createdAt", order: "desc" },
-    { label: t("sort.oldest"), field: "createdAt", order: "asc" },
-    { label: t("sort.priceHighToLow"), field: "totalPrice", order: "desc" },
-    { label: t("sort.priceLowToHigh"), field: "totalPrice", order: "asc" },
-  ];
+
 
   const currentField = searchParams.get("sortField") || "createdAt";
   const currentOrder = searchParams.get("sortOrder") || "desc";
@@ -46,7 +43,7 @@ export function DataTableSort({ t, startTransition }: Props) {
   };
 
   const activeLabel =
-    sortOptions.find(
+    sortOptions?.find(
       (opt) => opt.field === currentField && opt.order === currentOrder,
     )?.label || t("sort.title");
 
@@ -61,7 +58,7 @@ export function DataTableSort({ t, startTransition }: Props) {
       <DropdownMenuContent align="end" className="w-50">
         <DropdownMenuLabel>{t("sort.label")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {sortOptions.map((option) => (
+        {sortOptions?.map((option) => (
           <DropdownMenuItem
             key={`${option.field}-${option.order}`}
             onClick={() => handleSort(option.field, option.order)}

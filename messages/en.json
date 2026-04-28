@@ -330,6 +330,7 @@
       "city": "City",
       "zipCode": "Zip Code",
       "price": "Price",
+      "maxPrice": "Max Price",
       "discount": "Discount",
       "maxQuantity": "Max Quantity",
       "description": "Description",
@@ -408,6 +409,9 @@
 
       "price": {
         "required": "Price is required."
+      },
+      "maxPrice": {
+        "required": "Max price is required."
       },
       "stock": {
         "required": "Stock is required."
@@ -674,6 +678,25 @@
       },
       "rowsSelection": "{selected} of {total} row(s) selected.",
       "empty": "No orders found."
+    },
+    "products": {
+      "searchPlaceholder": "Search by Name...",
+      "sort": {
+        "title": "Sort By",
+        "label": "Sort Products By",
+        "newst": "Newest",
+        "oldest": "Oldest",
+        "priceHighToLow": "Price: High to Low",
+        "priceLowToHigh": "Price: Low to High"
+      },
+      "columns": {
+        "title": "Title",
+        "size": "Size",
+        "price": "Price",
+        "actions": "Actions"
+      },
+      "rowsSelection": "{selected} of {total} row(s) selected.",
+      "empty": "No products found."
     }
   }
 }

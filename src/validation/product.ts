@@ -41,6 +41,9 @@ const productSchema = z.object({
   price: z.coerce
     .number()
     .min(0, { message: "forms.validations.price.required" }),
+  maxPrice: z.coerce
+    .number()
+    .min(0, { message: "forms.validations.price.required" }),
   discount: z.coerce.number().optional(),
   couponCode: z.string().optional(),
   couponDiscount: z.coerce.number().optional(),

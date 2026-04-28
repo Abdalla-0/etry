@@ -15,6 +15,7 @@ export const actionUpdateProduct = async (formData: FormData, id: string) => {
     const imageFile = formData.get("image") as File | null;
     const translations = formData.get("translations") as string;
     const price = formData.get("price") as string;
+    const maxPrice = formData.get("maxPrice") as string;
     const discount = formData.get("discount") as string;
     const couponCode = formData.get("couponCode") as string;
     const couponDiscount = formData.get("couponDiscount") as string;
@@ -31,6 +32,7 @@ export const actionUpdateProduct = async (formData: FormData, id: string) => {
       name,
       image: imageFile,
       price: Number(price),
+      maxPrice: Number(maxPrice),
       discount: Number(discount),
       couponCode,
       couponDiscount,
@@ -69,15 +71,37 @@ export const actionUpdateProduct = async (formData: FormData, id: string) => {
       });
     }
 
+    // check if product has variants
+    const hasVariants =
+      validation.data.variants && validation.data.variants.length > 0;
+    // price
+    const finalPrice = hasVariants
+      ? Math.min(...validation.data.variants.map((v) => v.price))
+      : validation.data.price;
+    // max price
+    const finalMaxPrice = hasVariants
+      ? Math.max(...validation.data.variants.map((v) => v.price))
+      : validation.data.price;
+    // discount
+    const finalDiscount = hasVariants
+      ? validation.data.variants.find((v) => v.price === finalPrice)
+          ?.discount || 0
+      : validation.data.discount;
+    // stock
+    const finalStock = hasVariants
+      ? validation.data.variants.reduce((sum, v) => sum + v.stock, 0)
+      : validation.data.stock;
+
     await prisma.product.update({
       where: { id },
       data: {
-        price: validation.data.price,
-        discount: validation.data.discount,
+        price: finalPrice,
+        maxPrice: finalMaxPrice,
+        discount: finalDiscount,
+        stock: finalStock,
         couponCode: validation.data.couponCode,
         couponDiscount: validation.data.couponDiscount,
         maxQuantity: validation.data.maxQuantity,
-        stock: validation.data.stock,
         ...(imageUrl && { image: imageUrl }),
         translations: {
           upsert: {

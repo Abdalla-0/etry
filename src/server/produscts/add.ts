@@ -12,6 +12,7 @@ export const actionAddProduct = async (formData: FormData) => {
     const name = formData.get("name") as string;
     const imageFile = formData.get("image") as File | null;
     const price = formData.get("price") as string;
+    const maxPrice = formData.get("maxPrice") as string;
     const discount = formData.get("discount") as string;
     const stock = formData.get("stock") as string;
     // const gallery = formData.getAll("gallery");
@@ -25,6 +26,7 @@ export const actionAddProduct = async (formData: FormData) => {
       name,
       image: imageFile,
       price: Number(price),
+      maxPrice: Number(maxPrice),
       discount: Number(discount),
       stock: Number(stock),
       // gallery: gallery.map((image) => JSON.parse(image as string)),
@@ -58,14 +60,35 @@ export const actionAddProduct = async (formData: FormData) => {
     }
 
     if (!imageUrl) return { success: false, message: "messages.error" };
+    // check if product has variants
+    const hasVariants =
+      validation.data.variants && validation.data.variants.length > 0;
+    // price
+    const finalPrice = hasVariants
+      ? Math.min(...validation.data.variants.map((v) => v.price))
+      : validation.data.price;
+    // max price
+    const finalMaxPrice = hasVariants
+      ? Math.max(...validation.data.variants.map((v) => v.price))
+      : validation.data.price;
+    // discount
+    const finalDiscount = hasVariants
+      ? validation.data.variants.find((v) => v.price === finalPrice)
+          ?.discount || 0
+      : validation.data.discount;
+    // stock
+    const finalStock = hasVariants
+      ? validation.data.variants.reduce((sum, v) => sum + v.stock, 0)
+      : validation.data.stock;
 
     await prisma.product.create({
       data: {
         slug: generateSlug(name),
         name,
-        price: validation.data.price,
-        discount: validation.data.discount,
-        stock: validation.data.stock,
+        price: finalPrice,
+        maxPrice: finalMaxPrice,
+        discount: finalDiscount,
+        stock: finalStock,
         gallery: galleryUrls,
         // isPublished: validation.data.isPublished,
         image: imageUrl,

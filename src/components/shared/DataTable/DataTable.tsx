@@ -22,6 +22,7 @@ import PaginationComponent from "../PaginationComponent";
 import DataTableSearch from "./DataTableSearch";
 import { DataTableSkeleton } from "./DataTableSkeleton";
 import { DataTableSort } from "./DataTableSort";
+import { SortOption } from "@/lib/types";
 
 interface DataTableProps<TData, TValue> {
   columns: () => ColumnDef<TData, TValue>[];
@@ -30,6 +31,7 @@ interface DataTableProps<TData, TValue> {
   pageNumber: number;
   pageSize?: number;
   translationKey: string;
+  sortOptions: SortOption[];
 }
 
 export function DataTable<TData, TValue>({
@@ -39,6 +41,7 @@ export function DataTable<TData, TValue>({
   pageNumber,
   pageSize = 10,
   translationKey,
+  sortOptions,
 }: DataTableProps<TData, TValue>) {
   const [rowSelection, setRowSelection] = useState({});
   const t = useTranslations(`tables.${translationKey}`);
@@ -47,7 +50,7 @@ export function DataTable<TData, TValue>({
   const table = useReactTable({
     data,
     columns,
-    rowCount, // مهم جداً
+    rowCount,
     manualPagination: true,
     getCoreRowModel: getCoreRowModel(),
     onRowSelectionChange: setRowSelection,
@@ -68,7 +71,7 @@ export function DataTable<TData, TValue>({
     <div className="relative">
       <div className="grid md:grid-cols-3 items-center gap-4 py-4">
         <DataTableSearch startTransition={startTransition} t={t} />
-        <DataTableSort startTransition={startTransition} t={t} />
+        <DataTableSort sortOptions={sortOptions} startTransition={startTransition} t={t} />
       </div>
       <div className="overflow-hidden rounded-md border">
         <Table>
@@ -124,7 +127,7 @@ export function DataTable<TData, TValue>({
         <div className="basis-1/2 text-sm text-muted">
           {t("rowsSelection", {
             selected: table.getFilteredSelectedRowModel().rows.length,
-            total: table.getFilteredRowModel().rows.length,
+            total: rowCount,
           })}
         </div>
         <PaginationComponent

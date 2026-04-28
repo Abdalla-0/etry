@@ -195,6 +195,7 @@ model Product {
   name           String
   gallery        String[]
   price          Float
+  maxPrice       Float?
   discount       Float?
   stock          Int
   isPublished    Boolean  @default(false)

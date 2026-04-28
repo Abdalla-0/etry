@@ -41,6 +41,7 @@ const ProductsForm = ({ type, product, categories }: Props) => {
       image: product?.image ?? "",
       name: product?.name ?? "",
       price: product?.price ?? 0,
+      maxPrice: product?.maxPrice ?? 0,
       discount: product?.discount ?? 0,
       maxQuantity: product?.maxQuantity ?? "",
       stock: product?.stock ?? 0,
@@ -151,6 +152,12 @@ const ProductsForm = ({ type, product, categories }: Props) => {
               control={form.control}
               name={"price"}
               label={t("labels.price")}
+              type="number"
+            />
+            <InputComponent
+              control={form.control}
+              name={"maxPrice"}
+              label={t("labels.maxPrice")}
               type="number"
             />
             <InputComponent
