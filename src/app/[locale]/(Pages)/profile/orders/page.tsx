@@ -38,16 +38,15 @@ const page = async ({ searchParams }: Props) => {
   // get data from params
   const currentPage = Number(pageNumber) || 1;
   const currentSearch = search || "";
-  const sortOption = {
-    field: sortField || "createdAt",
-    order: sortOrder || "desc",
-  };
 
   // get user orders
   const { data, totalCount } = await actionGetUserOrders({
     pageNumber: currentPage,
     search: currentSearch,
-    sort: sortOption as TSort,
+    sort: {
+    field: sortField || "createdAt",
+    order: sortOrder || "desc",
+  } as TSort,
   });
 
   // translations

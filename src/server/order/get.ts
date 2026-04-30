@@ -1,15 +1,13 @@
 import { Prisma } from "@/generated/prisma/client";
 import prisma from "@/lib/prisma";
 import { requireUser } from "../server-utils";
+import { SortOption } from "@/lib/types";
 
 type Props = {
   limit?: number;
   pageNumber?: number;
   search?: string;
-  sort?: {
-    field: "totalPrice" | "createdAt" | "status" | "discount";
-    order: "asc" | "desc";
-  };
+  sort?: SortOption;
 };
 
 export async function actionGetUserOrders(options: Props = {}) {

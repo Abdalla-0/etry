@@ -48,10 +48,7 @@ export interface IProductOptions {
   priceRange?: string;
   rating?: number;
   search?: string;
-  sort?: {
-    field: "totalPrice" | "price" | "createdAt" | "status" | "discount";
-    order: "asc" | "desc";
-  };
+  sort?: SortOption;
 }
 export type TSort<T = string> = {
   field: T | "createdAt";
