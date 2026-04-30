@@ -42,6 +42,8 @@ export enum Routes {
   ADMIN_CATEGORIES_UPDATE = "/admin/categories/update",
   ADMIN_ORDERS = "/admin/orders",
   ADMIN_MESSAGES = "/admin/messages",
+  ADMIN_REVIEWS = "/admin/reviews",
+  ADMIN_SETTINGS = "/admin/settings",
 }
 
 export enum Pages {

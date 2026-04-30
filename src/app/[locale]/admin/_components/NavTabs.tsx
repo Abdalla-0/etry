@@ -6,7 +6,10 @@ import { Link, usePathname } from "@/i18n/navigation";
 import {
   MessageCircle,
   Package,
+  Package2,
+  Settings2,
   SquaresExclude,
+  Star,
   Users2Icon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -30,16 +33,34 @@ const NavTabs = ({ unreadCount }: { unreadCount: number }) => {
       title: t("categories"),
     },
     {
+      value: "messages",
+      href: Routes.ADMIN_MESSAGES,
+      icon: MessageCircle,
+      title: t("messages"),
+    },
+    {
+      value: "orders",
+      href: Routes.ADMIN_ORDERS,
+      icon: Package2,
+      title: t("orders"),
+    },
+    {
+      value: "reviews",
+      href: Routes.ADMIN_REVIEWS,
+      icon: Star,
+      title: t("reviews"),
+    },
+    {
       value: "users",
       href: Routes.ADMIN_USERS,
       icon: Users2Icon,
       title: t("users"),
     },
     {
-      value: "messages",
-      href: Routes.ADMIN_MESSAGES,
-      icon: MessageCircle,
-      title: t("messages"),
+      value: "settings",
+      href: Routes.ADMIN_SETTINGS,
+      icon: Settings2,
+      title: t("settings"),
     },
   ];
 

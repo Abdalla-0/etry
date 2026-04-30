@@ -287,6 +287,9 @@ model Category {
   image        String?
   products     ProductCategory[]
   translations CategoryTranslation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model CategoryTranslation {

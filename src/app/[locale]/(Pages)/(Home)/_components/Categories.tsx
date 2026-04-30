@@ -7,7 +7,7 @@ import Image from "next/image";
 
 const Categories = async () => {
   const locale = await getLocale();
-  const categories = await actionGetCategories(locale, 3);
+  const { categories } = await actionGetCategories(locale, { pageSize: 3 });
   const t = await getTranslations("homePage.categories");
   if (!categories) return null;
   return (
@@ -21,7 +21,7 @@ const Categories = async () => {
             containerClassName="lg:max-w-full sm:mx-auto"
           />
           <div className="element-center flex-wrap max-sm:flex-col gap-8 lg:gap-x-20">
-            {categories.map((category) => (
+            {categories?.map((category) => (
               <CategoryCard
                 key={category.id}
                 imageSrc={category.image as string}

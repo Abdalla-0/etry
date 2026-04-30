@@ -1,12 +1,11 @@
-import { DataTable } from "@/components/shared/DataTable/DataTable";
 import { Button } from "@/components/ui/button";
 import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
+import { SortOption, TSort } from "@/lib/types";
 import { actionGetProducts } from "@/server/produscts/get";
 import { PlusCircle } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { GetColumns } from "./_components/columns";
-import { SortOption, TSort } from "@/lib/types";
+import ProductsTableWrapper from "./_components/ProductsTableWrapper";
 
 type Props = {
   searchParams: Promise<{
@@ -40,7 +39,7 @@ const AdminProductsPage = async ({ searchParams }: Props) => {
 
   const sortOptions: SortOption[] = [
     {
-      label: t("tables.products.sort.newst"),
+      label: t("tables.products.sort.newest"),
       field: "createdAt",
       order: "desc",
     },
@@ -68,9 +67,7 @@ const AdminProductsPage = async ({ searchParams }: Props) => {
           {t("admin.actions.addProduct")} <PlusCircle />
         </Link>
       </Button>
-      <DataTable
-        columns={GetColumns}
-        translationKey="products"
+      <ProductsTableWrapper
         data={products || []}
         rowCount={totalCount || 0}
         pageNumber={currentPage}

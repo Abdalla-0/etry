@@ -1,7 +1,6 @@
 "use client";
 
 import OrderStatus from "@/components/application/OrderStatus";
-import { ConfirmModal } from "@/components/shared/Modals/ConfirmModal";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -11,13 +10,11 @@ import {
 } from "@/components/ui/tooltip";
 import { Routes } from "@/constants/enums";
 import { Prisma } from "@/generated/prisma/client";
-import { Link, useRouter } from "@/i18n/navigation";
-import { actionCancelOrder } from "@/server/order/cancel";
+import { Link } from "@/i18n/navigation";
+import { formatCurrency, formatDate } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import { Eye, Trash2 } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
-import { toast } from "sonner";
+import { useLocale, useTranslations } from "next-intl";
 
 export type OrderWithDetails = Prisma.OrderGetPayload<{
   include: {
@@ -29,51 +26,40 @@ export type OrderWithDetails = Prisma.OrderGetPayload<{
   };
 }>;
 
-export const GetColumns = (): ColumnDef<OrderWithDetails>[] => {
-  const [isPending, startTransition] = useTransition();
-  const [openModal, setOpenModal] = useState(false);
+type Props = {
+  onDelete: (row: OrderWithDetails) => void;
+  enableSelection?: boolean;
+};
+
+export const GetColumns = ({
+  onDelete,
+  enableSelection,
+}: Props): ColumnDef<OrderWithDetails>[] => {
   const t = useTranslations();
-  const router = useRouter();
-  const handleDelete = (id: string) => {
-    startTransition(async () => {
-      try {
-        const result = await actionCancelOrder(id);
-        if (result?.success) {
-          toast.success(t(result.message));
-          router.refresh();
-          setOpenModal(false);
-        } else {
-          toast.error(t(result?.message || "shared.messages.error"));
-        }
-      } catch (error) {
-        console.log(error);
-        toast.error(t("shared.messages.error"));
-      }
-    });
+  const locale = useLocale();
+
+  const selectionColumn: ColumnDef<OrderWithDetails> = {
+    id: "select",
+    header: ({ table }) => (
+      <Checkbox
+        checked={table.getIsAllPageRowsSelected()}
+        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+        aria-label="Select all"
+      />
+    ),
+    cell: ({ row }) => (
+      <Checkbox
+        checked={row.getIsSelected()}
+        onCheckedChange={(value) => row.toggleSelected(!!value)}
+        aria-label="Select row"
+      />
+    ),
+    enableSorting: false,
+    enableHiding: false,
   };
+
   return [
-    {
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            (table.getIsSomePageRowsSelected() && "indeterminate")
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    },
+    ...(enableSelection ? [selectionColumn] : []),
     {
       accessorKey: "id",
       header: t("tables.orders.columns.id"),
@@ -109,11 +95,7 @@ export const GetColumns = (): ColumnDef<OrderWithDetails>[] => {
       accessorKey: "date",
       header: t("tables.orders.columns.date"),
       cell: ({ row }) => {
-        return new Date(row.original.createdAt).toLocaleDateString("en-US", {
-          month: "long",
-          day: "numeric",
-          year: "numeric",
-        });
+        return <span> {formatDate(row.original?.createdAt, locale)}</span>;
       },
     },
     {
@@ -124,7 +106,7 @@ export const GetColumns = (): ColumnDef<OrderWithDetails>[] => {
     {
       accessorKey: "totalPrice",
       header: t("tables.orders.columns.price"),
-      cell: ({ row }) => <span>EGP {row.original.totalPrice}</span>,
+      cell: ({ row }) => <span>{formatCurrency(row.original.totalPrice)}</span>,
     },
     {
       accessorKey: "actions",
@@ -141,22 +123,11 @@ export const GetColumns = (): ColumnDef<OrderWithDetails>[] => {
             <Button
               size={"icon-sm"}
               variant={"destructive"}
-              onClick={() => setOpenModal(true)}
+              onClick={() => onDelete(row.original)}
             >
               <Trash2 />
             </Button>
           )}
-          <ConfirmModal
-            variant="destructive"
-            title={t("modals.delete.title")}
-            description={t("modals.delete.description", {
-              item: t("modals.delete.items.order"),
-            })}
-            isPending={isPending}
-            open={openModal}
-            setOpen={setOpenModal}
-            onConfirm={() => handleDelete(row.original.id)}
-          />
         </div>
       ),
     },

@@ -35,14 +35,23 @@
       "categoryNotFound": "Category not found.",
       "noProducts": "No products found.",
       "productNotFound": "Product not found.",
-      "messagesNotFound": "Message not found.",
-      "messageDeleted": "Message deleted successfully."
+      "productDeleted": "Product deleted successfully.",
+      "productsDeleted": "Products deleted successfully.",
+      "categoryDeleted": "Category deleted successfully.",
+      "categoriesDeleted": "Categories deleted successfully.",
+      "messageNotFound": "Message not found.",
+      "messageDeleted": "Message deleted successfully.",
+      "messagesDeleted": "Messages deleted successfully.",
+      "noIdsProvided": "No ids provided."
     },
     "navTabs": {
       "products": "Products",
+      "orders": "Orders",
+      "reviews": "Reviews",
       "categories": "Categories",
       "users": "Users",
-      "messages": "Messages"
+      "messages": "Messages",
+      "settings": "Settings"
     },
     "contact": {
       "title": "Contact messages",
@@ -640,19 +649,26 @@
       "confirm": "Delete",
       "items": {
         "review": "Review",
+        "reviews": "Reviews",
+        "category": "Category",
+        "categories": "Categories",
         "message": "Message",
+        "messages": "Messages",
         "product": "Product",
-        "order": "Order"
+        "products": "Products",
+        "order": "Order",
+        "orders": "Orders"
       }
     }
   },
   "tables": {
+    "selectedRows": "Selected Rows",
     "orders": {
       "searchPlaceholder": "Search by ID or Product Name...",
       "sort": {
         "title": "Sort By",
         "label": "Sort Orders By",
-        "newst": "Newest",
+        "newest": "Newest",
         "oldest": "Oldest",
         "priceHighToLow": "Price: High to Low",
         "priceLowToHigh": "Price: Low to High"
@@ -679,12 +695,28 @@
       "rowsSelection": "{selected} of {total} row(s) selected.",
       "empty": "No orders found."
     },
+    "categories": {
+      "searchPlaceholder": "Search by Name...",
+      "sort": {
+        "title": "Sort By",
+        "label": "Sort Categories By",
+        "newest": "Newest",
+        "oldest": "Oldest"
+      },
+      "columns": {
+        "title": "Title",
+        "image": "Image",
+        "actions": "Actions"
+      },
+      "rowsSelection": "{selected} of {total} row(s) selected.",
+      "empty": "No categories found."
+    },
     "products": {
       "searchPlaceholder": "Search by Name...",
       "sort": {
         "title": "Sort By",
         "label": "Sort Products By",
-        "newst": "Newest",
+        "newest": "Newest",
         "oldest": "Oldest",
         "priceHighToLow": "Price: High to Low",
         "priceLowToHigh": "Price: Low to High"
@@ -697,6 +729,22 @@
       },
       "rowsSelection": "{selected} of {total} row(s) selected.",
       "empty": "No products found."
+    },
+    "messages": {
+      "searchPlaceholder": "Search by Name, Email or Message...",
+      "empty": "No messages found",
+      "rowsSelection": "{selected} of {total} messages selected",
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "preview": "Message Preview",
+        "date": "Date",
+        "actions": "Actions"
+      },
+      "sort": {
+        "newest": "Newest",
+        "oldest": "Oldest"
+      }
     }
   }
 }

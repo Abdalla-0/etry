@@ -1,36 +1,66 @@
 import { Button } from "@/components/ui/button";
 import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
+import { SortOption } from "@/lib/types";
 import { actionGetCategories } from "@/server/categories/get";
 import { PlusCircle } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import CategoriesTableWrapper from "./_components/CategoriesTableWrapper";
 
+type Props = {
+  searchParams: Promise<{
+    pageNumber?: number;
+    search?: string;
+    sortField?: string;
+    sortOrder?: string;
+  }>;
+};
 
-const AdminCategoriesPage = async () => {
+const AdminCategoriesPage = async ({ searchParams }: Props) => {
+  const { pageNumber, search, sortField, sortOrder } = await searchParams;
+
+  const currentPage = Number(pageNumber) || 1;
+  const currentSearch = search || "";
+  const sortOption = {
+    field: sortField || "createdAt",
+    order: sortOrder || "desc",
+  };
+
   const locale = await getLocale();
-  const categories = await actionGetCategories(locale);
-  const t = await getTranslations("admin");
+  const t = await getTranslations();
+
+  const { categories, totalCount } = await actionGetCategories(locale, {
+    pageNumber: currentPage,
+    search: currentSearch,
+    sort: sortOption as SortOption,
+  });
+
+  const sortOptions: SortOption[] = [
+    {
+      label: t("tables.categories.sort.newest"),
+      field: "createdAt",
+      order: "desc",
+    },
+    {
+      label: t("tables.categories.sort.oldest"),
+      field: "createdAt",
+      order: "asc",
+    },
+  ];
+
   return (
     <div className="space-y-5">
       <Button asChild>
         <Link href={Routes.ADMIN_CATEGORIES_ADD}>
-          {t("actions.addCategory")} <PlusCircle />
+          {t("admin.actions.addCategory")} <PlusCircle />
         </Link>
       </Button>
-      <div className="flex items-center gap-4">
-        {categories && categories?.length > 0 ? (
-          categories?.map((category) => (
-            <Link
-              key={category.id}
-              href={`${Routes.ADMIN_CATEGORIES_UPDATE}/${category.slug}`}
-            >
-              {category?.translations[0]?.title}
-            </Link>
-          ))
-        ) : (
-          <p>{t("messages.noCategories")}</p>
-        )}
-      </div>
+      <CategoriesTableWrapper
+        data={categories}
+        rowCount={totalCount}
+        pageNumber={currentPage}
+        sortOptions={sortOptions}
+      />
     </div>
   );
 };

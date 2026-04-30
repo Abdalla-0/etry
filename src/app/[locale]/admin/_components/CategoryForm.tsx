@@ -70,7 +70,7 @@ const CategoriesForm = ({ type, category }: Props) => {
   };
   return (
     <Form {...form}>
-      <form className="flex gap-10" onSubmit={form.handleSubmit(onSubmit)}>
+      <form className="grid md:grid-cols-[auto_1fr] gap-10" onSubmit={form.handleSubmit(onSubmit)}>
         <UploadImage
           control={form.control}
           name="image"

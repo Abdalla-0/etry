@@ -74,7 +74,7 @@ export class AuthRequired extends Error {
   }
 }
 
-export const formatDate = (date: Date, locale: string) =>
+export const formatDate = (date: Date | string, locale: string) =>
   new Date(date).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US", {
     month: "long",
     day: "numeric",

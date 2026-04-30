@@ -35,14 +35,23 @@
       "categoryNotFound": "لم يتم العثور على الفئة.",
       "noProducts": "لم يتم العثور على منتجات.",
       "productNotFound": "المنتج غير موجود.",
-      "messagesNotFound": "لم يتم العثور على الرسالة.",
-      "messageDeleted": "تم حذف الرسالة بنجاح."
+      "productDeleted": "تم حذف المنتج بنجاح.",
+      "productsDeleted": "تم حذف المنتجات بنجاح.",
+      "categoryDeleted": "تم حذف الفئة بنجاح.",
+      "categoriesDeleted": "تم حذف الفئات بنجاح.",
+      "messageNotFound": "لم يتم العثور على الرسالة.",
+      "messageDeleted": "تم حذف الرسالة بنجاح.",
+      "messagesDeleted": "تم حذف الرسائل بنجاح.",
+      "noIdsProvided": "لم يتم تقديم معرفات."
     },
     "navTabs": {
       "products": "المنتجات",
+      "orders": "الطلبات",
+      "reviews": "التقييمات",
       "categories": "الفئات",
       "users": "المستخدمين",
-      "messages": "الرسائل"
+      "messages": "الرسائل",
+      "settings": "الاعدادات"
     },
     "contact": {
       "title": "رسائل التواصل",
@@ -630,24 +639,31 @@
   "modals": {
     "delete": {
       "title": "تأكيد الحذف",
-      "description": "هل أنت متأكد من رغبتك في حذف هذا {item}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "description": "هل أنت متأكد من رغبتك في حذف {item}؟ لا يمكن التراجع عن هذا الإجراء.",
       "cancel": "إلغاء",
       "confirm": "حذف",
       "items": {
         "review": "التقييم",
+        "reviews": "التقييمات",
+        "category": "الفئة",
+        "categories": "الفئات",
         "message": "الرسالة",
+        "messages": "الرسائل",
         "product": "المنتج",
-        "order": "الطلب"
+        "products": "المنتجات",
+        "order": "الطلب",
+        "orders": "الطلبات"
       }
     }
   },
   "tables": {
+    "selectedRows": "الصفوف المحددة",
     "orders": {
       "searchPlaceholder": "ابحث برقم الطلب او اسم المنتج...",
       "sort": {
         "title": "ترتيب حسب",
         "label": "ترتيب الطلبات حسب",
-        "newst": "الأحدث",
+        "newest": "الأحدث",
         "oldest": "الأقدم",
         "priceHighToLow": "السعر: من الأعلى إلى الأقل",
         "priceLowToHigh": "السعر: من الأقل إلى الأعلى"
@@ -674,12 +690,28 @@
       "rowsSelection": "تم تحديد {selected} من أصل {total} صفوف.",
       "empty": "لا يوجد طلبات"
     },
+    "categories": {
+      "searchPlaceholder": "ابحث باسم الفئة...",
+      "sort": {
+        "title": "ترتيب حسب",
+        "label": "ترتيب المنتجات حسب",
+        "newest": "الأحدث",
+        "oldest": "الأقدم"
+      },
+      "columns": {
+        "title": "اسم الفئة",
+        "image": "صورة الفئة",
+        "actions": "إجراءات"
+      },
+      "rowsSelection": "تم تحديد {selected} من أصل {total} صفوف.",
+      "empty": "لا يوجد فئات."
+    },
     "products": {
       "searchPlaceholder": "ابحث باسم المنتج...",
       "sort": {
         "title": "ترتيب حسب",
         "label": "ترتيب المنتجات حسب",
-        "newst": "الأحدث",
+        "newest": "الأحدث",
         "oldest": "الأقدم",
         "priceHighToLow": "السعر: من الأعلى إلى الأقل",
         "priceLowToHigh": "السعر: من الأقل إلى الأعلى"
@@ -693,6 +725,24 @@
       },
       "rowsSelection": "تم تحديد {selected} من أصل {total} صفوف.",
       "empty": "لا يوجد منتجات"
+    },
+    "messages": {
+      "searchPlaceholder": "ابحث بالاسم او البريد او نص الرسالة...",
+      "empty": "لا يوجد رسائل حالياً",
+      "rowsSelection": "تم تحديد {selected} من أصل {total} صفوف",
+      "columns": {
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "preview": "نص الرسالة",
+        "date": "التاريخ",
+        "actions": "الإجراءات"
+      },
+      "sort": {
+        "title": "ترتيب حسب",
+        "label": "ترتيب الرسائل حسب",
+        "newest": "الأحدث",
+        "oldest": "الأقدم"
+      }
     }
   }
 }

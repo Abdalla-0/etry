@@ -4,6 +4,8 @@ import {
   ColumnDef,
   flexRender,
   getCoreRowModel,
+  OnChangeFn,
+  RowSelectionState,
   useReactTable,
 } from "@tanstack/react-table";
 
@@ -16,13 +18,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Routes } from "@/constants/enums";
+import { SortOption } from "@/lib/types";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 import PaginationComponent from "../PaginationComponent";
 import DataTableSearch from "./DataTableSearch";
 import { DataTableSkeleton } from "./DataTableSkeleton";
 import { DataTableSort } from "./DataTableSort";
-import { SortOption } from "@/lib/types";
 
 interface DataTableProps<TData, TValue> {
   columns: () => ColumnDef<TData, TValue>[];
@@ -32,6 +34,10 @@ interface DataTableProps<TData, TValue> {
   pageSize?: number;
   translationKey: string;
   sortOptions: SortOption[];
+  getRowClassName?: (row: TData) => string;
+  rowSelection?: RowSelectionState;
+  setRowSelection?: OnChangeFn<RowSelectionState>;
+  getRowId?: (row: TData) => string;
 }
 
 export function DataTable<TData, TValue>({
@@ -42,8 +48,11 @@ export function DataTable<TData, TValue>({
   pageSize = 10,
   translationKey,
   sortOptions,
+  getRowClassName,
+  rowSelection,
+  setRowSelection,
+  getRowId,
 }: DataTableProps<TData, TValue>) {
-  const [rowSelection, setRowSelection] = useState({});
   const t = useTranslations(`tables.${translationKey}`);
   const columns = GetColumns();
   // eslint-disable-next-line react-hooks/incompatible-library
@@ -54,6 +63,7 @@ export function DataTable<TData, TValue>({
     manualPagination: true,
     getCoreRowModel: getCoreRowModel(),
     onRowSelectionChange: setRowSelection,
+    getRowId: getRowId,
     state: {
       rowSelection,
     },
@@ -71,7 +81,11 @@ export function DataTable<TData, TValue>({
     <div className="relative">
       <div className="grid md:grid-cols-3 items-center gap-4 py-4">
         <DataTableSearch startTransition={startTransition} t={t} />
-        <DataTableSort sortOptions={sortOptions} startTransition={startTransition} t={t} />
+        <DataTableSort
+          sortOptions={sortOptions}
+          startTransition={startTransition}
+          t={t}
+        />
       </div>
       <div className="overflow-hidden rounded-md border">
         <Table>
@@ -99,6 +113,7 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
+                  className={getRowClassName?.(row?.original) || ""}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
@@ -127,7 +142,7 @@ export function DataTable<TData, TValue>({
         <div className="basis-1/2 text-sm text-muted">
           {t("rowsSelection", {
             selected: table.getFilteredSelectedRowModel().rows.length,
-            total: rowCount,
+            total: table.getFilteredRowModel().rows.length,
           })}
         </div>
         <PaginationComponent

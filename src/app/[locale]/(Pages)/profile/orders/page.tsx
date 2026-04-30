@@ -1,9 +1,8 @@
 import { actionGetUserOrders } from "@/server/order/get";
 
-import { DataTable } from "@/components/shared/DataTable/DataTable";
-import { TSort } from "@/lib/types";
-import { GetColumns } from "./_components/columns";
+import { SortOption, TSort } from "@/lib/types";
 import { getTranslations } from "next-intl/server";
+import CategoriesTableWrapper from "./_components/OrdersTableWrapper";
 
 // meta data
 export async function generateMetadata({
@@ -51,13 +50,38 @@ const page = async ({ searchParams }: Props) => {
     sort: sortOption as TSort,
   });
 
+  // translations
+  const t = await getTranslations();
+
+  const sortOptions: SortOption[] = [
+    {
+      label: t("tables.orders.sort.newest"),
+      field: "createdAt",
+      order: "desc",
+    },
+    {
+      label: t("tables.orders.sort.oldest"),
+      field: "createdAt",
+      order: "asc",
+    },
+    {
+      label: t("tables.orders.sort.priceHighToLow"),
+      field: "price",
+      order: "desc",
+    },
+    {
+      label: t("tables.orders.sort.priceLowToHigh"),
+      field: "price",
+      order: "asc",
+    },
+  ];
+
   return (
-    <DataTable
-      columns={GetColumns}
-      translationKey="orders"
+    <CategoriesTableWrapper
       data={data || []}
       rowCount={totalCount || 0}
-      pageNumber={currentPage}
+      pageNumber={currentPage || 1}
+      sortOptions={sortOptions}
     />
   );
 };

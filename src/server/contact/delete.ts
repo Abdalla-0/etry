@@ -6,14 +6,35 @@ import { AuthRequired } from "@/lib/utils";
 import { revalidatePath } from "next/cache";
 import { Routes } from "@/constants/enums";
 
-export const actionDeleteContactMessage = async (id: string) => {
+export const actionDeleteContactMessages = async (ids: string[]) => {
   try {
     await requireAdmin();
-    const message = await prisma.contact.findUnique({ where: { id } });
-    if (!message) return { success: false, message: "admin.messages.notFound" };
-    await prisma.contact.delete({ where: { id } });
+    if (!ids || ids.length === 0) {
+      return {
+        success: false,
+        message: "admin.messages.noIdsProvided",
+      };
+    }
+
+    const deleteBatch = await prisma.contact.deleteMany({
+      where: {
+        id: { in: ids },
+      },
+    });
+
+    if (deleteBatch.count === 0) {
+      return { success: false, message: "admin.messages.messageNotFound" };
+    }
+
     revalidatePath(Routes.ADMIN_MESSAGES);
-    return { success: true, message: "admin.messages.messageDeleted" };
+
+    return {
+      success: true,
+      message:
+        ids.length > 1
+          ? "admin.messages.messagesDeleted"
+          : "admin.messages.messageDeleted",
+    };
   } catch (error) {
     if (error instanceof AuthRequired) {
       return {
@@ -22,6 +43,6 @@ export const actionDeleteContactMessage = async (id: string) => {
       };
     }
     console.error("Error fetching contact:", error);
-    return { success: false, message: "admin.messages.error" };
+    return { success: false, message: "shared.messages.error" };
   }
 };

@@ -1,7 +1,7 @@
-import { Routes } from "@/constants/enums";
+import { SortOption } from "@/lib/types";
 import { actionGetContactMessage } from "@/server/contact/get";
-import { getLocale } from "next-intl/server";
-import ContactMessagesTable from "./_components/ContactMessagesTable";
+import { getTranslations } from "next-intl/server";
+import MessagesTableWrapper from "./_components/MessagesTableWrapper";
 
 type Props = {
   searchParams: Promise<{ pageNumber?: string; searchText?: string }>;
@@ -16,21 +16,31 @@ const AdminMessagesPage = async ({ searchParams }: Props) => {
     limit: 10,
   });
 
-  const locale = await getLocale();
-
   const messages = data?.map((item) => ({
     ...item,
     createdAt: item.createdAt.toISOString(),
   }));
+  const t = await getTranslations();
+  const sortOptions: SortOption[] = [
+    {
+      label: t("tables.messages.sort.newest"),
+      field: "createdAt",
+      order: "desc",
+    },
+    {
+      label: t("tables.messages.sort.oldest"),
+      field: "createdAt",
+      order: "asc",
+    },
+  ];
 
   return (
     <div className="space-y-5">
-      <ContactMessagesTable
-        items={messages || []}
-        totalPages={totalPages || 1}
-        pageNumber={pageNumber || 1}
-        route={Routes.ADMIN_MESSAGES}
-        locale={locale}
+      <MessagesTableWrapper
+        data={messages || []}
+        rowCount={totalPages || 1}
+        pageNumber={pageNumber}
+        sortOptions={sortOptions}
       />
     </div>
   );
