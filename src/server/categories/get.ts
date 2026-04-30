@@ -25,8 +25,8 @@ export const actionGetCategories = async (locale: string, filters: Filters) => {
     const [categories, totalCount] = await prisma.$transaction([
       prisma.category.findMany({
         where,
-        take: pageSize,
-        skip: skip,
+        ...(pageSize && { take: pageSize }),
+        ...(skip && { skip }),
         orderBy: { [sort?.field || "createdAt"]: sort?.order || "desc" },
         include: {
           translations: { where: { language: locale } },

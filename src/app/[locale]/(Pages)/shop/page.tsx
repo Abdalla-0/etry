@@ -1,3 +1,4 @@
+import FadeInUp from "@/components/application/Animation/FadeInUp";
 import ProductListSkeleton from "@/components/application/Feedback/Skeleton/ProductListSkeleton";
 import ProductList from "@/components/application/Product/ProductList";
 import BreadcrumbComponent from "@/components/shared/BreadcrumbComponent";
@@ -8,7 +9,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { CategoriesList, PriceList, RateList } from "./_components";
 import Sidebar from "./_components/Sidebar";
-import FadeInUp from "@/components/application/Animation/FadeInUp";
 
 // meta data
 export async function generateMetadata({
@@ -50,7 +50,7 @@ const ShopPage = async ({ searchParams }: Props) => {
 
   //data
   const locale = await getLocale();
-  const categories = await actionGetCategories(locale);
+  const { categories } = await actionGetCategories(locale, {});
 
   //translations
   const t = await getTranslations("shopPage");

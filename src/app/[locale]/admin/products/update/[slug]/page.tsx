@@ -25,7 +25,7 @@ const UpdateProductPage = async ({
   // const t = useTranslations("forms");
   const { locale, slug } = await params;
   const product = await actionGetSingleProduct(slug, locale);
-  const categories = await actionGetCategories(locale);
+  const {categories} = await actionGetCategories(locale, {});
 
   if (!product) {
     return (
