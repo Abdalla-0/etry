@@ -33,7 +33,6 @@ export enum Routes {
 
   // Admin
   ADMIN = "/admin",
-  ADMIN_USERS = "/admin/users",
   ADMIN_PRODUCTS = "/admin/products",
   ADMIN_PRODUCTS_ADD = "/admin/products/add",
   ADMIN_PRODUCTS_UPDATE = "/admin/products/update",
@@ -43,6 +42,8 @@ export enum Routes {
   ADMIN_ORDERS = "/admin/orders",
   ADMIN_MESSAGES = "/admin/messages",
   ADMIN_REVIEWS = "/admin/reviews",
+  ADMIN_USERS = "/admin/users",
+  ADMIN_USER_PROFILE = "/admin/user-profile",
   ADMIN_SETTINGS = "/admin/settings",
 }
 

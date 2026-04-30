@@ -17,7 +17,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Routes } from "@/constants/enums";
 import { SortOption } from "@/lib/types";
 import { useTranslations } from "next-intl";
 import { useTransition } from "react";
@@ -142,12 +141,11 @@ export function DataTable<TData, TValue>({
         <div className="basis-1/2 text-sm text-muted">
           {t("rowsSelection", {
             selected: table.getFilteredSelectedRowModel().rows.length,
-            total: table.getFilteredRowModel().rows.length,
+            total: rowCount,
           })}
         </div>
         <PaginationComponent
           pageNumber={pageNumber}
-          route={Routes.PROFILE_ORDERS}
           pagesCount={pagesArray}
           varient="table"
           className="justify-end"

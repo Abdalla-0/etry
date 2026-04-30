@@ -37,7 +37,6 @@ const ProductGridList = ({ items, className, pagination }: Props) => {
             (_, i) => i + 1,
           )}
           pageNumber={pagination.currentPage}
-          route={pagination.route}
         />
       )}
     </>

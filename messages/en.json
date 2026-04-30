@@ -502,7 +502,7 @@
       "productAdded": "Product added successfully.",
       "productUpdated": "Product updated successfully.",
       "contactSent": "Your message has been received. We will get back to you soon.",
-      "unauthorized": "You must log in to perform this action.",
+      "unauthorized": "Something went wrong. Please log in again.",
       "forbidden": "You are not allowed to perform this action.",
       "alreadyVerified": "Email already verified."
     }
@@ -585,7 +585,10 @@
       "reviewUpdated": "Review Updated successfully",
       "reviewDeleted": "Review Deleted successfully",
       "haveToLogin": "You must log in to perform this action.",
-      "unauthorized": "You are not authorized to perform this action.",
+      "unauthorized": "Something went wrong. Please log in again.",
+      "userDeleted": "User is deleted.",
+      "userBanned": "User is banned.",
+      "forbidden": "You are not allowed to perform this action.",
       "productNotFound": "Product not found.",
       "orderNoutFound": "Order not found.",
       "cannotCancelOrder": "Cannot cancel an order that has been shipped.",
@@ -657,7 +660,9 @@
         "product": "Product",
         "products": "Products",
         "order": "Order",
-        "orders": "Orders"
+        "orders": "Orders",
+        "user": "User",
+        "users": "Users"
       }
     }
   },
@@ -680,7 +685,7 @@
         "date": "Date",
         "status": "Status",
         "price": "Total Price",
-        "currency": "EGP {amount}",
+        "currency": "{amount}",
         "actions": "Actions"
       },
       "cells": {
@@ -689,6 +694,7 @@
       "statuses": {
         "pending": "Pending",
         "paid": "Paid",
+        "shipped": "Shipped",
         "delivered": "Delivered",
         "cancelled": "Cancelled"
       },
@@ -722,6 +728,7 @@
         "priceLowToHigh": "Price: Low to High"
       },
       "columns": {
+        "image": "Image",
         "title": "Title",
         "size": "Size",
         "price": "Price",
@@ -744,6 +751,32 @@
       "sort": {
         "newest": "Newest",
         "oldest": "Oldest"
+      }
+    },
+    "users": {
+      "searchPlaceholder": "Search by Name, Email or Role...",
+      "empty": "No users found",
+      "rowsSelection": "{selected} of {total} users selected",
+      "columns": {
+        "image": "Image",
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "sort": {
+        "title": "Sort By",
+        "label": "Sort Users By",
+        "newest": "Newest",
+        "oldest": "Oldest",
+        "name": "Name",
+        "user": "User",
+        "admin": "Admin"
+      },
+      "statuses": {
+        "active": "Active",
+        "banned": "Banned"
       }
     }
   }

@@ -47,14 +47,6 @@ export const GetColumns = ({ onDelete }: Props): ColumnDef<TCategory>[] => {
       },
     },
     {
-      accessorKey: "title",
-      header: t("tables.categories.columns.title"),
-      cell: ({ row }) => {
-        const title = row.original?.translations[0]?.title;
-        return <span>{title}</span>;
-      },
-    },
-    {
       accessorKey: "image",
       header: t("tables.categories.columns.image"),
       cell: ({ row }) => {
@@ -63,6 +55,14 @@ export const GetColumns = ({ onDelete }: Props): ColumnDef<TCategory>[] => {
             <Image src={row.original?.image || ""} fill alt="Category Image" />
           </div>
         );
+      },
+    },
+    {
+      accessorKey: "title",
+      header: t("tables.categories.columns.title"),
+      cell: ({ row }) => {
+        const title = row.original?.translations[0]?.title;
+        return <span>{title}</span>;
       },
     },
     {

@@ -53,9 +53,8 @@ export interface IProductOptions {
     order: "asc" | "desc";
   };
 }
-
-export type TSort = {
-  field: "totalPrice" | "createdAt" | "status";
+export type TSort<T = string> = {
+  field: T | "createdAt";
   order: "asc" | "desc";
 };
 
@@ -138,7 +137,23 @@ export type TAdminMessages = {
 };
 
 export type SortOption = {
-  label: string;
+  label?: string;
   field: string;
   order: "asc" | "desc";
 };
+
+export type AdminUserTableData = Prisma.UserGetPayload<{
+  select: {
+    id: true;
+    name: true;
+    email: true;
+    image: true;
+    role: true;
+    status: true;
+    createdAt: true;
+    emailVerified: true;
+    _count: {
+      select: { orders: true };
+    };
+  };
+}>;

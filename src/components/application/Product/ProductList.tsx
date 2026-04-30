@@ -10,7 +10,6 @@ type Props = {
   className?: string;
   options?: IProductOptions;
   paination?: boolean;
-  route: string;
   items?: TProduct[];
 };
 
@@ -18,7 +17,6 @@ const ProductList = async ({
   className,
   options,
   paination = false,
-  route,
   items,
 }: Props) => {
   const locale = await getLocale();
@@ -54,7 +52,6 @@ const ProductList = async ({
         <PaginationComponent
           pagesCount={Array.from({ length: totalPages }, (_, i) => i + 1)}
           pageNumber={options?.pageNumber || 1}
-          route={route}
         />
       )}
     </>

@@ -92,7 +92,6 @@ const ShopPage = async ({ searchParams }: Props) => {
                     className="sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6"
                     options={options}
                     paination
-                    route={Routes.SHOP}
                   />
                 </Suspense>
               </div>

@@ -11,6 +11,7 @@ import { formatCurrency } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import { Edit, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 type Props = {
   onDelete: (row: TProduct) => void;
@@ -46,6 +47,17 @@ export const GetColumns = ({ onDelete }: Props): ColumnDef<TProduct>[] => {
       header: "ID",
       cell: ({ row }) => {
         return <span>{row.index + 1}</span>;
+      },
+    },
+    {
+      accessorKey: "image",
+      header: t("tables.products.columns.image"),
+      cell: ({ row }) => {
+        return (
+          <div className="relative size-15 rounded-full overflow-hidden border border-muted">
+            <Image src={row.original?.image || ""} fill alt="Product Image" />
+          </div>
+        );
       },
     },
     {

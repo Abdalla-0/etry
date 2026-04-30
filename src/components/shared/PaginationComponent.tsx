@@ -8,31 +8,30 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { useSearchParams } from "next/navigation";
 import { useTransition } from "react";
 type Props = {
   pagesCount: number[];
   pageNumber: number;
-  route: string;
   varient?: "page" | "table";
   className?: string;
 };
 const PaginationComponent = ({
   pagesCount,
   pageNumber,
-  route,
   className,
   varient = "page",
 }: Props) => {
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
   const createPageURL = (pageNumberValue: number | string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("pageNumber", pageNumberValue.toString());
-    return `${route}?${params.toString()}`;
+    return `${pathname}?${params.toString()}`;
   };
 
   return (

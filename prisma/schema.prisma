@@ -22,6 +22,11 @@ enum UserRole {
   ADMIN
 }
 
+enum UserStatus {
+  ACTIVE
+  BANNED
+}
+
 model User {
   id            String     @id @default(cuid())
   name          String?
@@ -30,16 +35,18 @@ model User {
   image         String?
   phone         String?
   role          UserRole   @default(USER)
+  status        UserStatus @default(ACTIVE)
   emailVerified DateTime?  @map("email_verified")
   accounts      Account[]
   Addresses     Address[]
   orders        Order[]
   sessions      Session[]
   wishlist      Wishlist[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  reviews   Review[]
+  lastLoginAt   DateTime?
+  deletedAt     DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  reviews       Review[]
 }
 
 model Account {
