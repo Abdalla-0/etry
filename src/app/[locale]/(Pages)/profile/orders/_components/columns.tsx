@@ -1,6 +1,6 @@
 "use client";
 
-import OrderStatus from "@/components/application/OrderStatus";
+import OrderStatus from "@/components/application/Statuses/OrderStatus";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {

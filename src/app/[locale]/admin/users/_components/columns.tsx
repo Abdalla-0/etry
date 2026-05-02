@@ -1,22 +1,18 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
 import { AdminUserTableData } from "@/lib/types";
 import { ColumnDef } from "@tanstack/react-table";
-import { Eye, Trash2, User2 } from "lucide-react";
+import { Eye, User2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { RoleCell } from "./RoleCell";
+import { StatusCell } from "./StatusCell";
 
-type Props = {
-  onDelete: (row: AdminUserTableData) => void;
-};
-export const GetColumns = ({
-  onDelete,
-}: Props): ColumnDef<AdminUserTableData>[] => {
+export const GetColumns = (): ColumnDef<AdminUserTableData>[] => {
   const t = useTranslations();
 
   return [
@@ -86,20 +82,20 @@ export const GetColumns = ({
       accessorKey: "role",
       header: t("tables.users.columns.role"),
       cell: ({ row }) => {
-        return <span>{row.original?.role}</span>;
+        return (
+          <RoleCell userId={row.original.id} initialRole={row.original.role} />
+        );
       },
     },
     {
       accessorKey: "status",
       header: t("tables.users.columns.status"),
       cell: ({ row }) => {
-        const isActive = row.original?.status === "ACTIVE";
         return (
-          <Badge variant={isActive ? "success" : "destructive"}>
-            {t(
-              `tables.users.statuses.${isActive ? "active" : "banned"}`,
-            )}
-          </Badge>
+          <StatusCell
+            userId={row.original.id}
+            initialStatus={row.original.status}
+          />
         );
       },
     },
@@ -110,19 +106,10 @@ export const GetColumns = ({
       cell: ({ row }) => (
         <div className="flex gap-2">
           <Button asChild size={"icon-sm"} variant={"outline"}>
-            <Link href={`${Routes.ADMIN_USER_PROFILE}/${row.original.id}`}>
+            <Link href={`${Routes.ADMIN_USERS}/${row.original.id}`}>
               <Eye />
             </Link>
           </Button>
-          {
-            <Button
-              size={"icon-sm"}
-              variant={"destructive"}
-              onClick={() => onDelete(row.original)}
-            >
-              <Trash2 />
-            </Button>
-          }
         </div>
       ),
     },

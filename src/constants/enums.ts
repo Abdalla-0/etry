@@ -43,7 +43,6 @@ export enum Routes {
   ADMIN_MESSAGES = "/admin/messages",
   ADMIN_REVIEWS = "/admin/reviews",
   ADMIN_USERS = "/admin/users",
-  ADMIN_USER_PROFILE = "/admin/user-profile",
   ADMIN_SETTINGS = "/admin/settings",
 }
 
@@ -65,38 +64,8 @@ export enum Pages {
   EDIT = "edit",
 }
 
-export enum Navigate {
-  NEXT = "next",
-  PREV = "prev",
-}
-export enum Responses {
-  SUCCESS = "success",
-  ERROR = "error",
-  WARNING = "warning",
-  INFO = "info",
-}
-
-export enum SortOrder {
-  ASC = "asc",
-  DESC = "desc",
-}
-
-export enum SortBy {
-  CREATED_AT = "createdAt",
-  UPDATED_AT = "updatedAt",
-  NAME = "name",
-  EMAIL = "email",
-  PHONE = "phone",
-  STATUS = "status",
-  START_DATE = "startDate",
-  END_DATE = "endDate",
-}
 
 export enum Environments {
   PROD = "production",
   DEV = "development",
-}
-export enum UserRole {
-  USER = "USER",
-  ADMIN = "ADMIN",
 }

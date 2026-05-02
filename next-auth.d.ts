@@ -5,6 +5,7 @@ declare module "next-auth" {
   interface User extends DefaultUser {
     role?: Role;
     phone?: string | null;
+    status?: "ACTIVE" | "BANNED";
   }
 
   interface Session extends DefaultSession {

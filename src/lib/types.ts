@@ -144,13 +144,16 @@ export type AdminUserTableData = Prisma.UserGetPayload<{
     id: true;
     name: true;
     email: true;
+    phone: true;
     image: true;
     role: true;
+    lastLoginAt: true;
     status: true;
     createdAt: true;
     emailVerified: true;
     _count: {
-      select: { orders: true };
+      select: { orders: true; reviews: true };
     };
   };
 }>;
+

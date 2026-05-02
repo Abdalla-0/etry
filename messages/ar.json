@@ -74,6 +74,22 @@
       "close": "إغلاق",
       "replyViaEmail": "الرد عبر البريد",
       "replySubjectPrefix": "رد"
+    },
+    "userProfile": {
+      "ban": "حظر المستخدم",
+      "changeRole": "تغيير الصلاحية",
+      "orders": "الطلبات",
+      "reviews": "التقييمات",
+      "joined": "تاريخ التسجيل",
+      "status": "الحالة",
+      "personalInfo": "المعلومات الشخصية",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "role": "الدور",
+      "noData": "غير متوفر",
+      "lastLogin": "اخر تسجيل دخول",
+      "firstLogin": "اول تسجيل دخول",
+      "neverLoggedIn": "لم يتم تسجيل الدخول من قبل"
     }
   },
   "footer": {
@@ -587,7 +603,8 @@
       "productNotFound": "المنتج غير موجود.",
       "orderNoutFound": "الطلب غير موجود.",
       "cannotCancelOrder": "لا يمكن إلغاء طلب تم شحنه.",
-      "orderCancelled": "تم إلغاء الطلب بنجاح."
+      "orderCancelled": "تم إلغاء الطلب بنجاح.",
+      "userNotFound": "المستخدم غير موجود."
     },
     "pages": {
       "about": "معلومات عنا",
@@ -688,6 +705,7 @@
       },
       "statuses": {
         "pending": "قيد الانتظار",
+        "processing": "قيد التجهيز",
         "paid": "تم الدفع",
         "shipped": "تم الشحن",
         "delivered": "تم التوصيل",

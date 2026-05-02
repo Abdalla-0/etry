@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
-import { Routes, UserRole } from "./constants/enums";
+import { Routes } from "./constants/enums";
 import { auth } from "@/auth";
+import { UserRole } from "@prisma/client";
 
 const intlMiddleware = createMiddleware(routing);
 

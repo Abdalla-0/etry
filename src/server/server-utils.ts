@@ -1,8 +1,8 @@
 "use server";
 import { auth } from "@/auth";
-import { UserRole } from "@/constants/enums";
 import prisma from "@/lib/prisma";
 import { AuthRequired } from "@/lib/utils";
+import { UserRole } from "@prisma/client";
 
 export async function requireUser() {
   const session = await auth();

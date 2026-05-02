@@ -9,24 +9,30 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (user) {
         token.role = user.role;
         token.phone = user.phone;
+        token.status = user.status;
+      }
+
+      const userFromDB = await prisma.user.findUnique({
+        where: { id: token.sub },
+        select: {
+          role: true,
+          status: true,
+          phone: true,
+          name: true,
+          image: true,
+        },
+      });
+
+      if (!userFromDB || userFromDB.status === "BANNED") {
+        return null;
       }
 
       if (trigger === "update" && session) {
-        const userFromDB = await prisma.user.findUnique({
-          where: { id: token.sub },
-          select: {
-            role: true,
-            phone: true,
-            name: true,
-            image: true,
-          },
-        });
-        if (userFromDB) {
-          token.role = userFromDB.role as string;
-          token.name = userFromDB.name;
-          token.phone = userFromDB.phone;
-          token.picture = userFromDB.image;
-        }
+        token.role = userFromDB.role as string;
+        token.name = userFromDB.name;
+        token.phone = userFromDB.phone;
+        token.picture = userFromDB.image;
+        token.status = userFromDB.status;
       }
       return token;
     },
@@ -42,13 +48,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       return session;
     },
     async signIn({ user, account }) {
-      if (account?.provider !== "credentials") return true;
-
       const userFromDB = await prisma.user.findUnique({
         where: { id: user.id },
+        select: { emailVerified: true, status: true },
       });
 
-      if (!userFromDB?.emailVerified) return false;
+      if (userFromDB?.status === "BANNED") return false;
+
+      if (account?.provider === "credentials") {
+        if (!userFromDB?.emailVerified) return false;
+      }
 
       return true;
     },
@@ -57,8 +66,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async linkAccount({ user }) {
       await prisma.user.update({
         where: { id: user.id },
-        data: { emailVerified: new Date() },
+        data: { emailVerified: new Date(), lastLoginAt: new Date() },
       });
+    },
+    async signIn({ user }) {
+      if (user.id) {
+        await prisma.user.update({
+          where: { id: user.id },
+          data: { lastLoginAt: new Date() },
+        });
+      }
     },
   },
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

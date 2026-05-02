@@ -1,4 +1,4 @@
-import OrderStatus from "@/components/application/OrderStatus";
+import OrderStatus from "@/components/application/Statuses/OrderStatus";
 import { Button } from "@/components/ui/button";
 import { actionGetUserOrder } from "@/server/order/get";
 import { ArrowLeft } from "lucide-react";

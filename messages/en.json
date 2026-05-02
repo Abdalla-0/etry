@@ -74,6 +74,23 @@
       "close": "Close",
       "replyViaEmail": "Reply via email",
       "replySubjectPrefix": "Re"
+    },
+    "userProfile": {
+      "ban": "Ban User",
+      "changeRole": "Change Role",
+      "orders": "Orders",
+      "reviews": "Reviews",
+      "joined": "Joined",
+      "status": "Status",
+      "personalInfo": "Personal Information",
+      "email": "Email",
+      "phone": "Phone",
+      "role": "Role",
+      "noData": "Not available",
+      "lastLogin": "Last login",
+      "firstLogin": "First login",
+      "neverLoggedIn": "Never logged in",
+      "noReviews": "No reviews found"
     }
   },
   "footer": {
@@ -592,7 +609,8 @@
       "productNotFound": "Product not found.",
       "orderNoutFound": "Order not found.",
       "cannotCancelOrder": "Cannot cancel an order that has been shipped.",
-      "orderCancelled": "Order cancelled successfully."
+      "orderCancelled": "Order cancelled successfully.",
+      "userNotFound": "User not found."
     },
     "pages": {
       "about": "About Us",
@@ -693,6 +711,7 @@
       },
       "statuses": {
         "pending": "Pending",
+        "processing": "Processing",
         "paid": "Paid",
         "shipped": "Shipped",
         "delivered": "Delivered",

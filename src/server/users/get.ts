@@ -1,10 +1,10 @@
 "use server";
 
-import { UserRole } from "@/constants/enums";
 import prisma from "@/lib/prisma";
 import { requireAdmin } from "../server-utils"; // الفانكشن اللي جهزناها
 import { AuthRequired } from "@/lib/utils";
 import { SortOption } from "@/lib/types";
+import { UserRole } from "@prisma/client";
 
 type UserFilters = {
   pageNumber?: number;
@@ -49,12 +49,16 @@ export const actionGetUsers = async (filters: UserFilters) => {
           name: true,
           email: true,
           image: true,
+          phone: true,
           role: true,
           status: true,
           createdAt: true,
           emailVerified: true,
+          lastLoginAt: true,
+          orders: true,
+          reviews: true,
           _count: {
-            select: { orders: true },
+            select: { orders: true, reviews: true },
           },
         },
       }),
@@ -74,6 +78,49 @@ export const actionGetUsers = async (filters: UserFilters) => {
         error instanceof AuthRequired ? error.message : "shared.messages.error",
       users: [],
       totalCount: 0,
+    };
+  }
+};
+
+export const actionGetUserById = async (id: string) => {
+  try {
+    await requireAdmin();
+    const user = await prisma.user.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        image: true,
+        name: true,
+        email: true,
+        phone: true,
+        role: true,
+        status: true,
+        lastLoginAt: true,
+        createdAt: true,
+        emailVerified: true,
+        orders: true,
+        reviews: true,
+        _count: {
+          select: { orders: true, reviews: true },
+        },
+      },
+    });
+
+    if (!user) {
+      return {
+        success: false,
+        message: "shared.messages.userNotFound",
+        user: null,
+      };
+    }
+    return { success: true, user };
+  } catch (error) {
+    console.error("Action Get User Error:", error);
+    return {
+      success: false,
+      message:
+        error instanceof AuthRequired ? error.message : "shared.messages.error",
+      user: null,
     };
   }
 };
