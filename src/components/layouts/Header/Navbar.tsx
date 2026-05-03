@@ -1,9 +1,9 @@
 "use client";
 import { NavItems } from "@/constants/data";
-import { Routes } from "@/constants/enums";
+import { Routes, UserRole } from "@/constants/enums";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { UserRole } from "@prisma/client";
+
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 

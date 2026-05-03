@@ -6,8 +6,7 @@ import {
   ProductVariant,
 } from "@/generated/prisma/client";
 
-import { Prisma } from "@/generated/prisma/client";
-import { OrderStatus } from "@/generated/prisma/client";
+import { OrderStatus, Prisma } from "@/generated/prisma/client";
 import { useTranslations } from "next-intl";
 
 export type TServerActionResponse = { success: boolean; message: string };
@@ -179,3 +178,4 @@ export type AdminUserTableData = Prisma.UserGetPayload<{
     };
   };
 }>;
+
