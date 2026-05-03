@@ -11,7 +11,7 @@ import { useAppDispatch } from "@/store/hooks";
 import { checkoutSchema, TCheckoutSchema } from "@/validation/checkout";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Banknote, CreditCard } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -21,6 +21,7 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
   const [isPending, startTransition] = useTransition();
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const locale = useLocale();
   const form = useForm<TCheckoutSchema>({
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
@@ -53,6 +54,7 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
       productId: item.productId,
       variantId: item.variantId || null,
       quantity: item.quantity,
+      locale,
     }));
     startTransition(async () => {
       const result = await actionCreateOrder(values, cartData);

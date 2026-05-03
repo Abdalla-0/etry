@@ -153,6 +153,7 @@ model OrderItem {
   quantity Int
 
   priceAtPurchase Float
+  discountPerUnit Float   @default(0)
   productName     String
   productImage    String?
 
@@ -160,11 +161,11 @@ model OrderItem {
   variantVolume Int?
   variantSize   ProductSizes?
 
-  order   Order  @relation(fields: [orderId], references: [id])
   orderId String
+  order   Order  @relation(fields: [orderId], references: [id])
 
-  product   Product @relation(fields: [productId], references: [id])
   productId String
+  product   Product @relation(fields: [productId], references: [id])
 
   variant   ProductVariant? @relation(fields: [variantId], references: [id])
   variantId String?

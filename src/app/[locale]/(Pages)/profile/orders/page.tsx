@@ -2,7 +2,7 @@ import { actionGetUserOrders } from "@/server/order/get";
 
 import { SortOption, TSort } from "@/lib/types";
 import { getTranslations } from "next-intl/server";
-import CategoriesTableWrapper from "./_components/OrdersTableWrapper";
+import OrdersTableWrapper from "./_components/OrdersTableWrapper";
 
 // meta data
 export async function generateMetadata({
@@ -44,9 +44,9 @@ const page = async ({ searchParams }: Props) => {
     pageNumber: currentPage,
     search: currentSearch,
     sort: {
-    field: sortField || "createdAt",
-    order: sortOrder || "desc",
-  } as TSort,
+      field: sortField || "createdAt",
+      order: sortOrder || "desc",
+    } as TSort,
   });
 
   // translations
@@ -76,7 +76,7 @@ const page = async ({ searchParams }: Props) => {
   ];
 
   return (
-    <CategoriesTableWrapper
+    <OrdersTableWrapper
       data={data || []}
       rowCount={totalCount || 0}
       pageNumber={currentPage || 1}

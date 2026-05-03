@@ -155,6 +155,44 @@ export type TAdminReviews = Prisma.ReviewGetPayload<{
   };
 }>;
 
+export type TUserOrder = Prisma.OrderGetPayload<{
+  include: {
+    products: {
+      select: {
+        productId: true;
+        productName: true;
+        productImage: true;
+        quantity: true;
+        priceAtPurchase: true;
+        discountPerUnit: true;
+        variantSize: true;
+        variantLabel: true;
+        variantVolume: true;
+      };
+    };
+    _count: { select: { products: true } };
+  };
+}>;
+export type TAdminOrder = Prisma.OrderGetPayload<{
+  include: {
+    user: { select: { image: true; name: true; email: true; phone: true } };
+    products: {
+      select: {
+        productId: true;
+        productName: true;
+        productImage: true;
+        quantity: true;
+        priceAtPurchase: true;
+        discountPerUnit: true;
+        variantSize: true;
+        variantLabel: true;
+        variantVolume: true;
+      };
+    };
+    _count: { select: { products: true } };
+  };
+}>;
+
 export type SortOption = {
   label?: string;
   field: string;
@@ -178,4 +216,3 @@ export type AdminUserTableData = Prisma.UserGetPayload<{
     };
   };
 }>;
-

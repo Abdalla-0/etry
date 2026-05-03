@@ -326,6 +326,7 @@
       "subtotal": "Subtotal",
       "shipping": "Shipping",
       "discount": "Discount",
+      "discountPerUnit": "Discount per unit",
       "total": "Total",
       "quantity": "Quantity",
       "each": "each"
@@ -804,7 +805,8 @@
         "title": "Sort By",
         "label": "Sort Reviews By",
         "newest": "Newest",
-        "oldest": "Oldest"
+        "oldest": "Oldest",
+        "rating": "Rating"
       }
     },
     "users": {

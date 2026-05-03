@@ -324,6 +324,7 @@
       "subtotal": "المجموع",
       "shipping": "الشحن",
       "discount": "الخصم",
+      "discountPerUnit": "الخصم للوحدة",
       "total": "الإجمالي",
       "quantity": "الكمية",
       "each": "للوحدة"
@@ -800,7 +801,8 @@
         "title": "ترتيب حسب",
         "label": "ترتيب التقييمات حسب",
         "newest": "الأحدث",
-        "oldest": "الأقدم"
+        "oldest": "الأقدم",
+        "rating": "التقييم"
       }
     },
     "users": {

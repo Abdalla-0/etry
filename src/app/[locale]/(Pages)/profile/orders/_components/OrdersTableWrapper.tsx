@@ -4,28 +4,28 @@ import { DataTable } from "@/components/shared/DataTable/DataTable";
 import { ConfirmModal } from "@/components/shared/Modals/ConfirmModal";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
-import { SortOption } from "@/lib/types";
+import { SortOption, TUserOrder } from "@/lib/types";
 import { actionCancelOrder } from "@/server/order/cancel";
 import { Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { GetColumns, OrderWithDetails } from "./columns";
+import { GetColumns } from "./columns";
 
 interface Props {
-  data: OrderWithDetails[];
+  data: TUserOrder[];
   rowCount: number;
   pageNumber: number;
   sortOptions: SortOption[];
 }
 
-export default function CategoriesTableWrapper({
+export default function OrdersTableWrapper({
   data,
   rowCount,
   pageNumber,
   sortOptions,
 }: Props) {
-  const [activeRow, setActiveRow] = useState<OrderWithDetails | null>(null);
+  const [activeRow, setActiveRow] = useState<TUserOrder | null>(null);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [rowSelection, setRowSelection] = useState({});
@@ -34,7 +34,7 @@ export default function CategoriesTableWrapper({
   const t = useTranslations();
   const selectedIds = Object.keys(rowSelection);
 
-  const handleDeleteClick = (row: OrderWithDetails) => {
+  const handleDeleteClick = (row: TUserOrder) => {
     setActiveRow(row);
     setOpenDeleteModal(true);
   };

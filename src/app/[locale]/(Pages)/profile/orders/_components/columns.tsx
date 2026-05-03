@@ -9,36 +9,26 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Routes } from "@/constants/enums";
-import { Prisma } from "@/generated/prisma/client";
 import { Link } from "@/i18n/navigation";
+import { TUserOrder } from "@/lib/types";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import { Eye, Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-export type OrderWithDetails = Prisma.OrderGetPayload<{
-  include: {
-    products: {
-      include: {
-        product: true;
-      };
-    };
-  };
-}>;
-
 type Props = {
-  onDelete: (row: OrderWithDetails) => void;
+  onDelete: (row: TUserOrder) => void;
   enableSelection?: boolean;
 };
 
 export const GetColumns = ({
   onDelete,
   enableSelection,
-}: Props): ColumnDef<OrderWithDetails>[] => {
+}: Props): ColumnDef<TUserOrder>[] => {
   const t = useTranslations();
   const locale = useLocale();
 
-  const selectionColumn: ColumnDef<OrderWithDetails> = {
+  const selectionColumn: ColumnDef<TUserOrder> = {
     id: "select",
     header: ({ table }) => (
       <Checkbox
@@ -83,10 +73,9 @@ export const GetColumns = ({
       accessorKey: "items",
       header: t("tables.orders.columns.items"),
       cell: ({ row }) => {
-        const products = row.original.products || [];
         return (
           <span>
-            {products?.length} {t("tables.orders.cells.items")}
+            {row.original?._count.products} {t("tables.orders.cells.items")}
           </span>
         );
       },

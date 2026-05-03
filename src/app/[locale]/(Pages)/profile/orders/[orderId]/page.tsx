@@ -1,5 +1,6 @@
 import OrderStatus from "@/components/application/Statuses/OrderStatus";
 import { Button } from "@/components/ui/button";
+import { formatCurrency, formatDate } from "@/lib/utils";
 import { actionGetUserOrder } from "@/server/order/get";
 import { ArrowLeft } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -13,12 +14,6 @@ const OrderPage = async ({ params }: Props) => {
   if (!order) return <div>Order not found</div>;
   const locale = await getLocale();
 
-  const formatDate = (date: Date) =>
-    new Date(date).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
-    });
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -33,7 +28,7 @@ const OrderPage = async ({ params }: Props) => {
             <span className="text-muted flex-1"># {order.id}</span>
           </h3>
           <p className="text-sm text-muted-foreground">
-            {t("placedOn")} {formatDate(order.createdAt)}
+            {t("placedOn")} {formatDate(order.createdAt, locale)}
           </p>
 
           <OrderStatus variant={order.status} />
@@ -43,12 +38,12 @@ const OrderPage = async ({ params }: Props) => {
         <div className="grid grid-cols-2 gap-4 pt-4">
           <div className="bg-muted/30 rounded-lg p-4">
             <p className="text-sm text-muted-foreground">{t("totalAmount")}</p>
-            <p className="font-semibold">EGP {order.totalPrice}</p>
+            <p className="font-semibold">{formatCurrency(order.totalPrice)}</p>
           </div>
 
           <div className="bg-muted/30 rounded-lg p-4">
             <p className="text-sm text-muted-foreground">{t("items")}</p>
-            <p className="font-semibold">{order.products.length}</p>
+            <p className="font-semibold">{order._count.products}</p>
           </div>
         </div>
       </div>
@@ -59,7 +54,7 @@ const OrderPage = async ({ params }: Props) => {
 
         {order.products.map((item) => (
           <div
-            key={item.id}
+            key={item.productId}
             className="flex flex-col md:flex-row md:items-center gap-4 p-3 rounded-lg bg-muted/20"
           >
             <div className="flex-1 space-y-1">
@@ -78,12 +73,16 @@ const OrderPage = async ({ params }: Props) => {
               </p>
 
               <p className="text-xs text-muted-foreground">
-                {item.priceAtPurchase} EGP / {t("each")}
+                {formatCurrency(item.priceAtPurchase)} / {t("each")}
+              </p>
+
+              <p className="text-xs text-muted-foreground">
+                {formatCurrency(item.discountPerUnit)} / {t("discountPerUnit")}
               </p>
             </div>
 
             <p className="font-semibold text-primary">
-              {item.priceAtPurchase * item.quantity} EGP
+              {formatCurrency(item.priceAtPurchase * item.quantity)}
             </p>
           </div>
         ))}
@@ -110,22 +109,24 @@ const OrderPage = async ({ params }: Props) => {
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
             <span>{t("subtotal")}</span>
-            <span>{order.subTotal} EGP</span>
+            <span>{formatCurrency(order.subTotal)}</span>
           </div>
 
           <div className="flex justify-between">
             <span>{t("shipping")}</span>
-            <span>{order.deliveryFee} EGP</span>
+            <span>{formatCurrency(order.deliveryFee)}</span>
           </div>
 
           <div className="flex justify-between">
             <span>{t("discount")}</span>
-            <span>{order.discount} EGP</span>
+            <span>{formatCurrency(order.discount)}</span>
           </div>
 
           <div className="flex justify-between font-semibold pt-2 border-t">
             <span>{t("total")}</span>
-            <span className="text-primary">{order.totalPrice} EGP</span>
+            <span className="text-primary">
+              {formatCurrency(order.totalPrice)}
+            </span>
           </div>
         </div>
       </div>

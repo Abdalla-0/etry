@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import LottieHandler from "@/components/application/Feedback/LottieHandler/LottieHandler";
 import { Button } from "@/components/ui/button";
 import { Routes } from "@/constants/enums";

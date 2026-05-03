@@ -18,14 +18,19 @@ const AdminReviewsPage = async ({ searchParams }: Props) => {
   const t = await getTranslations();
   const sortOptions: SortOption[] = [
     {
-      label: t("tables.messages.sort.newest"),
+      label: t("tables.reviews.sort.newest"),
       field: "createdAt",
       order: "desc",
     },
     {
-      label: t("tables.messages.sort.oldest"),
+      label: t("tables.reviews.sort.oldest"),
       field: "createdAt",
       order: "asc",
+    },
+    {
+      label: t("tables.reviews.sort.rating"),
+      field: "rating",
+      order: "desc",
     },
   ];
 

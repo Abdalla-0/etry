@@ -13,6 +13,7 @@ export async function actionCreateOrder(
     productId: string;
     variantId: string | null;
     quantity: number | undefined;
+    locale: string;
   }[],
 ) {
   try {
@@ -26,7 +27,10 @@ export async function actionCreateOrder(
     // 1. Retrieve complete data (products and their variants)
     const dbProducts = await prisma.product.findMany({
       where: { id: { in: cartData.map((i) => i.productId) } },
-      include: { variants: true },
+      include: {
+        variants: true,
+        translations: { select: { title: true, language: true } },
+      },
     });
 
     let subTotal = 0;
@@ -42,7 +46,9 @@ export async function actionCreateOrder(
         notFoundItems.push(`Unknown Product (ID: ${item.productId})`);
         return null;
       }
-
+      const productTitle =
+        product.translations.find((t) => t.language === item.locale)?.title ||
+        product.translations[0]?.title;
       const originalPrice = product.price;
       const discountPerUnit = product.discount || 0;
       const priceAfterDiscount = originalPrice - discountPerUnit;
@@ -63,7 +69,7 @@ export async function actionCreateOrder(
 
       if (currentStock < (item.quantity || 1)) {
         outOfStockItems.push(
-          product.name + (variantLabel ? ` (${variantLabel})` : ""),
+          productTitle + (variantLabel ? ` (${variantLabel})` : ""),
         );
         return null;
       }
@@ -76,7 +82,8 @@ export async function actionCreateOrder(
         variantId: item.variantId || null,
         quantity: item.quantity,
         priceAtPurchase: finalPricePerUnit,
-        productName: product.name,
+        discountPerUnit,
+        productTitle,
         productImage: product.image,
         variantLabel: variantLabel,
       };
@@ -103,7 +110,7 @@ export async function actionCreateOrder(
 
     // 3. Creating the order
     const newOrder = await prisma.$transaction(async (tx) => {
-      // 1. إنشاء الأوردر الأساسي
+      // 1. Creating the main order
       const order = await tx.order.create({
         data: {
           userId: user.id,
@@ -122,7 +129,8 @@ export async function actionCreateOrder(
             create: finalOrderItems.map((item) => ({
               quantity: item.quantity as number,
               priceAtPurchase: item.priceAtPurchase,
-              productName: item.productName,
+              discountPerUnit: item.discountPerUnit,
+              productName: item.productTitle,
               productImage: item.productImage,
               variantLabel: item.variantLabel,
               product: { connect: { id: item.productId } },
