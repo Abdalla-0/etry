@@ -4,7 +4,7 @@ import prisma from "@/lib/prisma";
 import { requireAdmin } from "../server-utils"; // الفانكشن اللي جهزناها
 import { AuthRequired } from "@/lib/utils";
 import { SortOption } from "@/lib/types";
-import { UserRole } from "@prisma/client";
+import { UserRole } from "@/generated/prisma/enums";
 
 type UserFilters = {
   pageNumber?: number;

@@ -1,6 +1,7 @@
 "use client";
 import { NavItems } from "@/constants/data";
-import { Routes, UserRole } from "@/constants/enums";
+import { Routes } from "@/constants/enums";
+import { UserRole } from "@/generated/prisma/enums";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 

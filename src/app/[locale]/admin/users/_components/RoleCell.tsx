@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { UserRole } from "@/constants/enums";
+import { UserRole } from "@/generated/prisma/enums";
 import { actionUpdateUserRole } from "@/server/users/update";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";

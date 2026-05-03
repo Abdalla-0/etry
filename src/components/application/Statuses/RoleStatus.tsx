@@ -1,6 +1,6 @@
 import { ShieldCheck, User } from "lucide-react";
 import { StatusBadge } from "./StatusBadge";
-import { UserRole } from "@/constants/enums";
+import { UserRole } from "@/generated/prisma/enums";
 
 type Props = {
   role: UserRole;

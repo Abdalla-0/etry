@@ -3,7 +3,7 @@ import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { Routes } from "./constants/enums";
 import { auth } from "@/auth";
-import { UserRole } from "@prisma/client";
+import { UserRole } from "./generated/prisma/enums";
 
 const intlMiddleware = createMiddleware(routing);
 
