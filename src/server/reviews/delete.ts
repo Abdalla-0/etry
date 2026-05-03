@@ -3,9 +3,11 @@
 import { auth } from "@/auth";
 import { Routes } from "@/constants/enums";
 import prisma from "@/lib/prisma";
+import { AuthRequired } from "@/lib/utils";
 import { revalidatePath } from "next/cache";
+import { requireAdmin } from "../server-utils";
 
-export async function actionDeleteReview(
+export async function actionUserDeleteReview(
   productId: string,
   productSlug: string,
 ) {
@@ -46,3 +48,42 @@ export async function actionDeleteReview(
     return { success: false, message: "shared.messages.error" };
   }
 }
+
+export const actionAdminDeleteReviews = async (ids: string[]) => {
+  try {
+    await requireAdmin();
+    if (!ids || ids.length === 0) {
+      return {
+        success: false,
+        message: "admin.messages.noIdsProvided",
+      };
+    }
+
+    const deleteBatch = await prisma.review.deleteMany({
+      where: {
+        id: { in: ids },
+      },
+    });
+
+    if (deleteBatch.count === 0) {
+      return { success: false, message: "admin.messages.reviewNotFound" };
+    }
+
+    revalidatePath(Routes.ADMIN_REVIEWS);
+
+    return {
+      success: true,
+      message:
+        ids.length > 1
+          ? "admin.messages.reviewsDeleted"
+          : "admin.messages.reviewDeleted",
+    };
+  } catch (error) {
+    console.error("Error fetching review:", error);
+    return {
+      success: false,
+      message:
+        error instanceof AuthRequired ? error.message : "shared.messages.error",
+    };
+  }
+};

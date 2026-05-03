@@ -4,16 +4,31 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "../server-utils";
 import { UserRole } from "@prisma/client";
 import { UserStatus } from "@/generated/prisma/enums";
+import { Routes } from "@/constants/enums";
 
 export const actionUpdateUserRole = async (
   userId: string,
   newRole: UserRole,
 ) => {
   try {
-    const user = await requireAdmin();
+    const admin = await requireAdmin();
 
-    if (user?.id === userId) {
-      return { error: "لا يمكنك تغيير صلاحية حسابك الشخصي من هنا" };
+    if (admin?.id === userId) {
+      return {
+        success: false,
+        message: "shared.messages.cannotUpdateYourRole",
+      };
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      return {
+        success: false,
+        message: "shared.messages.userNotFound",
+      };
     }
 
     await prisma.user.update({
@@ -21,13 +36,13 @@ export const actionUpdateUserRole = async (
       data: { role: newRole },
     });
 
-    revalidatePath("/admin/users");
-    return { success: "تم تحديث الصلاحية بنجاح" };
+    revalidatePath(Routes.ADMIN_USERS);
+    return { success: true, message: "shared.messages.roleUpdated" };
   } catch (error) {
     console.log(error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "فشل في تحديث الصلاحية",
+      message: error instanceof Error ? error.message : "shared.messages.error",
     };
   }
 };
@@ -36,25 +51,36 @@ export const actionUpdateUserStatus = async (
   userId: string,
   newStatus: UserStatus,
 ) => {
-  const user = await requireAdmin();
-
-  if (user?.id === userId) {
-    return { error: "لا يمكنك تغيير صلاحية حسابك الشخصي من هنا" };
-  }
-
   try {
+    const admin = await requireAdmin();
+
+    if (admin?.id === userId) {
+      return { error: "shared.messages.cannotUpdateYourStatus" };
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      return {
+        success: false,
+        message: "shared.messages.userNotFound",
+      };
+    }
+
     await prisma.user.update({
       where: { id: userId },
       data: { status: newStatus },
     });
 
-    revalidatePath("/admin/users");
-    return { success: "تم تحديث حالة المستخدم بنجاح" };
+    revalidatePath(Routes.ADMIN_USERS);
+    return { success: true, message: "shared.messages.statusUpdated" };
   } catch (error) {
     console.log(error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "فشل في تحديث الحالة",
+      message: error instanceof Error ? error.message : "shared.messages.error",
     };
   }
 };

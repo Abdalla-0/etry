@@ -23,7 +23,7 @@ export default function UsersTableWrapper({
   return (
     <>
       <DataTable
-        columns={() => GetColumns()}
+        columns={() => GetColumns({ enableSelection: false })}
         translationKey="users"
         data={data}
         rowCount={rowCount}

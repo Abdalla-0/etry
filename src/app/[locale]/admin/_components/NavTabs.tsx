@@ -13,8 +13,11 @@ import {
   Users2Icon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+type Props = {
+  unreadCounts: Record<string, number>; // Object مفتاحه اسم التاب وقيمته العدد
+};
 
-const NavTabs = ({ unreadCount }: { unreadCount: number }) => {
+const NavTabs = ({ unreadCounts }: Props) => {
   const pathname = usePathname();
 
   const t = useTranslations("admin.navTabs");
@@ -37,18 +40,21 @@ const NavTabs = ({ unreadCount }: { unreadCount: number }) => {
       href: Routes.ADMIN_MESSAGES,
       icon: MessageCircle,
       title: t("messages"),
+      unreadCount: unreadCounts.messages,
     },
     {
       value: "orders",
       href: Routes.ADMIN_ORDERS,
       icon: Package2,
       title: t("orders"),
+      unreadCount: unreadCounts.orders,
     },
     {
       value: "reviews",
       href: Routes.ADMIN_REVIEWS,
       icon: Star,
       title: t("reviews"),
+      unreadCount: unreadCounts.reviews,
     },
     {
       value: "users",
@@ -85,11 +91,11 @@ const NavTabs = ({ unreadCount }: { unreadCount: number }) => {
             <Link href={item.href} className="flex items-center gap-2">
               <div className="relative">
                 <item.icon className="size-5" />
-                {item.value === "messages" && unreadCount > 0 && (
+                {item.unreadCount && item.unreadCount > 0 ? (
                   <span className="absolute bottom-2.5 end-2.5 bg-destructive text-gray-100 text-xs size-5 element-center rounded-full">
-                    {unreadCount}
+                    {item.unreadCount}
                   </span>
-                )}
+                ) : null}
               </div>
               {item.title}
             </Link>

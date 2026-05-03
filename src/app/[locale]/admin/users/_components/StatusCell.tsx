@@ -20,20 +20,24 @@ export const StatusCell = ({
   userId: string;
   initialStatus: string;
 }) => {
-  const t = useTranslations("tables.users.statuses");
+  const t = useTranslations();
   const [status, setStatus] = useState(initialStatus);
   const [isPending, startTransition] = useTransition();
 
   const onStatusChange = (newStatus: UserStatusType) => {
     if (newStatus === initialStatus) return;
-
     startTransition(async () => {
-      const result = await actionUpdateUserStatus(userId, newStatus);
-      if (result?.success) {
-        setStatus(newStatus);
-        toast.success(result.success);
-      } else {
-        toast.error(result?.error || "حدث خطأ ما");
+      try {
+        const result = await actionUpdateUserStatus(userId, newStatus);
+        if (result?.success) {
+          setStatus(newStatus);
+          toast.success(t(result.message));
+        } else {
+          toast.error(t(result.message || "shared.messages.error"));
+        }
+      } catch (error) {
+        console.log(error);
+        toast.error(t("shared.messages.error"));
       }
     });
   };
@@ -56,13 +60,13 @@ export const StatusCell = ({
           onClick={() => onStatusChange(UserStatusType.ACTIVE)}
           className="text-green-600"
         >
-          {t("active")}
+          {t("tables.users.statuses.active")}
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => onStatusChange(UserStatusType.BANNED)}
           className="text-red-600"
         >
-          {t("banned")}
+          {t("tables.users.statuses.banned")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

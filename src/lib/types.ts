@@ -133,6 +133,29 @@ export type TAdminMessages = {
   createdAt: string;
 };
 
+export type TAdminReviews = Prisma.ReviewGetPayload<{
+  include: {
+    user: {
+      select: {
+        image: true;
+        name: true;
+        email: true;
+      };
+    };
+    product: {
+      select: {
+        translations: {
+          select: {
+            title: true;
+            language: true;
+          };
+        };
+        image: true;
+      };
+    };
+  };
+}>;
+
 export type SortOption = {
   label?: string;
   field: string;
@@ -156,4 +179,3 @@ export type AdminUserTableData = Prisma.UserGetPayload<{
     };
   };
 }>;
-

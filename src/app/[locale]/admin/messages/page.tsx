@@ -11,7 +11,7 @@ const AdminMessagesPage = async ({ searchParams }: Props) => {
   const params = await searchParams;
   const pageNumber = Math.max(1, Number(params.pageNumber) || 1);
 
-  const { data, totalPages } = await actionGetContactMessage({
+  const { data, totalCount } = await actionGetContactMessage({
     pageNumber,
     limit: 10,
   });
@@ -38,7 +38,7 @@ const AdminMessagesPage = async ({ searchParams }: Props) => {
     <div className="space-y-5">
       <MessagesTableWrapper
         data={messages || []}
-        rowCount={totalPages || 1}
+        rowCount={totalCount || 0}
         pageNumber={pageNumber}
         sortOptions={sortOptions}
       />

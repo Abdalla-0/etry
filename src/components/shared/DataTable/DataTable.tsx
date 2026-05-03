@@ -69,7 +69,6 @@ export function DataTable<TData, TValue>({
   });
 
   const totalPages = Math.ceil(rowCount / pageSize);
-  const pagesArray = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   const [isPending, startTransition] = useTransition();
   if (isPending) {
@@ -146,8 +145,8 @@ export function DataTable<TData, TValue>({
         </div>
         <PaginationComponent
           pageNumber={pageNumber}
-          pagesCount={pagesArray}
-          varient="table"
+          totalPages={totalPages}
+          variant="table"
           className="justify-end"
         />
       </div>

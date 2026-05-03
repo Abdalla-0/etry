@@ -1,9 +1,9 @@
 import { auth } from "@/auth";
-import NavTabs from "./_components/NavTabs";
-import { redirect } from "@/i18n/navigation";
 import { Routes } from "@/constants/enums";
+import { redirect } from "@/i18n/navigation";
+import { actionGetAdminNavCounts } from "@/server/server-utils";
 import { getLocale } from "next-intl/server";
-import { actionGetContactMessage } from "@/server/contact/get";
+import NavTabs from "./_components/NavTabs";
 
 const AdminDashboardLayout = async ({
   children,
@@ -13,12 +13,12 @@ const AdminDashboardLayout = async ({
   const session = await auth();
   const locale = await getLocale();
   if (session?.user?.role !== "ADMIN") redirect({ href: Routes.ROOT, locale });
-  const { unreadCount } = await actionGetContactMessage({});
+  const { data: unreadCounts } = await actionGetAdminNavCounts();
 
   return (
     <div className="section-margin">
       <div className="container max-w-250">
-        <NavTabs unreadCount={unreadCount || 0} />
+        <NavTabs unreadCounts={unreadCounts} />
         <section className="mt-10 mx-auto">{children}</section>
       </div>
     </div>

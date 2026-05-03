@@ -42,6 +42,9 @@
       "messageNotFound": "لم يتم العثور على الرسالة.",
       "messageDeleted": "تم حذف الرسالة بنجاح.",
       "messagesDeleted": "تم حذف الرسائل بنجاح.",
+      "reviewNotFound": "لم يتم العثور على التقييم.",
+      "reviewDeleted": "تم حذف التقييم بنجاح.",
+      "reviewsDeleted": "تم حذف التقييمات بنجاح.",
       "noIdsProvided": "لم يتم تقديم معرفات."
     },
     "navTabs": {
@@ -74,6 +77,15 @@
       "close": "إغلاق",
       "replyViaEmail": "الرد عبر البريد",
       "replySubjectPrefix": "رد"
+    },
+    "reviews": {
+      "reviewDetails": "تفاصيل التقييم",
+      "product": "المنتج",
+      "comment": "تعليق المستخدم",
+      "noComment": "لم يقدم العميل أي تعليق كتابي.",
+      "read": "تمت القراءة",
+      "unread": "غير مقروء",
+      "close": "إغلاق"
     },
     "userProfile": {
       "ban": "حظر المستخدم",
@@ -604,7 +616,11 @@
       "orderNoutFound": "الطلب غير موجود.",
       "cannotCancelOrder": "لا يمكن إلغاء طلب تم شحنه.",
       "orderCancelled": "تم إلغاء الطلب بنجاح.",
-      "userNotFound": "المستخدم غير موجود."
+      "userNotFound": "المستخدم غير موجود.",
+      "cannotUpdateYourRole": "لا يمكن تحديث دورك.",
+      "cannotUpdateYourStatus": "لا يمكن تحديث حالتك.",
+      "statusUpdated": "تم تحديث الحالة بنجاح.",
+      "roleUpdated": "تم تحديث الصلاحية بنجاح."
     },
     "pages": {
       "about": "معلومات عنا",
@@ -764,6 +780,25 @@
       "sort": {
         "title": "ترتيب حسب",
         "label": "ترتيب الرسائل حسب",
+        "newest": "الأحدث",
+        "oldest": "الأقدم"
+      }
+    },
+    "reviews": {
+      "searchPlaceholder": "ابحث بالاسم أو البريد الإلكتروني أو التقييم...",
+      "empty": "لم يتم العثور على أي تقييمات",
+      "rowsSelection": "تم اختيار {selected} من أصل {total} تقييمًا",
+      "columns": {
+        "userName": "اسم المستخدم",
+        "email": "البريد الإلكتروني",
+        "productName": "اسم المنتج",
+        "comment": "التعليق",
+        "date": "التاريخ",
+        "actions": "الإجراءات"
+      },
+      "sort": {
+        "title": "ترتيب حسب",
+        "label": "ترتيب التقييمات حسب",
         "newest": "الأحدث",
         "oldest": "الأقدم"
       }

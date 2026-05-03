@@ -39,3 +39,43 @@ export async function requireAdmin() {
 
   return user;
 }
+
+export const actionGetAdminNavCounts = async () => {
+  try {
+    await requireAdmin();
+
+    const [unreadMessages, unreadReviews, unreadOrders] = await Promise.all([
+      // Unread messages
+      prisma.contact.count({
+        where: { isRead: false },
+      }),
+      // Unread reviews
+      prisma.review.count({
+        where: { isRead: false },
+      }),
+      // Unread orders
+      prisma.order.count({ where: { status: "PENDING" } }),
+    ]);
+
+    return {
+      success: true,
+      data: {
+        messages: unreadMessages || 0,
+        reviews: unreadReviews || 0,
+        orders: unreadOrders || 0,
+      },
+    };
+  } catch (error) {
+    console.error("Error fetching admin nav counts:", error);
+
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "shared.messages.error",
+      data: {
+        messages: 0,
+        reviews: 0,
+        orders: 0,
+      },
+    };
+  }
+};

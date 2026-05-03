@@ -4,7 +4,7 @@ import { ConfirmModal } from "@/components/shared/Modals/ConfirmModal";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { TUserReview } from "@/lib/types";
-import { actionDeleteReview } from "@/server/reviews/delete";
+import { actionUserDeleteReview } from "@/server/reviews/delete";
 import { actionReviewHandler } from "@/server/reviews/upsert";
 import { reviewSchema, TReview } from "@/validation/review";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -64,7 +64,7 @@ const AddReviewForm = ({ review, productId, productSlug, type }: Props) => {
   const handleDelete = async () => {
     startTransition(async () => {
       try {
-        const result = await actionDeleteReview(productId, productSlug);
+        const result = await actionUserDeleteReview(productId, productSlug);
         if (result.success) {
           reset({ rating: 0, comment: "" });
           setIsOpen(false);

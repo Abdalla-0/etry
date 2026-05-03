@@ -1,13 +1,14 @@
 "use client";
 import RoleStatus from "@/components/application/Statuses/RoleStatus";
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { actionUpdateUserRole } from "@/server/users/update";
 import { UserRole } from "@prisma/client";
+import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
@@ -18,19 +19,25 @@ export const RoleCell = ({
   userId: string;
   initialRole: UserRole;
 }) => {
+  const t = useTranslations();
   const [role, setRole] = useState(initialRole);
   const [isPending, startTransition] = useTransition();
 
   const onRoleChange = (newRole: UserRole) => {
     if (newRole === role) return;
     startTransition(async () => {
-      const result = await actionUpdateUserRole(userId, newRole);
+      try {
+        const result = await actionUpdateUserRole(userId, newRole);
 
-      if (result.success) {
-        setRole(newRole);
-        toast.success(result.success);
-      } else {
-        toast.error(result.error);
+        if (result.success) {
+          setRole(newRole);
+          toast.success(t(result.message));
+        } else {
+          toast.error(t(result.message));
+        }
+      } catch (error) {
+        console.log(error);
+        toast.error(t("shared.messages.error"));
       }
     });
   };
@@ -38,7 +45,7 @@ export const RoleCell = ({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="cursor-pointer outline-none">
-        <RoleStatus role={role} isLoading={isPending} hasArrow/>
+        <RoleStatus role={role} isLoading={isPending} hasArrow />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem

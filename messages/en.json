@@ -42,6 +42,9 @@
       "messageNotFound": "Message not found.",
       "messageDeleted": "Message deleted successfully.",
       "messagesDeleted": "Messages deleted successfully.",
+      "reviewNotFound": "Review not found.",
+      "reviewDeleted": "Review deleted successfully.",
+      "reviewsDeleted": "Reviews deleted successfully.",
       "noIdsProvided": "No ids provided."
     },
     "navTabs": {
@@ -74,6 +77,15 @@
       "close": "Close",
       "replyViaEmail": "Reply via email",
       "replySubjectPrefix": "Re"
+    },
+    "reviews": {
+      "reviewDetails": "Review details",
+      "product": "Product",
+      "comment": "Customer Review",
+      "noComment": "No written comment provided by the customer.",
+      "read": "Read",
+      "unread": "Unread",
+      "close": "Close"
     },
     "userProfile": {
       "ban": "Ban User",
@@ -610,7 +622,11 @@
       "orderNoutFound": "Order not found.",
       "cannotCancelOrder": "Cannot cancel an order that has been shipped.",
       "orderCancelled": "Order cancelled successfully.",
-      "userNotFound": "User not found."
+      "userNotFound": "User not found.",
+      "cannotUpdateYourRole": "You cannot update your role.",
+      "cannotUpdateYourStatus": "You cannot update your status.",
+      "statusUpdated": "Status updated successfully.",
+      "roleUpdated": "Role updated successfully."
     },
     "pages": {
       "about": "About Us",
@@ -768,6 +784,25 @@
         "actions": "Actions"
       },
       "sort": {
+        "newest": "Newest",
+        "oldest": "Oldest"
+      }
+    },
+    "reviews": {
+      "searchPlaceholder": "Search by Name, Email or Review...",
+      "empty": "No reviews found",
+      "rowsSelection": "{selected} of {total} reviews selected",
+      "columns": {
+        "userName": "User Name",
+        "email": "Email",
+        "productName": "Product Title",
+        "comment": "Comment",
+        "date": "Date",
+        "actions": "Actions"
+      },
+      "sort": {
+        "title": "Sort By",
+        "label": "Sort Reviews By",
         "newest": "Newest",
         "oldest": "Oldest"
       }

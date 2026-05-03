@@ -13,16 +13,16 @@ import { cn } from "@/lib/utils";
 import { useSearchParams } from "next/navigation";
 import { useTransition } from "react";
 type Props = {
-  pagesCount: number[];
+  totalPages: number;
   pageNumber: number;
-  varient?: "page" | "table";
+  variant?: "page" | "table";
   className?: string;
 };
 const PaginationComponent = ({
-  pagesCount,
+  totalPages,
   pageNumber,
   className,
-  varient = "page",
+  variant = "page",
 }: Props) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -33,6 +33,8 @@ const PaginationComponent = ({
     params.set("pageNumber", pageNumberValue.toString());
     return `${pathname}?${params.toString()}`;
   };
+
+  const pagesCount = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
     <Pagination
@@ -59,7 +61,7 @@ const PaginationComponent = ({
           )}
         </PaginationItem>
 
-        {varient === "page" &&
+        {variant === "page" ? (
           pagesCount.map((page) => (
             <PaginationItem key={page}>
               <Link
@@ -71,12 +73,20 @@ const PaginationComponent = ({
                 </PaginationLink>
               </Link>
             </PaginationItem>
-          ))}
-        {pagesCount.length > 5 && pageNumber < pagesCount.length - 2 && (
-          <PaginationItem>
-            <PaginationEllipsis />
-          </PaginationItem>
+          ))
+        ) : (
+          <span className="text-sm font-medium px-4 text-muted">
+            {pageNumber} / {totalPages}
+          </span>
         )}
+
+        {variant === "page" &&
+          pagesCount.length > 5 &&
+          pageNumber < pagesCount.length - 2 && (
+            <PaginationItem>
+              <PaginationEllipsis />
+            </PaginationItem>
+          )}
 
         <PaginationItem>
           {pageNumber >= pagesCount.length ? (

@@ -13,7 +13,7 @@ import { Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { GetColumns } from "./columns"; // هنعدل الكولومز تستقبل onView
+import { GetColumns } from "./columns";
 
 interface Props {
   data: TAdminMessages[];

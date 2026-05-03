@@ -11,33 +11,37 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { RoleCell } from "./RoleCell";
 import { StatusCell } from "./StatusCell";
-
-export const GetColumns = (): ColumnDef<AdminUserTableData>[] => {
+type Props = {
+  enableSelection?: boolean;
+};
+export const GetColumns = ({
+  enableSelection,
+}: Props): ColumnDef<AdminUserTableData>[] => {
   const t = useTranslations();
-
+  const selectionColumn: ColumnDef<AdminUserTableData> = {
+    id: "select",
+    header: ({ table }) => (
+      <Checkbox
+        checked={
+          table.getIsAllPageRowsSelected() ||
+          (table.getIsSomePageRowsSelected() && "indeterminate")
+        }
+        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+        aria-label="Select all"
+      />
+    ),
+    cell: ({ row }) => (
+      <Checkbox
+        checked={row.getIsSelected()}
+        onCheckedChange={(value) => row.toggleSelected(!!value)}
+        aria-label="Select row"
+      />
+    ),
+    enableSorting: false,
+    enableHiding: false,
+  };
   return [
-    {
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            (table.getIsSomePageRowsSelected() && "indeterminate")
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    },
+    ...(enableSelection ? [selectionColumn] : []),
     {
       accessorKey: "id",
       header: "ID",

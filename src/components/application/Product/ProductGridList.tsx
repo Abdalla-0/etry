@@ -32,10 +32,7 @@ const ProductGridList = ({ items, className, pagination }: Props) => {
 
       {pagination && pagination.totalPages > 1 && (
         <PaginationComponent
-          pagesCount={Array.from(
-            { length: pagination.totalPages },
-            (_, i) => i + 1,
-          )}
+          totalPages={pagination.totalPages}
           pageNumber={pagination.currentPage}
         />
       )}

@@ -268,21 +268,6 @@ model ProductVariant {
   @@unique([productId, sizeLabel])
 }
 
-model Review {
-  id        String  @id @default(cuid())
-  rating    Int
-  comment   String?
-  userId    String
-  user      User    @relation(fields: [userId], references: [id])
-  productId String
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([userId, productId])
-}
-
 // ==========================
 // Category Model
 // ==========================
@@ -379,4 +364,27 @@ model Contact {
   createdAt DateTime      @default(now())
 
   @@index([createdAt])
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Review {
+  id        String       @id @default(cuid())
+  rating    Int
+  comment   String?
+  status    ReviewStatus @default(PENDING)
+  isRead    Boolean      @default(false)
+  userId    String
+  user      User         @relation(fields: [userId], references: [id])
+  productId String
+  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, productId])
 }
