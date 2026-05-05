@@ -42,6 +42,7 @@ export async function GET(req: NextRequest) {
 
     // 4. Create a payment session
     const session = await stripe.checkout.sessions.create({
+      expires_at: Math.floor(Date.now() / 1000) + 1 * 60,
       payment_method_types: ["card"],
       line_items,
       mode: "payment",
