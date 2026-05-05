@@ -15,7 +15,7 @@ const OrderStatus = ({ variant, isLoading }: Props) => {
       label: t("delivered"),
       icon: <CheckCircle2 size={14} />,
       isLoading,
-      className: "bg-emerald-500/15 text-emerald-700",
+      className: "bg-emerald-500/10 text-emerald-500",
     },
     PROCESSING: {
       label: t("processing"),
@@ -39,13 +39,13 @@ const OrderStatus = ({ variant, isLoading }: Props) => {
       label: t("paid"),
       icon: <CreditCard size={14} />,
       isLoading,
-      className: "bg-blue-500/15 text-blue-700",
+      className: "bg-blue-500/15 text-blue-500",
     },
     CANCELLED: {
       label: t("cancelled"),
       icon: <XCircle size={14} />,
       isLoading,
-      className: "bg-red-500/15 text-red-700",
+      className: "bg-red-500/10 text-red-500",
     },
   };
 

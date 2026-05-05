@@ -5,7 +5,7 @@ import { requireUser } from "../server-utils";
 import { revalidatePath } from "next/cache";
 import { Routes } from "@/constants/enums";
 
-export async function actionCancelOrder(orderId: string) {
+export async function actionUserCancelOrder(orderId: string) {
   try {
     const user = await requireUser();
 
@@ -51,6 +51,7 @@ export async function actionCancelOrder(orderId: string) {
     });
 
     revalidatePath(Routes.PROFILE_ORDERS);
+    revalidatePath(Routes.ADMIN_ORDERS);
     return { success: true, message: "shared.messages.orderCancelled" };
   } catch (error) {
     console.error("Cancel Order Error:", error);

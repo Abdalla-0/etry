@@ -5,7 +5,7 @@ import { ConfirmModal } from "@/components/shared/Modals/ConfirmModal";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { SortOption, TAdminOrder } from "@/lib/types";
-import { actionCancelOrder } from "@/server/order/cancel";
+import { actionUserCancelOrder } from "@/server/order/cancel";
 import { Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
@@ -43,7 +43,7 @@ export default function OrdersTableWrapper({
     if (!activeRow) return;
     startTransition(async () => {
       try {
-        const result = await actionCancelOrder(activeRow.id);
+        const result = await actionUserCancelOrder(activeRow.id);
         if (result?.success) {
           toast.success(t(result.message));
           router.refresh();

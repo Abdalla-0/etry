@@ -6,7 +6,7 @@ import Stripe from "stripe";
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function GET(req: NextRequest) {
-  // 1. الحصول على الـ ID من الـ URL
+  // 1. Get the ID from the URL
   const { searchParams } = new URL(req.url);
   const orderId = searchParams.get("orderId");
 
@@ -14,25 +14,25 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Missing Order ID" }, { status: 400 });
 
   try {
-    // 2. جلب الأوردر ومنتجاته من الداتابيز (أضمن من الكلاينت)
+    // 2. Bringing the order and its products from the database
     const order = await prisma.order.findUnique({
       where: { id: orderId },
-      include: { products: true }, // تأكد إن اسم العلاقة عندك صح في الـ Schema
+      include: { products: true },
     });
 
     if (!order)
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
 
-    // 3. تحضير بيانات Stripe
+    // 3. Preparing Stripe data
     const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] =
       order.products.map((item) => {
         const images = item.productImage ? [item.productImage] : [];
         return {
           price_data: {
-            currency: "usd",
+            currency: "egp",
             product_data: {
               name: item.productName,
-              images: images as string[], // عمل Type Assertion هنا لإقناع TypeScript
+              images: images as string[],
             },
             unit_amount: Math.round(item.priceAtPurchase * 100),
           },
@@ -40,10 +40,7 @@ export async function GET(req: NextRequest) {
         };
       });
 
-    // 4. إنشاء جلسة الدفع
-
-
-
+    // 4. Create a payment session
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items,
@@ -53,7 +50,7 @@ export async function GET(req: NextRequest) {
       metadata: { orderId },
     });
 
-    // 5. التوجيه (Redirect) المباشر لصفحة سترايب
+    // 5. Direct redirection to the Stripe page
     return NextResponse.redirect(session.url!);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {

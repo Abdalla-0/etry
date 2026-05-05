@@ -1,6 +1,6 @@
 import { Prisma } from "@/generated/prisma/client";
 import prisma from "@/lib/prisma";
-import { requireUser } from "../server-utils";
+import { requireAdmin, requireUser } from "../server-utils";
 import { SortOption } from "@/lib/types";
 
 type Props = {
@@ -104,10 +104,8 @@ export async function actionGetAdminOrders(options: Props = {}) {
     sort = { field: "createdAt", order: "desc" },
   } = options;
   try {
-    const user = await requireUser();
+    await requireAdmin();
     const where: Prisma.OrderWhereInput = {
-      userId: user.id,
-      status: { not: "CANCELLED" },
       ...(search && {
         OR: [
           { id: { contains: search, mode: "insensitive" } },
@@ -158,7 +156,7 @@ export async function actionGetAdminOrders(options: Props = {}) {
 
 export const actionGetAdminOrder = async (orderId: string) => {
   try {
-    await requireUser();
+    await requireAdmin();
     const order = await prisma.order.findUnique({
       where: { id: orderId },
       include: {

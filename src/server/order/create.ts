@@ -108,7 +108,35 @@ export async function actionCreateOrder(
       (item): item is NonNullable<typeof item> => item !== null,
     );
 
-    // 3. Creating the order
+    // 3. Before creating the order, looking for a "twin" order for this user in the last 5 minutes.
+    const recentDuplicateOrder = await prisma.order.findFirst({
+      where: {
+        userId: user.id,
+        status: "PENDING",
+        totalPrice: finalAmountToPay,
+        paymentMethod: validation.data.paymentMethod,
+        createdAt: { gte: new Date(Date.now() - 5 * 60 * 1000) }, // 5 minutes
+      },
+      include: { products: true },
+    });
+
+    // 4. If we find an exact match order in the last 5 minutes, we renew it.
+    if (recentDuplicateOrder) {
+      if (validation.data.paymentMethod === "CARD") {
+        return {
+          success: true,
+          orderId: recentDuplicateOrder.id,
+          url: `/api/checkout?orderId=${recentDuplicateOrder.id}`,
+        };
+      }
+      return {
+        success: true,
+        message: "checkoutPage.messages.success",
+        orderId: recentDuplicateOrder.id,
+      };
+    }
+
+    // 5. Creating the order
     const newOrder = await prisma.$transaction(async (tx) => {
       // 1. Creating the main order
       const order = await tx.order.create({
@@ -125,6 +153,7 @@ export async function actionCreateOrder(
           deliveryFee: deliveryFee,
           totalPrice: finalAmountToPay,
           status: "PENDING",
+          paymentMethod: validation.data.paymentMethod,
           products: {
             create: finalOrderItems.map((item) => ({
               quantity: item.quantity as number,
@@ -166,7 +195,7 @@ export async function actionCreateOrder(
         url: `/api/checkout?orderId=${newOrder.id}`,
       };
     }
-    // 4. refresh the profile page
+    // 6. refresh the profile page
     revalidatePath(Routes.PROFILE_ORDERS);
     return {
       success: true,
