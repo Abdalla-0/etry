@@ -4,6 +4,46 @@ import prisma from "@/lib/prisma";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
+async function handleOrderCancellation(
+  orderId: string,
+  reason: "EXPIRED" | "PAYMENT_FAILED",
+) {
+  // Bring the products included in this order back to the warehouse
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    include: { products: true },
+  });
+
+  if (order && order.status === "PENDING" && order.paymentMethod === "CARD") {
+    await prisma.$transaction(async (tx) => {
+      // Order status update to CANCELLED with reason
+      await tx.order.update({
+        where: { id: orderId },
+        data: {
+          status: "CANCELLED",
+          cancelReason: reason,
+        },
+      });
+
+      // Restocking for each product (Increment)
+      for (const item of order.products) {
+        if (item.variantId) {
+          await tx.productVariant.update({
+            where: { id: item.variantId },
+            data: { stock: { increment: item.quantity } },
+          });
+        } else {
+          await tx.product.update({
+            where: { id: item.productId },
+            data: { stock: { increment: item.quantity } },
+          });
+        }
+      }
+    });
+    console.log(`Order ${orderId} cancelled. Reason: ${reason}`);
+  }
+}
+
 export async function POST(req: NextRequest) {
   const body = await req.text();
   const signature = req.headers.get("stripe-signature") as string;
@@ -40,49 +80,25 @@ export async function POST(req: NextRequest) {
         console.log("Order marked as PAID:", orderId);
         break;
       }
-      // payment intent failed or expired
-      case "checkout.session.expired":
-      case "payment_intent.payment_failed": {
+
+      // Session time expired
+      case "checkout.session.expired": {
         const session = event.data.object as Stripe.Checkout.Session;
-        console.log("Full Session Metadata:", session.metadata);
         const orderId = session.metadata?.orderId;
 
         if (orderId) {
-          // 1. Bring the products included in this order back to the warehouse
-          const order = await prisma.order.findUnique({
-            where: { id: orderId },
-            include: { products: true },
-          });
+          await handleOrderCancellation(orderId, "EXPIRED");
+        }
+        break;
+      }
 
-          if (
-            order &&
-            order.status === "PENDING" &&
-            order.paymentMethod === "CARD"
-          ) {
-            await prisma.$transaction(async (tx) => {
-              // 2. Order status update to CANCELLED
-              await tx.order.update({
-                where: { id: orderId },
-                data: { status: "CANCELLED" },
-              });
+      // payment intent failed
+      case "payment_intent.payment_failed": {
+        const paymentIntent = event.data.object as Stripe.PaymentIntent;
+        const orderId = paymentIntent.metadata?.orderId;
 
-              // 3. Restocking for each product (Increment)
-              for (const item of order.products) {
-                if (item.variantId) {
-                  await tx.productVariant.update({
-                    where: { id: item.variantId },
-                    data: { stock: { increment: item.quantity } },
-                  });
-                } else {
-                  await tx.product.update({
-                    where: { id: item.productId },
-                    data: { stock: { increment: item.quantity } },
-                  });
-                }
-              }
-            });
-            console.log(`Order ${orderId} cancelled and stock returned.`);
-          }
+        if (orderId) {
+          await handleOrderCancellation(orderId, "PAYMENT_FAILED");
         }
         break;
       }

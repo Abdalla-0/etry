@@ -127,16 +127,23 @@ enum paymentMethod {
   CARD
 }
 
+enum CancelReason {
+  USER_CANCELLED
+  ADMIN_CANCELLED
+  PAYMENT_FAILED
+  EXPIRED
+}
+
 model Order {
   id     String      @id @default(uuid())
   status OrderStatus @default(PENDING)
 
-  subTotal    Float
-  deliveryFee Float
-  discount    Float   @default(0)
-  couponCode  String?
-  totalPrice  Float
-
+  subTotal      Float
+  deliveryFee   Float
+  discount      Float         @default(0)
+  couponCode    String?
+  totalPrice    Float
+  cancelReason  CancelReason?
   userEmail     String
   phone         String
   country       String
