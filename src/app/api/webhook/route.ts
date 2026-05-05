@@ -68,7 +68,8 @@ export async function POST(req: NextRequest) {
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;
 
-        const orderId = session.metadata?.orderId;
+        const orderId =
+          session.metadata?.orderId || session.client_reference_id;
 
         if (!orderId) break;
 

@@ -49,6 +49,7 @@ export async function GET(req: NextRequest) {
       success_url: `${BASE_URL}/checkout/success?orderId=${orderId}`,
       cancel_url: `${BASE_URL}/checkout/cancel`,
       metadata: { orderId },
+      client_reference_id: orderId, // Optional
     });
 
     // 5. Direct redirection to the Stripe page
