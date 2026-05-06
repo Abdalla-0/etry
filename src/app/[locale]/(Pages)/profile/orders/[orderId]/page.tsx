@@ -1,5 +1,7 @@
 import OrderStatus from "@/components/application/Statuses/OrderStatus";
 import { Button } from "@/components/ui/button";
+import { Routes } from "@/constants/enums";
+import { Link } from "@/i18n/navigation";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { actionGetUserOrder } from "@/server/order/get";
 import { ArrowLeft } from "lucide-react";
@@ -18,8 +20,10 @@ const OrderPage = async ({ params }: Props) => {
     <div className="space-y-6">
       {/* Header */}
       <div className="p-6 rounded-xl bg-card shadow-sm space-y-4">
-        <Button variant={"secondary"}>
-          <ArrowLeft className="rtl:rotate-180" /> {t("back")}
+        <Button asChild variant={"secondary"}>
+          <Link href={Routes.ADMIN_ORDERS} className="items-center gap-1">
+            <ArrowLeft className="rtl:rotate-180" /> {t("back")}
+          </Link>
         </Button>
 
         <div className="flex flex-col gap-2">

@@ -714,7 +714,8 @@
         "date": "التاريخ",
         "status": "الحالة",
         "price": "إجمالي السعر",
-        "currency": "{amount} ج.م",
+        "paymentMethod": "طريقة الدفع",
+        "paymentStatus": "حالة الدفع",
         "actions": "إجراءات"
       },
       "cells": {
@@ -724,6 +725,7 @@
         "pending": "قيد الانتظار",
         "processing": "قيد التجهيز",
         "paid": "تم الدفع",
+        "unpaid": "غير مدفوع",
         "shipped": "تم الشحن",
         "delivered": "تم التوصيل",
         "cancelled": "ملغي"

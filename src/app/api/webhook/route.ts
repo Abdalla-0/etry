@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
 
         await prisma.order.update({
           where: { id: orderId },
-          data: { status: "PAID" },
+          data: { paymentStatus: "PAID" },
         });
 
         console.log("Order marked as PAID:", orderId);

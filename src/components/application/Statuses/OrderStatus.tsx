@@ -41,6 +41,12 @@ const OrderStatus = ({ variant, isLoading }: Props) => {
       isLoading,
       className: "bg-blue-500/15 text-blue-500",
     },
+    UNPAID: {
+      label: t("unpaid"),
+      icon: <CreditCard size={14} />,
+      isLoading,
+      className: "bg-red-500/10 text-red-500",
+    },
     CANCELLED: {
       label: t("cancelled"),
       icon: <XCircle size={14} />,

@@ -720,7 +720,8 @@
         "date": "Date",
         "status": "Status",
         "price": "Total Price",
-        "currency": "{amount}",
+        "paymentMethod": "Payment Method",
+        "paymentStatus": "Payment Status",
         "actions": "Actions"
       },
       "cells": {
@@ -730,6 +731,7 @@
         "pending": "Pending",
         "processing": "Processing",
         "paid": "Paid",
+        "unpaid": "Unpaid",
         "shipped": "Shipped",
         "delivered": "Delivered",
         "cancelled": "Cancelled"

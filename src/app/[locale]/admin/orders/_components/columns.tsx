@@ -88,14 +88,24 @@ export const GetColumns = ({
       },
     },
     {
+      accessorKey: "totalPrice",
+      header: t("tables.orders.columns.price"),
+      cell: ({ row }) => <span>{formatCurrency(row.original.totalPrice)}</span>,
+    },
+    {
+      accessorKey: "paymentMethod",
+      header: t("tables.orders.columns.paymentMethod"),
+      cell: ({ row }) => <span>{row.original.paymentMethod}</span>,
+    },
+    {
       accessorKey: "status",
       header: t("tables.orders.columns.status"),
       cell: ({ row }) => <OrderStatus variant={row.original.status} />,
     },
     {
-      accessorKey: "totalPrice",
-      header: t("tables.orders.columns.price"),
-      cell: ({ row }) => <span>{formatCurrency(row.original.totalPrice)}</span>,
+      accessorKey: "paymentStatus",
+      header: t("tables.orders.columns.paymentStatus"),
+      cell: ({ row }) => <OrderStatus variant={row.original.paymentStatus} />,
     },
     {
       accessorKey: "actions",

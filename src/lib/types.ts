@@ -1,6 +1,7 @@
 import {
   Category,
   CategoryTranslation,
+  PaymentStatus,
   ProductCategory,
   ProductSizes,
   ProductVariant,
@@ -54,7 +55,7 @@ export type TSort<T = string> = {
   order: "asc" | "desc";
 };
 
-export type TOrderStatus = OrderStatus;
+export type TOrderStatus = OrderStatus | PaymentStatus;
 
 export type TCartItem = {
   slug: string;
