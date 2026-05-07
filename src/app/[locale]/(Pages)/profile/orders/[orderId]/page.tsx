@@ -1,4 +1,4 @@
-import OrderStatus from "@/components/application/Statuses/OrderStatus";
+import OrderStatusDisplay from "@/components/application/Statuses/OrderStatusDisplay";
 import { Button } from "@/components/ui/button";
 import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
@@ -35,7 +35,7 @@ const OrderPage = async ({ params }: Props) => {
             {t("placedOn")} {formatDate(order.createdAt, locale)}
           </p>
 
-          <OrderStatus variant={order.status} />
+          <OrderStatusDisplay variant={order.status} />
         </div>
 
         {/* Stats */}

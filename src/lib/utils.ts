@@ -1,10 +1,10 @@
+import { DEFAULT_LIMIT } from "@/constants/variables";
 import { clsx, type ClassValue } from "clsx";
 import crypto from "crypto";
 import slugify from "slugify";
 import { twMerge } from "tailwind-merge";
-import { PaginationParams, TCartItem, TProduct } from "./types";
-import { DEFAULT_LIMIT } from "@/constants/variables";
 import { getProductData } from "./product";
+import { PaginationParams, TCartItem, TProduct } from "./types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -80,4 +80,3 @@ export const formatDate = (date: Date | string, locale: string) =>
     day: "numeric",
     year: "numeric",
   });
-

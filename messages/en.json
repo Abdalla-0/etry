@@ -627,7 +627,8 @@
       "cannotUpdateYourRole": "You cannot update your role.",
       "cannotUpdateYourStatus": "You cannot update your status.",
       "statusUpdated": "Status updated successfully.",
-      "roleUpdated": "Role updated successfully."
+      "roleUpdated": "Role updated successfully.",
+      "orderNotFound": "Order not found."
     },
     "pages": {
       "about": "About Us",
@@ -734,7 +735,9 @@
         "unpaid": "Unpaid",
         "shipped": "Shipped",
         "delivered": "Delivered",
-        "cancelled": "Cancelled"
+        "cancelled": "Cancelled",
+        "noActions": "No Actions",
+        "changeStatus": "Change Status"
       },
       "rowsSelection": "{selected} of {total} row(s) selected.",
       "empty": "No orders found."

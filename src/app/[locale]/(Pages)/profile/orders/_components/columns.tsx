@@ -1,6 +1,6 @@
 "use client";
 
-import OrderStatus from "@/components/application/Statuses/OrderStatus";
+import OrderStatusDisplay from "@/components/application/Statuses/OrderStatusDisplay";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -93,19 +93,9 @@ export const GetColumns = ({
       cell: ({ row }) => <span>{formatCurrency(row.original.totalPrice)}</span>,
     },
     {
-      accessorKey: "paymentMethod",
-      header: t("tables.orders.columns.paymentMethod"),
-      cell: ({ row }) => <span>{row.original.paymentMethod}</span>,
-    },
-    {
       accessorKey: "status",
       header: t("tables.orders.columns.status"),
-      cell: ({ row }) => <OrderStatus variant={row.original.status} />,
-    },
-    {
-      accessorKey: "paymentStatus",
-      header: t("tables.orders.columns.paymentStatus"),
-      cell: ({ row }) => <OrderStatus variant={row.original.paymentStatus} />,
+      cell: ({ row }) => <OrderStatusDisplay variant={row.original.status} />,
     },
     {
       accessorKey: "actions",

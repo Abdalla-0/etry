@@ -1,3 +1,4 @@
+import { TOrderStatus, TPaymentStatus } from "@/lib/types";
 import { Routes } from "./enums";
 
 export const NavItems = [
@@ -14,3 +15,19 @@ export const AVAILABLE_SIZES = [
   { value: "SIZE_50ML", label: "50 ML", vol: 50 },
   { value: "SIZE_100ML", label: "100 ML", vol: 100 },
 ];
+
+export const ORDER_STATUS_TRANSITIONS: Record<TOrderStatus, TOrderStatus[]> = {
+  PENDING: ["PROCESSING", "CANCELLED"],
+  PROCESSING: ["SHIPPED", "CANCELLED"],
+  SHIPPED: ["DELIVERED"],
+  DELIVERED: [],
+  CANCELLED: [],
+};
+
+export const PAYMENT_STATUS_TRANSITIONS: Record<
+  TPaymentStatus,
+  TPaymentStatus[]
+> = {
+  UNPAID: ["PAID"],
+  PAID: ["UNPAID"],
+};

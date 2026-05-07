@@ -621,7 +621,8 @@
       "cannotUpdateYourRole": "لا يمكن تحديث دورك.",
       "cannotUpdateYourStatus": "لا يمكن تحديث حالتك.",
       "statusUpdated": "تم تحديث الحالة بنجاح.",
-      "roleUpdated": "تم تحديث الصلاحية بنجاح."
+      "roleUpdated": "تم تحديث الصلاحية بنجاح.",
+      "orderNotFound": "الطلب غير موجود."
     },
     "pages": {
       "about": "معلومات عنا",
@@ -728,7 +729,9 @@
         "unpaid": "غير مدفوع",
         "shipped": "تم الشحن",
         "delivered": "تم التوصيل",
-        "cancelled": "ملغي"
+        "cancelled": "ملغي",
+        "noActions": "لا يوجد اجراءات",
+        "changeStatus": "تغيير الحالة"
       },
       "rowsSelection": "تم تحديد {selected} من أصل {total} صفوف.",
       "empty": "لا يوجد طلبات"

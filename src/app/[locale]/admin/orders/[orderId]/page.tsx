@@ -1,4 +1,5 @@
-import OrderStatus from "@/components/application/Statuses/OrderStatus";
+import OrderStatusDisplay from "@/components/application/Statuses/OrderStatusDisplay";
+import PaymentStatus from "@/components/application/Statuses/PaymentStatus";
 import { Button } from "@/components/ui/button";
 import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
@@ -15,7 +16,6 @@ const OrderPage = async ({ params }: Props) => {
   const t = await getTranslations("profile.orderPage");
   if (!order) return <div>Order not found</div>;
   const locale = await getLocale();
-  console.log(order.paymentStatus);
 
   return (
     <div className="space-y-6">
@@ -37,9 +37,9 @@ const OrderPage = async ({ params }: Props) => {
           </p>
 
           <div className="flex items-center gap-2 p-2 bg-accent/30 rounded-lg">
-            <OrderStatus variant={order.status} />
+            <OrderStatusDisplay variant={order.status} />
             <span className="text-muted">{order.paymentMethod}</span>
-            <OrderStatus variant={order.paymentStatus} />
+            <PaymentStatus variant={order.paymentStatus} />
           </div>
         </div>
 

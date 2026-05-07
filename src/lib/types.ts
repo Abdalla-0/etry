@@ -55,7 +55,8 @@ export type TSort<T = string> = {
   order: "asc" | "desc";
 };
 
-export type TOrderStatus = OrderStatus | PaymentStatus;
+export type TOrderStatus = OrderStatus;
+export type TPaymentStatus = PaymentStatus;
 
 export type TCartItem = {
   slug: string;

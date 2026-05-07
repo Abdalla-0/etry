@@ -1,6 +1,6 @@
 "use client";
 
-import OrderStatus from "@/components/application/Statuses/OrderStatus";
+import OrderStatusDisplay from "@/components/application/Statuses/OrderStatusDisplay";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -15,6 +15,7 @@ import { formatCurrency, formatDate } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import { Eye, Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { PaymentStatusCell } from "./PaymentStatusCell";
 
 type Props = {
   onDelete: (row: TAdminOrder) => void;
@@ -100,12 +101,17 @@ export const GetColumns = ({
     {
       accessorKey: "status",
       header: t("tables.orders.columns.status"),
-      cell: ({ row }) => <OrderStatus variant={row.original.status} />,
+      cell: ({ row }) => <OrderStatusDisplay variant={row.original.status} />,
     },
     {
       accessorKey: "paymentStatus",
       header: t("tables.orders.columns.paymentStatus"),
-      cell: ({ row }) => <OrderStatus variant={row.original.paymentStatus} />,
+      cell: ({ row }) => (
+        <PaymentStatusCell
+          orderId={row.original.id}
+          initialStatus={row.original.paymentStatus}
+        />
+      ),
     },
     {
       accessorKey: "actions",
