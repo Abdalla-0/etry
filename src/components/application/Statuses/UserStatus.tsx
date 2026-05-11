@@ -1,7 +1,7 @@
 import { Ban, CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { StatusBadge } from "./StatusBadge";
-import { UserStatus as UserStatusType } from "@/generated/prisma/enums";
+import { UserStatus as UserStatusType } from "@/constants/enums";
 
 type Props = {
   status: UserStatusType;

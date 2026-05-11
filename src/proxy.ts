@@ -1,9 +1,9 @@
-import { NextResponse } from "next/server";
-import createMiddleware from "next-intl/middleware";
-import { routing } from "./i18n/routing";
-import { Routes } from "./constants/enums";
 import { auth } from "@/auth";
-import { UserRole } from "./generated/prisma/enums";
+import createMiddleware from "next-intl/middleware";
+import { NextResponse } from "next/server";
+import { Routes, UserRole } from "./constants/enums";
+import { routing } from "./i18n/routing";
+import { getMaintenanceMode } from "./server/server-utils";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -13,6 +13,7 @@ export default auth(async function middleware(req) {
   const { pathname } = req.nextUrl;
 
   const locales = routing.locales.join("|");
+  const locale = req.nextUrl.locale || "en";
 
   const pathnameWithoutLocale = pathname.replace(
     new RegExp(`^/(${locales})`),
@@ -20,7 +21,7 @@ export default auth(async function middleware(req) {
   );
 
   const isUserLoggedIn = Boolean(req.auth);
-
+  const isAdmin = req.auth?.user?.role === UserRole.ADMIN;
   const isAuthPage = pathnameWithoutLocale.startsWith("/auth");
 
   if (isAuthPage && isUserLoggedIn) {
@@ -42,6 +43,19 @@ export default auth(async function middleware(req) {
   }
 
   const isAdminPage = pathnameWithoutLocale.startsWith("/admin");
+  const isMaintenancePage = pathnameWithoutLocale.startsWith("/maintenance");
+
+  const isMaintenance = await getMaintenanceMode();
+
+  if (
+    isMaintenance &&
+    !isAdmin &&
+    !isAuthPage &&
+    !isAdminPage &&
+    !isMaintenancePage
+  ) {
+    return NextResponse.redirect(new URL(`/${locale}/maintenance`, req.url));
+  }
 
   if (isAdminPage) {
     if (!isUserLoggedIn) {

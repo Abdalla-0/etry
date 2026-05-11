@@ -1,10 +1,11 @@
 "use server";
 
 import prisma from "@/lib/prisma";
-import { requireAdmin } from "../server-utils"; // الفانكشن اللي جهزناها
+import { requireAdmin } from "../server-utils";
 import { AuthRequired } from "@/lib/utils";
 import { SortOption } from "@/lib/types";
-import { UserRole } from "@/generated/prisma/enums";
+import { UserRole } from "@/constants/enums";
+
 
 type UserFilters = {
   pageNumber?: number;

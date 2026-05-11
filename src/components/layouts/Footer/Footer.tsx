@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { Routes } from "@/constants/enums";
 import { useTranslations } from "next-intl";
 
-const Footer = () => {
+const Footer = ({ logoUrl }: { logoUrl?: string }) => {
   const t = useTranslations();
   const footer = "footer";
   const pages = "shared.pages";
@@ -32,7 +32,7 @@ const Footer = () => {
         <div className="grid gap-6">
           <div className="grid md:grid-cols-3 gap-10">
             <div className="grid gap-4">
-              <Logo />
+              <Logo url={logoUrl} />
               <p>{t(`${footer}.description`)}</p>
             </div>
             {footerSections.map((section, index) => (

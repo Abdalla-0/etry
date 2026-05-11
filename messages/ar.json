@@ -348,6 +348,10 @@
       }
     }
   },
+  "maintenancePage": {
+    "title": "نحن في صيانة حالياً.",
+    "description": "نعمل على تحديث الموقع لنقدم لكم تجربة أفضل. سنعود قريباً جداً!."
+  },
   "notFoundPage": {
     "title": "صفحة غير موجودة",
     "description": "الصفحة التي تبحث عنها غير موجودة",
@@ -622,7 +626,8 @@
       "cannotUpdateYourStatus": "لا يمكن تحديث حالتك.",
       "statusUpdated": "تم تحديث الحالة بنجاح.",
       "roleUpdated": "تم تحديث الصلاحية بنجاح.",
-      "orderNotFound": "الطلب غير موجود."
+      "orderNotFound": "الطلب غير موجود.",
+      "generalSettingsUpdated": "تم تحديث الاعدادات العامة بنجاح."
     },
     "pages": {
       "about": "معلومات عنا",
@@ -834,6 +839,98 @@
       "statuses": {
         "active": "نشط",
         "banned": "محظور"
+      }
+    }
+  },
+  "settings": {
+    "navTabs": {
+      "general": "عام",
+      "homePage": "الرئيسية",
+      "shipping": "الشحن"
+    },
+    "general": {
+      "title": "الإعدادات العامة",
+      "sections": {
+        "branding": "الشعار",
+        "info": "المعلومات",
+        "contact": "التواصل"
+      }
+    },
+    "forms": {
+      "labels": {
+        "siteName": "اسم الموقع",
+        "siteDescription": "وصف الموقع",
+        "siteLogo": "شعار الموقع",
+        "siteFavicon": "أيقونة الموقع",
+        "contactEmail": "البريد الإلكتروني للتواصل",
+        "contactPhone": "رقم التواصل",
+        "deliveryFee": "مصاريف الشحن",
+        "freeDeliveryLimit": "حد التوصيل المجاني",
+        "taxPercentage": "نسبة الضريبة",
+        "currencyCode": "كود العملة",
+        "isMaintenanceMode": "وضع الصيانة",
+        "showNewArrivals": "اظهار العناصر الجديدة",
+        "heroImage": "صورة قسم الهيرو",
+        "heroTitle": "عنوان قسم الهيرو",
+        "heroSubtitle": "العنوان الفرعي لقسم الهيرو",
+        "heroDescription": "وصف قسم الهيرو",
+        "heroButton1Text": "نص الزر الأول",
+        "heroButton2Text": "نص الزر الثاني",
+        "heroButton1Link": "رابط الزر الأول",
+        "heroButton2Link": "رابط الزر الثاني",
+        "featuresTitle": "عنوان قسم المميزات",
+        "featuresSubtitle": "العنوان الفرعي لقسم المميزات",
+        "featuresDescription": "وصف قسم المميزات",
+        "featuresCard1Icon": "أيقونة الميزة الأولى",
+        "featuresCard1Title": "عنوان الميزة الأولى",
+        "featuresCard1Description": "وصف الميزة الأولى",
+        "featuresCard2Icon": "أيقونة الميزة الثانية",
+        "featuresCard2Title": "عنوان الميزة الثانية",
+        "featuresCard2Description": "وصف الميزة الثانية",
+        "featuresCard3Icon": "أيقونة الميزة الثالثة",
+        "featuresCard3Title": "عنوان الميزة الثالثة",
+        "featuresCard3Description": "وصف الميزة الثالثة",
+        "adsTitle": "عنوان الإعلان",
+        "adsDescription": "وصف الإعلان",
+        "adsButtonText": "نص زر الإعلان",
+        "adsImageUrl": "صورة الإعلان",
+        "adsLink": "رابط الإعلان",
+        "testimonialsTitle": "عنوان قسم آراء العملاء",
+        "testimonialsSubtitle": "العنوان الفرعي لآراء العملاء",
+        "testimonialsDescription": "وصف قسم آراء العملاء",
+        "contactTitle": "عنوان قسم التواصل",
+        "contactDescription": "وصف قسم التواصل"
+      },
+      "descriptions": {
+        "logo": "تحميل شعار لموقعك.",
+        "favicon": "تحميل ايقونة لموقعك.",
+        "isMaintenanceMode": "تعطيل الوصول العام إلى الموقع الإلكتروني مؤقتًا."
+      },
+      "validations": {
+        "siteName": {
+          "required": "اسم الموقع مطلوب."
+        },
+        "siteDescription": {
+          "required": "وصف الموقع مطلوب."
+        },
+        "siteLogo": {
+          "required": "شعار الموقع مطلوب."
+        },
+        "siteFavicon": {
+          "required": "أيقونة الموقع مطلوبة."
+        },
+        "deliveryFee": {
+          "required": "مصاريف الشحن مطلوبة."
+        },
+        "freeDeliveryLimit": {
+          "required": "حد التوصيل المجاني مطلوب."
+        },
+        "taxPercentage": {
+          "required": "نسبة الضريبة مطلوبة."
+        },
+        "currencyCode": {
+          "required": "رمز العملة مطلوب."
+        }
       }
     }
   }

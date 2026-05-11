@@ -10,11 +10,10 @@ import { Control, FieldValues, Path } from "react-hook-form";
 import { cn } from "@/lib/utils";
 import React from "react";
 
-// 1. ضيف الـ icon هنا
 type RadioOption = {
   id: string;
   label: string;
-  icon?: React.ReactNode; // الأيقونة اختيارية عشان المكون يفضل مرن
+  icon?: React.ReactNode;
 };
 
 type RadioGroupProps<T extends FieldValues> = {

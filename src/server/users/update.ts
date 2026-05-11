@@ -2,9 +2,9 @@
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "../server-utils";
-import { UserRole } from "@/generated/prisma/enums";
-import { UserStatus } from "@/generated/prisma/enums";
-import { Routes } from "@/constants/enums";
+
+import { UserStatus } from "@/constants/enums";
+import { Routes, UserRole } from "@/constants/enums";
 
 export const actionUpdateUserRole = async (
   userId: string,

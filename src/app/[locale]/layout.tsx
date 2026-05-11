@@ -6,10 +6,11 @@ import { Toaster } from "@/components/ui/sonner";
 import { Directions, Languages } from "@/constants/enums";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { getPublicSettings } from "@/server/server-utils";
 import "@/styles/globals.css";
 import { SessionProvider } from "next-auth/react";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { Cairo, Nunito, Poppins, Tajawal } from "next/font/google";
 import { notFound } from "next/navigation";
 
@@ -19,15 +20,18 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Metadata" });
-  const brandName = t("brandName");
-
+  const settings = await getPublicSettings(locale);
+  const favicon = settings?.faviconUrl || "/favicon.ico";
   return {
     title: {
-      template: `%s | ${brandName}`,
-      default: brandName,
+      template: `%s | ${settings?.siteName}`,
+      default: settings?.siteName,
     },
-    description: t("defaultDescription"),
+    description: settings?.siteDescription,
+    icons: {
+      icon: favicon,
+      apple: favicon,
+    },
   };
 }
 
@@ -73,6 +77,7 @@ export default async function RootLayout({
   }
 
   setRequestLocale(locale);
+  const settings = await getPublicSettings(locale);
 
   return (
     <html
@@ -98,10 +103,13 @@ export default async function RootLayout({
           >
             <NextIntlClientProvider>
               <SessionProvider>
-                <Header />
+                <Header
+                  logoUrl={settings?.logoUrl || ""}
+                  contactPhone={settings?.contactPhone}
+                />
                 <main className="flex-1">{children}</main>
                 <Toaster closeButton position="top-center" />
-                <Footer />
+                <Footer logoUrl={settings?.logoUrl || ""} />
               </SessionProvider>
             </NextIntlClientProvider>
           </ThemeProvider>

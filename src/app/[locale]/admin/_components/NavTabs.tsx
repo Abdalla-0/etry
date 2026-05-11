@@ -64,7 +64,7 @@ const NavTabs = ({ unreadCounts }: Props) => {
     },
     {
       value: "settings",
-      href: Routes.ADMIN_SETTINGS,
+      href: Routes.ADMIN_SETTINGS_GENERAL,
       icon: Settings2,
       title: t("settings"),
     },

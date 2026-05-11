@@ -80,3 +80,5 @@ export const formatDate = (date: Date | string, locale: string) =>
     day: "numeric",
     year: "numeric",
   });
+
+

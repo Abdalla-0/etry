@@ -315,39 +315,6 @@ model CategoryTranslation {
 }
 
 // ==========================
-// Cart Model
-// ==========================
-
-// model Cart {
-//   id     String @id @default(cuid())
-//   userId String @unique
-//   user   User   @relation(fields: [userId], references: [id])
-
-//   cartItems CartItem[]
-
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
-// }
-
-// model CartItem {
-//   id       String @id @default(cuid())
-//   quantity Int    @default(1)
-
-//   cartId String
-//   cart   Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
-
-//   productId String
-//   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-
-//   variantId String?
-//   variant   ProductVariant? @relation(fields: [variantId], references: [id])
-//   user      User?           @relation(fields: [userId], references: [id])
-//   userId    String?
-
-//   @@unique([cartId, productId, variantId])
-// }
-
-// ==========================
 // Wishlist Model
 // ==========================
 
@@ -405,3 +372,121 @@ model Review {
 
   @@unique([userId, productId])
 }
+
+model SiteSettings {
+  id Int @id @default(1)
+
+  // --- Identity and communication settings ---
+  logoUrl      String?
+  faviconUrl   String?
+  contactEmail String  @default("abdallah.atef0@gmail.com")
+  contactPhone String  @default("+201118125994")
+
+  // --- home page settings ---
+
+  // hero settings
+  heroImageUrl    String?
+  heroButton1Link String?
+  heroButton2Link String?
+
+  // features settings
+  featuresCard1Icon String? @default("FlaskConicalIcon")
+  featuresCard2Icon String? @default("BadgeCheckIcon")
+  featuresCard3Icon String? @default("HistoryIcon")
+
+  // ads settings
+  adsImageUrl String?
+  adsLink     String?
+
+  // --- Shipping and Finance Settings ---
+  deliveryFee       Float  @default(100)
+  freeDeliveryLimit Float  @default(0)
+  taxPercentage     Float  @default(0)
+  currencyCode      String @default("EGP")
+
+  // --- Status settings (Control) ---
+  isMaintenanceMode Boolean @default(false) // A button closes the site for maintenance.
+  showNewArrivals   Boolean @default(true) // We control whether to show the "New Arrivals" section or not.
+
+  settingTranslations SettingTranslation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SettingTranslation {
+  id              Int     @id @default(autoincrement())
+  settingId       Int
+  language        String  @db.VarChar(8)
+  //site info settings
+  siteName        String?
+  siteDescription String?
+
+  //hero settings
+  heroTitle       String?
+  heroDescription String?
+  heroButton1Text String?
+  heroButton2Text String?
+
+  // features settings
+  featuresTitle            String?
+  featuresSubtitle         String?
+  featuresDescription      String?
+  featuresCard1Title       String?
+  featuresCard1Description String?
+  featuresCard2Title       String?
+  featuresCard2Description String?
+  featuresCard3Title       String?
+  featuresCard3Description String?
+
+  // ads settings
+  adsTitle       String?
+  adsDescription String?
+  adsButtonText  String?
+
+  // testimonials settings
+  testimonialsTitle       String?
+  testimonialsSubtitle    String?
+  testimonialsDescription String?
+
+  //contact settings
+  contactTitle       String?
+  contactDescription String?
+
+  setting SiteSettings @relation(fields: [settingId], references: [id], onDelete: Cascade)
+
+  @@unique([settingId, language])
+}
+
+// ==========================
+// Cart Model
+// ==========================
+
+// model Cart {
+//   id     String @id @default(cuid())
+//   userId String @unique
+//   user   User   @relation(fields: [userId], references: [id])
+
+//   cartItems CartItem[]
+
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+// }
+
+// model CartItem {
+//   id       String @id @default(cuid())
+//   quantity Int    @default(1)
+
+//   cartId String
+//   cart   Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+
+//   productId String
+//   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+//   variantId String?
+//   variant   ProductVariant? @relation(fields: [variantId], references: [id])
+//   user      User?           @relation(fields: [userId], references: [id])
+//   userId    String?
+
+//   @@unique([cartId, productId, variantId])
+// }

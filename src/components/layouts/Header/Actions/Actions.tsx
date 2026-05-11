@@ -9,7 +9,7 @@ import WishlistHeader from "./WishlistHeader";
 import { auth } from "@/auth";
 import { actionGetWishlistCount } from "@/server/wishlist/get";
 
-const Actions = async () => {
+const Actions = async ({ contactPhone }: { contactPhone?: string }) => {
   const session = await auth();
   const userId = session?.user?.id;
   const wishlistCount = userId ? await actionGetWishlistCount(userId) : 0;
@@ -17,7 +17,7 @@ const Actions = async () => {
     <div className="flex items-center gap-4">
       <div className="hidden sm:flex items-center gap-4">
         <div className="hidden xl:flex items-center gap-1">
-          <span>201118125994+</span>
+          <span>{contactPhone}</span>
           <Phone className="icon-nav" />
         </div>
         <SearchHeader />

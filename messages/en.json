@@ -350,6 +350,10 @@
       }
     }
   },
+  "maintenancePage": {
+    "title": "We are currently undergoing maintenance.",
+    "description": "We are updating the website to provide you with a better experience. We will be back very soon!."
+  },
   "notFoundPage": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist",
@@ -628,7 +632,8 @@
       "cannotUpdateYourStatus": "You cannot update your status.",
       "statusUpdated": "Status updated successfully.",
       "roleUpdated": "Role updated successfully.",
-      "orderNotFound": "Order not found."
+      "orderNotFound": "Order not found.",
+      "generalSettingsUpdated": "General settings updated successfully."
     },
     "pages": {
       "about": "About Us",
@@ -838,6 +843,98 @@
       "statuses": {
         "active": "Active",
         "banned": "Banned"
+      }
+    }
+  },
+  "settings": {
+    "navTabs": {
+      "general": "General",
+      "homePage": "Home Page",
+      "shipping": "Shipping"
+    },
+    "general": {
+      "title": "General Settings",
+      "sections": {
+        "branding": "Branding",
+        "info": "Information",
+        "contact": "Contact"
+      }
+    },
+    "forms": {
+      "labels": {
+        "siteName": "Site Name",
+        "siteDescription": "Site Description",
+        "siteLogo": "Site Logo",
+        "siteFavicon": "Site Favicon",
+        "contactEmail": "Contact Email",
+        "contactPhone": "Contact Phone",
+        "deliveryFee": "Delivery Fee",
+        "freeDeliveryLimit": "Free Delivery Limit",
+        "taxPercentage": "Tax Percentage",
+        "currencyCode": "Currency Code",
+        "isMaintenanceMode": "Is Maintenance Mode",
+        "showNewArrivals": "Show New Arrivals",
+        "heroImage": "Hero Image",
+        "heroTitle": "Hero Title",
+        "heroSubtitle": "Hero Subtitle",
+        "heroDescription": "Hero Description",
+        "heroButton1Text": "Hero Button 1 Text",
+        "heroButton2Text": "Hero Button 2 Text",
+        "heroButton1Link": "Hero Button 1 Link",
+        "heroButton2Link": "Hero Button 2 Link",
+        "featuresTitle": "Features Title",
+        "featuresSubtitle": "Features Subtitle",
+        "featuresDescription": "Features Description",
+        "featuresCard1Icon": "Card 1 Icon",
+        "featuresCard1Title": "Features Card 1 Title",
+        "featuresCard1Description": "Features Card 1 Description",
+        "featuresCard2Icon": "Card 2 Icon",
+        "featuresCard2Title": "Features Card 2 Title",
+        "featuresCard2Description": "Features Card 2 Description",
+        "featuresCard3Icon": "Card 3 Icon",
+        "featuresCard3Title": "Features Card 3 Title",
+        "featuresCard3Description": "Features Card 3 Description",
+        "adsImage": "Ads Image",
+        "adsTitle": "Ads Title",
+        "adsDescription": "Ads Description",
+        "adsButtonText": "Ads Button Text",
+        "adsLink": "Ads Link",
+        "testimonialsTitle": "Testimonials Title",
+        "testimonialsSubtitle": "Testimonials Subtitle",
+        "testimonialsDescription": "Testimonials Description",
+        "contactTitle": "Contact Title",
+        "contactDescription": "Contact Description"
+      },
+      "descriptions": {
+        "logo": "Upload a logo for your website.",
+        "favicon": "Upload a favicon for your website.",
+        "isMaintenanceMode": "Temporarily disable public access to the website."
+      },
+      "validations": {
+        "siteName": {
+          "required": "Site name is required."
+        },
+        "siteDescription": {
+          "required": "Site description is required."
+        },
+        "siteLogo": {
+          "required": "Site logo is required."
+        },
+        "siteFavicon": {
+          "required": "Site favicon is required."
+        },
+        "deliveryFee": {
+          "required": "Delivery fee is required."
+        },
+        "freeDeliveryLimit": {
+          "required": "Free delivery limit is required."
+        },
+        "taxPercentage": {
+          "required": "Tax percentage is required."
+        },
+        "currencyCode": {
+          "required": "Currency code is required."
+        }
       }
     }
   }

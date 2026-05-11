@@ -1,7 +1,7 @@
 "use client";
 import { NavItems } from "@/constants/data";
-import { Routes } from "@/constants/enums";
-import { UserRole } from "@/generated/prisma/enums";
+import { Routes, UserRole } from "@/constants/enums";
+
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +13,7 @@ const Navbar = () => {
   const pathname = usePathname();
   const session = useSession();
   const isAdminRoute = pathname.startsWith(Routes.ADMIN);
-  
+
   return (
     <ul className="hidden lg:flex gap-6">
       {NavItems.map((item) => {

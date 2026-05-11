@@ -1,8 +1,10 @@
 "use server";
 import { auth } from "@/auth";
+import { UserRole } from "@/constants/enums";
 import prisma from "@/lib/prisma";
 import { AuthRequired } from "@/lib/utils";
-import { UserRole } from "@/generated/prisma/enums";
+
+import { cache } from "react";
 
 export async function requireUser() {
   const session = await auth();
@@ -79,3 +81,45 @@ export const actionGetAdminNavCounts = async () => {
     };
   }
 };
+
+
+export const getPublicSettings = cache(async (locale: string) => {
+  try {
+    const settings = await prisma.siteSettings.findFirst({
+      include: {
+        settingTranslations: {
+          where: { language: locale },
+        },
+      },
+    });
+
+    if (!settings) return null;
+
+    return {
+      logoUrl: settings.logoUrl,
+      faviconUrl: settings.faviconUrl,
+      contactEmail: settings.contactEmail,
+      contactPhone: settings.contactPhone,
+      isMaintenanceMode: settings.isMaintenanceMode,
+      siteName:
+        settings.settingTranslations[0]?.siteName ||
+        "Etry: Online Perfume Store",
+      siteDescription:
+        settings.settingTranslations[0]?.siteDescription ||
+        "The best place to find the best perfumes.",
+    };
+  } catch (error) {
+    console.error("Error fetching public settings:", error);
+    return null;
+  }
+});
+
+export async function getMaintenanceMode() {
+  const settings = await prisma.siteSettings.findFirst({
+    select: {
+      isMaintenanceMode: true,
+    },
+  });
+
+  return settings?.isMaintenanceMode ?? false;
+}

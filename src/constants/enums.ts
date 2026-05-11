@@ -31,6 +31,8 @@ export enum Routes {
   PROFILE_REVIEWS = "/profile/reviews",
   PROFILE_SETTINGS = "/profile/settings",
 
+  MAINTENANCE = "/maintenance",
+
   // Admin
   ADMIN = "/admin",
   ADMIN_PRODUCTS = "/admin/products",
@@ -44,6 +46,9 @@ export enum Routes {
   ADMIN_REVIEWS = "/admin/reviews",
   ADMIN_USERS = "/admin/users",
   ADMIN_SETTINGS = "/admin/settings",
+  ADMIN_SETTINGS_GENERAL = "/admin/settings/general",
+  ADMIN_SETTINGS_HOMEPAGE = "/admin/settings/home",
+  ADMIN_SETTINGS_SHIPPING = "/admin/settings/shipping",
 }
 
 export enum Pages {
@@ -64,8 +69,16 @@ export enum Pages {
   EDIT = "edit",
 }
 
-
 export enum Environments {
   PROD = "production",
   DEV = "development",
+}
+
+export enum UserRole {
+  USER = "USER",
+  ADMIN = "ADMIN",
+}
+export enum UserStatus {
+  ACTIVE = "ACTIVE",
+  BANNED = "BANNED",
 }
