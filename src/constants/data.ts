@@ -31,3 +31,12 @@ export const PAYMENT_STATUS_TRANSITIONS: Record<
   UNPAID: ["PAID"],
   PAID: ["UNPAID"],
 };
+
+export const POPULAR_CURRENCIES = [
+  { label: "Egyptian Pound (EGP)", value: "EGP" },
+  { label: "US Dollar (USD)", value: "USD" },
+  { label: "Saudi Riyal (SAR)", value: "SAR" },
+  { label: "UAE Dirham (AED)", value: "AED" },
+  { label: "Euro (EUR)", value: "EUR" },
+  { label: "Kuwaiti Dinar (KWD)", value: "KWD" },
+];

@@ -627,7 +627,8 @@
       "statusUpdated": "تم تحديث الحالة بنجاح.",
       "roleUpdated": "تم تحديث الصلاحية بنجاح.",
       "orderNotFound": "الطلب غير موجود.",
-      "generalSettingsUpdated": "تم تحديث الاعدادات العامة بنجاح."
+      "generalSettingsUpdated": "تم تحديث الاعدادات العامة بنجاح.",
+      "shippingSettingsUpdated": "تم تحديث إعدادات الشحن بنجاح."
     },
     "pages": {
       "about": "معلومات عنا",
@@ -675,6 +676,9 @@
       "products": "المنتجات",
       "subtotal": "المجموع الفرعي",
       "discount": "الخصم",
+      "shipping": "الشحن",
+      "tax": "الضريبة",
+      "free": "مجانا",
       "paymentSummary": "ملخص الدفع",
       "total": "الإجمالي"
     }
@@ -846,7 +850,7 @@
     "navTabs": {
       "general": "عام",
       "homePage": "الرئيسية",
-      "shipping": "الشحن"
+      "financial": "المالية"
     },
     "general": {
       "title": "الإعدادات العامة",
@@ -855,6 +859,9 @@
         "info": "المعلومات",
         "contact": "التواصل"
       }
+    },
+    "financial": {
+      "title": "إعدادات المالية"
     },
     "forms": {
       "labels": {

@@ -5,14 +5,18 @@ import slugify from "slugify";
 import { twMerge } from "tailwind-merge";
 import { getProductData } from "./product";
 import { PaginationParams, TCartItem, TProduct } from "./types";
+import { TFinancialSettingsSchema } from "@/validation/settings";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const formatCurrency = (number: number) => {
+export const formatCurrency = (
+  number: number,
+  currencyCode: string = "EGP",
+) => {
   const CURRENCY_FORMATTER = new Intl.NumberFormat("en-EG", {
-    currency: "EGP",
+    currency: currencyCode,
     style: "currency",
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
@@ -81,4 +85,20 @@ export const formatDate = (date: Date | string, locale: string) =>
     year: "numeric",
   });
 
+export function calculateFinalInvoice(
+  subtotal: number,
+  config: TFinancialSettingsSchema,
+) {
+  const isFreeDelivery =
+    config.freeDeliveryLimit > 0 && subtotal >= config.freeDeliveryLimit;
+  const shipping = isFreeDelivery ? 0 : config.deliveryFee;
+  const tax = (subtotal * config.taxPercentage) / 100;
 
+  return {
+    subtotal,
+    shipping,
+    tax,
+    total: subtotal + shipping + tax,
+    isFreeDelivery,
+  };
+}

@@ -82,13 +82,14 @@ export const actionGetAdminNavCounts = async () => {
   }
 };
 
-
 export const getPublicSettings = cache(async (locale: string) => {
   try {
-    const settings = await prisma.siteSettings.findFirst({
+    const settings = await prisma.siteSettings.findUnique({
+      where: { id: 1 },
       include: {
-        settingTranslations: {
+        translations: {
           where: { language: locale },
+          select: { siteName: true, siteDescription: true },
         },
       },
     });
@@ -100,12 +101,10 @@ export const getPublicSettings = cache(async (locale: string) => {
       faviconUrl: settings.faviconUrl,
       contactEmail: settings.contactEmail,
       contactPhone: settings.contactPhone,
-      isMaintenanceMode: settings.isMaintenanceMode,
       siteName:
-        settings.settingTranslations[0]?.siteName ||
-        "Etry: Online Perfume Store",
+        settings.translations[0]?.siteName || "Etry: Online Perfume Store",
       siteDescription:
-        settings.settingTranslations[0]?.siteDescription ||
+        settings.translations[0]?.siteDescription ||
         "The best place to find the best perfumes.",
     };
   } catch (error) {
@@ -123,3 +122,24 @@ export async function getMaintenanceMode() {
 
   return settings?.isMaintenanceMode ?? false;
 }
+
+export const getFinancialSettings = cache(async () => {
+  const settings = await prisma.financialSettings.findUnique({
+    where: { id: 1 },
+  });
+  return (
+    settings || {
+      deliveryFee: 100,
+      freeDeliveryLimit: 0,
+      taxPercentage: 0,
+      currencyCode: "EGP",
+    }
+  );
+});
+export const getCurrencyCode = cache(async () => {
+  const currencyCode = await prisma.financialSettings.findUnique({
+    where: { id: 1 },
+    select: { currencyCode: true },
+  });
+  return currencyCode?.currencyCode || "EGP";
+});

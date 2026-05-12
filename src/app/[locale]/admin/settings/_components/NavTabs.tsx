@@ -19,16 +19,16 @@ const NavTabs = () => {
       title: t("general"),
     },
     {
+      value: "financial",
+      href: Routes.ADMIN_SETTINGS_FINANCIAL,
+      icon: TruckElectric,
+      title: t("financial"),
+    },
+    {
       value: "home",
       href: Routes.ADMIN_SETTINGS_HOMEPAGE,
       icon: Home,
       title: t("homePage"),
-    },
-    {
-      value: "shipping",
-      href: Routes.ADMIN_SETTINGS_SHIPPING,
-      icon: TruckElectric,
-      title: t("shipping"),
     },
   ];
 

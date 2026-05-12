@@ -2,11 +2,12 @@ import Footer from "@/components/layouts/Footer/Footer";
 import Header from "@/components/layouts/Header/Header";
 import ReduxProvider from "@/components/shared/providers/ReduxProvider";
 import { ThemeProvider } from "@/components/shared/providers/ThemeProvider";
+import StoreInitializer from "@/components/shared/StoreInitializer";
 import { Toaster } from "@/components/ui/sonner";
 import { Directions, Languages } from "@/constants/enums";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
-import { getPublicSettings } from "@/server/server-utils";
+import { getCurrencyCode, getPublicSettings } from "@/server/server-utils";
 import "@/styles/globals.css";
 import { SessionProvider } from "next-auth/react";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -78,6 +79,7 @@ export default async function RootLayout({
 
   setRequestLocale(locale);
   const settings = await getPublicSettings(locale);
+  const currencyCode = await getCurrencyCode();
 
   return (
     <html
@@ -103,6 +105,7 @@ export default async function RootLayout({
           >
             <NextIntlClientProvider>
               <SessionProvider>
+                <StoreInitializer currency={currencyCode} />
                 <Header
                   logoUrl={settings?.logoUrl || ""}
                   contactPhone={settings?.contactPhone}

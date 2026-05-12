@@ -5,9 +5,10 @@ import AddWishlistItem from "@/components/application/Product/AddWishlistItem";
 import ProductPrice from "@/components/application/Product/ProductPrice";
 import ProductVarients from "@/components/application/Product/ProductVarients";
 import ProductRate from "@/components/application/ProductRate";
+import { useFormatCurrency } from "@/hooks/useFormatCurrency";
 import { useProduct } from "@/hooks/useProduct";
 import { TProduct } from "@/lib/types";
-import { formatCurrency, mapProductToCartItem } from "@/lib/utils";
+import { mapProductToCartItem } from "@/lib/utils";
 import { getItemTotalPriceSelector } from "@/store/cart/selectors";
 import { useAppSelector } from "@/store/hooks";
 import { useTranslations } from "next-intl";
@@ -19,6 +20,7 @@ type Props = {
 
 const ProductDetails = ({ product }: Props) => {
   const t = useTranslations("shared.productProps");
+  const formatCurrency = useFormatCurrency();
 
   const {
     selectedVariant,

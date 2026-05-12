@@ -17,7 +17,21 @@ export const generalSettingsSchema = z.object({
   isMaintenanceMode: z.boolean().default(false),
   translations: z.array(generalTranslationsSchema),
 });
-export type TGeneralSettingsSchema = z.infer<typeof generalSettingsSchema>;
+
+// Financial
+export const financialSettingsSchema = z.object({
+  deliveryFee: z.coerce.number().min(0).default(100),
+  freeDeliveryLimit: z.coerce.number().min(0).default(0),
+  taxPercentage: z.coerce
+    .number()
+    .min(0)
+    .max(100, "settings.forms.validations.taxPercentage.max")
+    .default(0),
+  currencyCode: z
+    .string()
+    .min(1, "settings.forms.validations.currencyCode.required")
+    .default("EGP"),
+});
 
 // Home
 const homeTranslationsSchema = z.object({
@@ -70,27 +84,9 @@ export const homePageSettingsSchema = z.object({
   showNewArrivals: z.boolean().default(true),
   translations: z.array(homeTranslationsSchema),
 });
+
+export type TGeneralSettingsSchema = z.infer<typeof generalSettingsSchema>;
+
+export type TFinancialSettingsSchema = z.infer<typeof financialSettingsSchema>;
+
 export type THomePageSettingsSchema = z.infer<typeof homePageSettingsSchema>;
-
-// Shipping
-export const shippingSettingsSchema = z.object({
-  // Shippng
-  deliveryFee: z.coerce
-    .number()
-    .min(0, "settings.forms.validations.deliveryFee.required")
-    .default(100),
-  freeDeliveryLimit: z.coerce
-    .number()
-    .min(0, "settings.forms.validations.freeDeliveryLimit.required")
-    .default(0),
-  taxPercentage: z.coerce
-    .number()
-    .min(0, "settings.forms.validations.taxPercentage.required")
-    .default(0),
-  currencyCode: z
-    .string()
-    .min(1, "settings.forms.validations.currencyCode.required")
-    .default("EGP"),
-});
-
-export type TShippingSettingsSchema = z.infer<typeof shippingSettingsSchema>;

@@ -1,11 +1,10 @@
 "use client";
 import { Routes } from "@/constants/enums";
+import { useFormatCurrency } from "@/hooks/useFormatCurrency";
 import { Link } from "@/i18n/navigation";
 import { getProductData } from "@/lib/product";
 import { TCartItem } from "@/lib/types";
-import { formatCurrency } from "@/lib/utils";
 import {
-  getCartFinalTotalSelector,
   getCartSubtotalSelector,
   getCartTotalDiscountSelector,
 } from "@/store/cart/selectors";
@@ -21,12 +20,19 @@ type Props = {
   showProducts?: boolean;
   showButton?: boolean;
   products?: TCartItem[];
+  financialConfig?: {
+    deliveryFee: number;
+    freeDeliveryLimit: number;
+    taxPercentage: number;
+    currencyCode: string;
+  };
 };
 
 const OrderSummary = ({
   showProducts = false,
   showButton = false,
   products,
+  financialConfig,
 }: Props) => {
   const tOrder = useTranslations("shared.orderSummary");
   const tActions = useTranslations("shared.actions");
@@ -34,7 +40,19 @@ const OrderSummary = ({
 
   const cartSubtotal = useAppSelector(getCartSubtotalSelector);
   const cartTotalDiscount = useAppSelector(getCartTotalDiscountSelector);
-  const cartFinalTotal = useAppSelector(getCartFinalTotalSelector);
+
+  const formatCurrency = useFormatCurrency();
+
+  const isFreeDelivery =
+    (financialConfig?.freeDeliveryLimit ?? 0) > 0 &&
+    cartSubtotal >= (financialConfig?.freeDeliveryLimit ?? 0);
+
+  const shippingFee = isFreeDelivery ? 0 : (financialConfig?.deliveryFee ?? 0);
+
+  const taxAmount =
+    (cartSubtotal * (financialConfig?.taxPercentage ?? 0)) / 100;
+
+  const finalTotal = cartSubtotal - cartTotalDiscount + shippingFee + taxAmount;
 
   const [mounted, setMounted] = useState(false);
 
@@ -104,15 +122,35 @@ const OrderSummary = ({
             <span>{tOrder("subtotal")}</span>
             <span>{formatCurrency(cartSubtotal)}</span>
           </div>
-          <div className="flex products-center justify-between">
-            <span>{tOrder("discount")}</span>
-            <span>{formatCurrency(cartTotalDiscount)}</span>
-          </div>
+          {cartTotalDiscount > 0 && (
+            <div className="flex products-center justify-between">
+              <span>{tOrder("discount")}</span>
+              <span>{formatCurrency(cartTotalDiscount)}</span>
+            </div>
+          )}
+          {(financialConfig?.deliveryFee ?? 0) > 0 && (
+            <div className="flex items-center justify-between">
+              <span>{tOrder("shipping")}</span>
+              <span
+                className={isFreeDelivery ? "text-green-600 font-bold" : ""}
+              >
+                {isFreeDelivery ? tOrder("free") : formatCurrency(shippingFee)}
+              </span>
+            </div>
+          )}
+          {(financialConfig?.taxPercentage ?? 0) > 0 && (
+            <div className="flex items-center justify-between">
+              <span>
+                {tOrder("tax")} ({financialConfig?.taxPercentage}%)
+              </span>
+              <span>{formatCurrency(taxAmount)}</span>
+            </div>
+          )}
         </div>
         <hr className="border-muted/50" />
         <div className="flex products-center justify-between">
           <span className="h5">{tOrder("total")}</span>
-          <span className="h5">{formatCurrency(cartFinalTotal)}</span>
+          <span className="h5">{formatCurrency(finalTotal)}</span>
         </div>
 
         {showButton && (

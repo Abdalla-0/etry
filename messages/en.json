@@ -633,7 +633,8 @@
       "statusUpdated": "Status updated successfully.",
       "roleUpdated": "Role updated successfully.",
       "orderNotFound": "Order not found.",
-      "generalSettingsUpdated": "General settings updated successfully."
+      "generalSettingsUpdated": "General settings updated successfully.",
+      "shippingSettingsUpdated": "Shipping settings updated successfully."
     },
     "pages": {
       "about": "About Us",
@@ -681,6 +682,9 @@
       "products": "Products",
       "subtotal": "Subtotal",
       "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "free": "Free",
       "paymentSummary": "Payment Summary",
       "total": "Total"
     }
@@ -850,7 +854,7 @@
     "navTabs": {
       "general": "General",
       "homePage": "Home Page",
-      "shipping": "Shipping"
+      "financial": "Financial"
     },
     "general": {
       "title": "General Settings",
@@ -859,6 +863,9 @@
         "info": "Information",
         "contact": "Contact"
       }
+    },
+    "financial": {
+      "title": "Financial Settings"
     },
     "forms": {
       "labels": {

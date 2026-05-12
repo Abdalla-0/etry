@@ -65,10 +65,8 @@ export async function actionUpdateGeneralSettings(formData: FormData) {
         isMaintenanceMode: validatedData.data.isMaintenanceMode,
         ...(logoUrl && { logoUrl }),
         ...(faviconUrl && { faviconUrl }),
-        settingTranslations: {
-          deleteMany: {
-            language: locale,
-          },
+        translations: {
+          deleteMany: { language: locale },
           create: validatedData.data.translations.map((tr) => ({
             language: locale,
             siteName: tr.siteName,
@@ -83,7 +81,7 @@ export async function actionUpdateGeneralSettings(formData: FormData) {
         isMaintenanceMode: validatedData.data.isMaintenanceMode,
         logoUrl: logoUrl || "",
         faviconUrl: faviconUrl || "",
-        settingTranslations: {
+        translations: {
           create: validatedData.data.translations.map((tr) => ({
             language: locale,
             siteName: tr.siteName,
@@ -107,12 +105,9 @@ export async function actionUpdateGeneralSettings(formData: FormData) {
 export async function actionGetGeneralSettings(locale: string) {
   try {
     await requireAdmin();
-    const settings = await prisma.siteSettings.findFirst({
-      include: {
-        settingTranslations: {
-          where: { language: locale },
-        },
-      },
+    const settings = await prisma.siteSettings.findUnique({
+      where: { id: 1 },
+      include: { translations: { where: { language: locale } } },
     });
 
     if (!settings) return { success: true, data: undefined };
@@ -125,9 +120,8 @@ export async function actionGetGeneralSettings(locale: string) {
       translations: [
         {
           language: locale,
-          siteName: settings.settingTranslations[0]?.siteName || "",
-          siteDescription:
-            settings.settingTranslations[0]?.siteDescription || "",
+          siteName: settings.translations[0]?.siteName || "",
+          siteDescription: settings.translations[0]?.siteDescription || "",
         },
       ],
     };

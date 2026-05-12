@@ -48,7 +48,7 @@ export enum Routes {
   ADMIN_SETTINGS = "/admin/settings",
   ADMIN_SETTINGS_GENERAL = "/admin/settings/general",
   ADMIN_SETTINGS_HOMEPAGE = "/admin/settings/home",
-  ADMIN_SETTINGS_SHIPPING = "/admin/settings/shipping",
+  ADMIN_SETTINGS_FINANCIAL = "/admin/settings/financial",
 }
 
 export enum Pages {

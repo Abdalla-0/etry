@@ -3,7 +3,7 @@
 import prisma from "@/lib/prisma";
 import { checkoutSchema, TCheckoutSchema } from "@/validation/checkout";
 import { revalidatePath } from "next/cache";
-import { requireUser } from "../server-utils";
+import { getFinancialSettings, requireUser } from "../server-utils";
 import { Routes } from "@/constants/enums";
 import { AuthRequired } from "@/lib/utils";
 
@@ -33,9 +33,11 @@ export async function actionCreateOrder(
       },
     });
 
+    const financial = await getFinancialSettings();
+
     let subTotal = 0;
-    const deliveryFee = 100;
     let totalDiscount = 0;
+
     const outOfStockItems: string[] = [];
     const notFoundItems: string[] = [];
 
@@ -88,7 +90,13 @@ export async function actionCreateOrder(
         variantLabel: variantLabel,
       };
     });
-    const finalAmountToPay = subTotal - totalDiscount + deliveryFee;
+
+    const isFreeDelivery =
+      financial.freeDeliveryLimit > 0 &&
+      subTotal >= financial.freeDeliveryLimit;
+    const deliveryFee = isFreeDelivery ? 0 : financial.deliveryFee;
+    const taxAmount = (subTotal * financial.taxPercentage) / 100;
+    const finalAmountToPay = subTotal + deliveryFee + taxAmount;
 
     if (notFoundItems.length > 0) {
       return {
@@ -152,6 +160,8 @@ export async function actionCreateOrder(
           discount: totalDiscount,
           deliveryFee: deliveryFee,
           totalPrice: finalAmountToPay,
+          tax: taxAmount,
+          currencyCode: financial.currencyCode,
           status: "PENDING",
           paymentMethod: validation.data.paymentMethod,
           products: {
