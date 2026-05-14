@@ -41,7 +41,7 @@ const UploadImage = <T extends FieldValues>({
               />
             )}
 
-            <div className="absolute inset-0 bg-black/50 opacity-50 transition-opacity element-center">
+            <div className="absolute inset-0 bg-black/40 element-center">
               <label
                 htmlFor={`${name}-upload`}
                 className="cursor-pointer element-center flex-col gap-1 text-white size-full"

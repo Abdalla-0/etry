@@ -3,7 +3,7 @@
     "brandName": "عطري: متجر عطور أونلاين",
     "defaultDescription": "أفضل مكان للعثور على أفضل العطور.",
     "home": {
-      "title": "عطري | وجهتك الأولى للعطور الفاخرة والروائح النادرة",
+      "title": "عطري: وجهتك الأولى للعطور الفاخرة والروائح النادرة",
       "description": "اكتشف عالمًا من الفخامة مع متجر عطري. نوفر لك تشكيلة حصرية من أرقى العطور الشرقية والعالمية. تسوق الآن واستمتع بعروضنا الحصرية."
     },
     "shop": {
@@ -628,7 +628,8 @@
       "roleUpdated": "تم تحديث الصلاحية بنجاح.",
       "orderNotFound": "الطلب غير موجود.",
       "generalSettingsUpdated": "تم تحديث الاعدادات العامة بنجاح.",
-      "shippingSettingsUpdated": "تم تحديث إعدادات الشحن بنجاح."
+      "shippingSettingsUpdated": "تم تحديث إعدادات الشحن بنجاح.",
+      "homePageSettingsUpdated": "تم تحديث إعدادات الصفحة الرئيسية بنجاح."
     },
     "pages": {
       "about": "معلومات عنا",
@@ -863,6 +864,17 @@
     "financial": {
       "title": "إعدادات المالية"
     },
+    "homePage": {
+      "title": "إعدادات الرئيسية",
+      "sections": {
+        "hero": "قسم الهيرو (الرئيسي)",
+        "features": "قسم المميزات",
+        "ads": "قسم الإعلانات",
+        "testimonials": "قسم التقييمات",
+        "contact": "قسم التواصل",
+        "controls": "التحكم في العرض"
+      }
+    },
     "forms": {
       "labels": {
         "siteName": "اسم الموقع",
@@ -876,7 +888,9 @@
         "taxPercentage": "نسبة الضريبة",
         "currencyCode": "كود العملة",
         "isMaintenanceMode": "وضع الصيانة",
-        "showNewArrivals": "اظهار العناصر الجديدة",
+        "showTrending": "اظهار قسم التريند",
+        "showAds": "اظهار قسم الإعلانات",
+        "showTestimonials": "اظهار قسم آراء العملاء",
         "heroImage": "صورة قسم الهيرو",
         "heroTitle": "عنوان قسم الهيرو",
         "heroSubtitle": "العنوان الفرعي لقسم الهيرو",
@@ -900,18 +914,26 @@
         "adsTitle": "عنوان الإعلان",
         "adsDescription": "وصف الإعلان",
         "adsButtonText": "نص زر الإعلان",
-        "adsImageUrl": "صورة الإعلان",
+        "adsImage": "صورة الإعلان",
         "adsLink": "رابط الإعلان",
         "testimonialsTitle": "عنوان قسم آراء العملاء",
         "testimonialsSubtitle": "العنوان الفرعي لآراء العملاء",
         "testimonialsDescription": "وصف قسم آراء العملاء",
+        "contactImage": "صورة قسم التواصل",
         "contactTitle": "عنوان قسم التواصل",
-        "contactDescription": "وصف قسم التواصل"
+        "contactDescription": "وصف قسم التواصل",
+        "headTag": "محتوى عنوان الصفحة"
       },
       "descriptions": {
         "logo": "تحميل شعار لموقعك.",
         "favicon": "تحميل ايقونة لموقعك.",
-        "isMaintenanceMode": "تعطيل الوصول العام إلى الموقع الإلكتروني مؤقتًا."
+        "isMaintenanceMode": "تعطيل الوصول العام إلى الموقع الإلكتروني مؤقتًا.",
+        "showTrending": "هذا القسم يحتوي علي المنتجات الجديدة في صفحة الرئيسية.",
+        "showAds": "هذا القسم يحتوي علي الاعلانات في صفحة الرئيسية.",
+        "showTestimonials": "هذا القسم يحتوي علي آراء العملاء في صفحة الرئيسية."
+      },
+      "placeholders": {
+        "headTag": "يمكنك إضافة أكواد التحقق داخل أضف أكواد الـ Meta Tags أو Scripts الخاصة بالصفحة."
       },
       "validations": {
         "siteName": {

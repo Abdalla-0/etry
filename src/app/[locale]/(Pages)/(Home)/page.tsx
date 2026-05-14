@@ -13,6 +13,7 @@ import { actionGetTestimonilasReviews } from "@/server/reviews/get";
 import { actionGetProducts } from "@/server/produscts/get";
 import { getLocale, getTranslations } from "next-intl/server";
 import ContactUs from "./_components/ContactUs";
+import { getHomeSettings } from "@/server/settings/homePage";
 
 // meta data
 export async function generateMetadata({
@@ -42,26 +43,30 @@ export default async function Home() {
 
   const { products } = await actionGetProducts(locale, { limit: 4 });
   const reviews = await actionGetTestimonilasReviews();
+  const home = await getHomeSettings(locale);
 
   return (
     <div>
       <FadeInUp>
-        <Hero />
+        <Hero data={home.hero} />
       </FadeInUp>
       <FadeInUp>
-        <Features />
+        <Features data={home.features} />
       </FadeInUp>
       <FadeInUp>
         <Categories />
       </FadeInUp>
       {trenProducts && trenProducts.length > 0 ? (
         <FadeInUp>
-          <Trend products={trenProducts} />
+          <Trend
+            products={trenProducts}
+            showTrending={home.controls.showTrending}
+          />
         </FadeInUp>
       ) : null}
 
       <FadeInUp>
-        <Ads />
+        <Ads data={home.ads} showAds={home.controls.showAds} />
       </FadeInUp>
 
       {products && products.length > 0 ? (
@@ -71,12 +76,16 @@ export default async function Home() {
       ) : null}
       {reviews.data && reviews.data.length > 0 ? (
         <FadeInUp>
-          <Testimonials reviews={reviews.data} />
+          <Testimonials
+            reviews={reviews.data}
+            data={home.testimonials}
+            showTestimonials={home.controls.showTestimonials}
+          />
         </FadeInUp>
       ) : null}
 
       <FadeInUp>
-        <ContactUs />
+        <ContactUs data={home.contact} />
       </FadeInUp>
     </div>
   );

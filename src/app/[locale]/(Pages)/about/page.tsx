@@ -1,10 +1,13 @@
+import FadeInUp from "@/components/application/Animation/FadeInUp";
+import Testimonials from "@/components/application/Testimonials";
 import BreadcrumbComponent from "@/components/shared/BreadcrumbComponent";
 import SectionHeader from "@/components/shared/Text/SectionHeader";
 import { Routes } from "@/constants/enums";
-import { getTranslations } from "next-intl/server";
-import Testimonials from "@/components/application/Testimonials";
-import FadeInUp from "@/components/application/Animation/FadeInUp";
 import { actionGetTestimonilasReviews } from "@/server/reviews/get";
+import {
+  getTestimonialsSettings
+} from "@/server/settings/homePage";
+import { getLocale, getTranslations } from "next-intl/server";
 
 // meta data
 export async function generateMetadata({
@@ -26,6 +29,8 @@ const AboutPage = async () => {
   const t = await getTranslations();
 
   const reviews = await actionGetTestimonilasReviews();
+  const locale = await getLocale();
+  const testimonials = await getTestimonialsSettings(locale);
   const cards = [
     {
       title: t("aboutPage.cards.vision.title"),
@@ -90,6 +95,7 @@ const AboutPage = async () => {
           className="mt-8!"
           titleClassName="text-5xl!"
           reviews={reviews.data}
+          data={testimonials}
         />
       </div>
     </FadeInUp>

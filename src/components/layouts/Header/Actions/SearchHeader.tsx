@@ -1,9 +1,11 @@
 "use client";
 import FadeInUp from "@/components/application/Animation/FadeInUp";
 import SearchProductsSkeleton from "@/components/application/Feedback/Skeleton/SearchProductsSkeleton";
+import ProductPrice from "@/components/application/Product/ProductPrice";
 import { Routes } from "@/constants/enums";
 import { SEARCH_DELAY } from "@/constants/variables";
 import { Link } from "@/i18n/navigation";
+import { getProductData } from "@/lib/product";
 import { TProduct } from "@/lib/types";
 import { getSearchProducts } from "@/server/produscts/get";
 import { AnimatePresence, motion } from "framer-motion";
@@ -156,46 +158,44 @@ const ProductCard = ({
   product: TProduct;
   locale: string;
   handleClose?: () => void;
-}) => (
-  <FadeInUp>
-    <div className="flex items-center gap-4 p-3 hover:bg-muted/10 transition-all cursor-pointer group rounded-lg">
-      <Link
-        href={`${Routes.SHOP}/${product.slug}`}
-        className="relative size-20 shrink-0 rounded-lg overflow-hidden"
-        onClick={handleClose}
-      >
-        <Image
-          src={product.image}
-          fill
-          className="object-cover group-hover:scale-110 transition-transform duration-500"
-          alt="Product Image"
-        />
-      </Link>
-      <div className="flex-1">
+}) => {
+  const { basePrice, finalPrice, hasDiscount } = getProductData(product);
+  return (
+    <FadeInUp>
+      <div className="flex items-center gap-4 p-3 hover:bg-muted/10 transition-all cursor-pointer group rounded-lg">
         <Link
           href={`${Routes.SHOP}/${product.slug}`}
-          className="h6 text-foreground font-medium group-hover:text-primary transition-colors line-clamp-1"
+          className="relative size-20 shrink-0 rounded-lg overflow-hidden"
           onClick={handleClose}
         >
-          {product.translations.find((t) => t.language === locale)?.title ||
-            product.translations[0]?.title}
+          <Image
+            src={product.image}
+            fill
+            className="object-cover group-hover:scale-110 transition-transform duration-500"
+            alt="Product Image"
+          />
         </Link>
-        <p className="text-muted-foreground text-xs mt-1 line-clamp-1">
-          {product.translations?.[0]?.description}
-        </p>
-        <div className="flex gap-2 mt-1 text-sm">
-          <span className="font-bold">
-            {product.discount
-              ? product.price - product.discount
-              : product.price}
-          </span>
-          {product.discount && (
-            <del className="text-muted line-through">{product.price}</del>
-          )}
+        <div className="flex-1">
+          <Link
+            href={`${Routes.SHOP}/${product.slug}`}
+            className="h6 text-foreground font-medium group-hover:text-primary transition-colors line-clamp-1"
+            onClick={handleClose}
+          >
+            {product.translations.find((t) => t.language === locale)?.title ||
+              product.translations[0]?.title}
+          </Link>
+          <p className="text-muted-foreground text-xs mt-1 line-clamp-1">
+            {product.translations?.[0]?.description}
+          </p>
+          <ProductPrice
+            basePrice={basePrice}
+            finalPrice={finalPrice}
+            hasDiscount={hasDiscount}
+          />
         </div>
       </div>
-    </div>
-  </FadeInUp>
-);
+    </FadeInUp>
+  );
+};
 
 export default SearchHeader;

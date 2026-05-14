@@ -1,6 +1,7 @@
 "use client";
 import { InputComponent } from "@/components/shared/FormComponents";
 import SwitchComponent from "@/components/shared/FormComponents/SwitchComponent";
+import TextareaComponent from "@/components/shared/FormComponents/TextareaComponent";
 import UploadImage from "@/components/shared/FormComponents/UploadImage";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
@@ -33,6 +34,7 @@ const GeneralForm = ({ data }: Props) => {
       faviconUrl: data?.faviconUrl,
       contactEmail: data?.contactEmail ?? "abdallah.atef0@gmail.com",
       contactPhone: data?.contactPhone ?? "+201118125994",
+      head: data?.head ?? "",
       isMaintenanceMode: data?.isMaintenanceMode ?? false,
       translations:
         data?.translations && data.translations.length > 0
@@ -51,6 +53,7 @@ const GeneralForm = ({ data }: Props) => {
       formData.append("locale", locale);
       formData.append("contactEmail", data.contactEmail);
       formData.append("contactPhone", data.contactPhone);
+      formData.append("head", data.head || "");
       formData.append("isMaintenanceMode", String(data.isMaintenanceMode));
       formData.append("translations", JSON.stringify(data.translations));
 
@@ -137,6 +140,14 @@ const GeneralForm = ({ data }: Props) => {
               name="contactPhone"
               label={t("settings.forms.labels.contactPhone")}
             />
+            <div className="md:col-span-2">
+              <TextareaComponent
+                control={form.control}
+                name="head"
+                label={t("settings.forms.labels.headTag")}
+                placeholder={t("settings.forms.placeholders.headTag")}
+              />
+            </div>
           </div>
           <Separator className="my-4" />
           <SwitchComponent

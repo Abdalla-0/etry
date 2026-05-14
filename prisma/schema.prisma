@@ -389,6 +389,7 @@ model SiteSettings {
 
   // --- Status settings ---
   isMaintenanceMode Boolean @default(false)
+  head              String?
 
   translations SiteSettingsTranslation[]
 
@@ -442,8 +443,13 @@ model HomePageSettings {
   adsImageUrl String?
   adsLink     String?
 
+  // contact settings
+  contactImageUrl String?
+
   // Controls
-  showNewArrivals Boolean @default(true)
+  showTrending     Boolean @default(true)
+  showAds          Boolean @default(true)
+  showTestimonials Boolean @default(true)
 
   translations HomePageTranslation[]
 

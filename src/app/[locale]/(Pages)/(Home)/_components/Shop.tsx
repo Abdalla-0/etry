@@ -1,5 +1,6 @@
 import ProductGridList from "@/components/application/Product/ProductGridList";
 import SectionHeader from "@/components/shared/Text/SectionHeader";
+import { Routes } from "@/constants/enums";
 import { TProduct } from "@/lib/types";
 import { useTranslations } from "next-intl";
 
@@ -16,6 +17,7 @@ const Shop = ({ products }: Props) => {
             title={t("title")}
             subtitle={t("subtitle")}
             action={true}
+            actionLink={Routes.SHOP}
           />
           <ProductGridList items={products} />
         </div>

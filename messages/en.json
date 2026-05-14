@@ -3,7 +3,7 @@
     "brandName": "Etry: Online Perfume Store",
     "defaultDescription": "The best place to find the best perfumes.",
     "home": {
-      "title": "Etry | Discover The Art of Luxury Perfumes & Rare Scents",
+      "title": "Etry: Discover The Art of Luxury Perfumes & Rare Scents",
       "description": "Experience true luxury with Etry. Discover an exclusive collection of premium oriental and international fragrances. Shop now for the finest scents."
     },
     "shop": {
@@ -147,9 +147,9 @@
       }
     },
     "ads": {
-      "action": "Try it now!",
       "description": "A distinctive collection of high-quality perfumes that last all day. Choose your signature scent and make a lasting impression wherever you go.",
-      "title": "Discover your favorite fragrance now!"
+      "title": "Discover your favorite fragrance now!",
+      "action": "Try it now!"
     },
     "categories": {
       "card": {
@@ -634,7 +634,8 @@
       "roleUpdated": "Role updated successfully.",
       "orderNotFound": "Order not found.",
       "generalSettingsUpdated": "General settings updated successfully.",
-      "shippingSettingsUpdated": "Shipping settings updated successfully."
+      "shippingSettingsUpdated": "Shipping settings updated successfully.",
+      "homePageSettingsUpdated": "Home page settings updated successfully."
     },
     "pages": {
       "about": "About Us",
@@ -867,6 +868,17 @@
     "financial": {
       "title": "Financial Settings"
     },
+    "homePage": {
+      "title": "Home Page Settings",
+      "sections": {
+        "hero": "Hero Section",
+        "features": "Features Section",
+        "ads": "Ads Section",
+        "testimonials": "Testimonials Section",
+        "contact": "Contact Section",
+        "controls": "Display Controls"
+      }
+    },
     "forms": {
       "labels": {
         "siteName": "Site Name",
@@ -880,7 +892,9 @@
         "taxPercentage": "Tax Percentage",
         "currencyCode": "Currency Code",
         "isMaintenanceMode": "Is Maintenance Mode",
-        "showNewArrivals": "Show New Arrivals",
+        "showTrending": "Show Trending Section",
+        "showAds": "Show Ads Section",
+        "showTestimonials": "Show Testimonials Section",
         "heroImage": "Hero Image",
         "heroTitle": "Hero Title",
         "heroSubtitle": "Hero Subtitle",
@@ -909,13 +923,19 @@
         "testimonialsTitle": "Testimonials Title",
         "testimonialsSubtitle": "Testimonials Subtitle",
         "testimonialsDescription": "Testimonials Description",
+        "contactImage": "Contact Image",
         "contactTitle": "Contact Title",
-        "contactDescription": "Contact Description"
+        "contactDescription": "Contact Description",
+        "headTag": "Head Tag Content"
       },
       "descriptions": {
         "logo": "Upload a logo for your website.",
         "favicon": "Upload a favicon for your website.",
-        "isMaintenanceMode": "Temporarily disable public access to the website."
+        "isMaintenanceMode": "Temporarily disable public access to the website.",
+        "showNewArrivals": "Show new arrivals on the home page."
+      },
+      "placeholders": {
+        "headTag": "Add custom meta tags or scripts for this page."
       },
       "validations": {
         "siteName": {

@@ -9,6 +9,7 @@ import {
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "../server-utils";
 import { uploadImage } from "@/lib/uploadImage";
+import { AuthRequired } from "@/lib/utils";
 
 export async function actionUpdateGeneralSettings(formData: FormData) {
   try {
@@ -17,6 +18,7 @@ export async function actionUpdateGeneralSettings(formData: FormData) {
     const locale = formData.get("locale") as string;
     const contactEmail = formData.get("contactEmail") as string;
     const contactPhone = formData.get("contactPhone") as string;
+    const head = formData.get("head") as string;
     const isMaintenanceMode = formData.get("isMaintenanceMode") === "true";
     const logoFile = formData.get("logoUrl") as File | null;
     const faviconFile = formData.get("faviconUrl") as File | null;
@@ -27,6 +29,7 @@ export async function actionUpdateGeneralSettings(formData: FormData) {
       contactPhone,
       logoUrl: logoFile,
       faviconUrl: faviconFile,
+      head,
       isMaintenanceMode,
       translations: JSON.parse(translations),
     };
@@ -63,6 +66,7 @@ export async function actionUpdateGeneralSettings(formData: FormData) {
         contactEmail: validatedData.data.contactEmail,
         contactPhone: validatedData.data.contactPhone,
         isMaintenanceMode: validatedData.data.isMaintenanceMode,
+        head: validatedData.data.head,
         ...(logoUrl && { logoUrl }),
         ...(faviconUrl && { faviconUrl }),
         translations: {
@@ -78,6 +82,7 @@ export async function actionUpdateGeneralSettings(formData: FormData) {
         id: 1,
         contactEmail: validatedData.data.contactEmail,
         contactPhone: validatedData.data.contactPhone,
+        head: validatedData.data.head,
         isMaintenanceMode: validatedData.data.isMaintenanceMode,
         logoUrl: logoUrl || "",
         faviconUrl: faviconUrl || "",
@@ -97,7 +102,8 @@ export async function actionUpdateGeneralSettings(formData: FormData) {
     console.error(error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "shared.messages.error",
+      message:
+        error instanceof AuthRequired ? error.message : "shared.messages.error",
     };
   }
 }
@@ -114,6 +120,7 @@ export async function actionGetGeneralSettings(locale: string) {
     const formattedData: TGeneralSettingsSchema = {
       contactEmail: settings.contactEmail,
       contactPhone: settings.contactPhone,
+      head: settings.head || "",
       isMaintenanceMode: settings.isMaintenanceMode,
       logoUrl: settings.logoUrl || undefined,
       faviconUrl: settings.faviconUrl || undefined,
@@ -130,7 +137,7 @@ export async function actionGetGeneralSettings(locale: string) {
     console.error(error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "",
+      message: error instanceof AuthRequired ? error.message : "",
     };
   }
 }

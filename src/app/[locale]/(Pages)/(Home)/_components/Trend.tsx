@@ -6,9 +6,11 @@ import { useTranslations } from "next-intl";
 
 type Props = {
   products: TProduct[];
+  showTrending?: boolean;
 };
-const Trend = ({ products }: Props) => {
+const Trend = ({ products, showTrending }: Props) => {
   const t = useTranslations("homePage.trend");
+  if (!showTrending) return null;
   return (
     <section className="section-margin-lg">
       <div className="container">

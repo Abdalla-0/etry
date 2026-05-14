@@ -15,6 +15,7 @@ export const generalSettingsSchema = z.object({
   contactEmail: z.string().email(),
   contactPhone: z.string(),
   isMaintenanceMode: z.boolean().default(false),
+  head: z.string().optional(),
   translations: z.array(generalTranslationsSchema),
 });
 
@@ -69,7 +70,7 @@ const homeTranslationsSchema = z.object({
 });
 
 export const homePageSettingsSchema = z.object({
-  heroImage: z.string().optional(),
+  heroImage: imageSchema(),
   heroButton1Link: z.string().optional(),
   heroButton2Link: z.string().optional(),
 
@@ -78,10 +79,15 @@ export const homePageSettingsSchema = z.object({
   featuresCard2Icon: z.string().optional().default("BadgeCheckIcon"),
   featuresCard3Icon: z.string().optional().default("HistoryIcon"),
   // ads
-  adsImage: z.string().optional(),
+  adsImage: imageSchema(),
   adsLink: z.string().optional(),
+  // contact
+  contactImage: imageSchema(),
   // toggles
-  showNewArrivals: z.boolean().default(true),
+  showTrending: z.boolean().default(true),
+  showAds: z.boolean().default(true),
+  showTestimonials: z.boolean().default(true),
+
   translations: z.array(homeTranslationsSchema),
 });
 

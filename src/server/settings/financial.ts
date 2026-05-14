@@ -8,6 +8,7 @@ import {
 } from "@/validation/settings";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "../server-utils";
+import { AuthRequired } from "@/lib/utils";
 
 export async function actionUpdateFinancialSettings(
   data: TFinancialSettingsSchema,
@@ -49,7 +50,8 @@ export async function actionUpdateFinancialSettings(
     console.error("Shipping Settings Update Error:", error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "shared.messages.error",
+      message:
+        error instanceof AuthRequired ? error.message : "shared.messages.error",
     };
   }
 }
@@ -80,7 +82,7 @@ export async function actionGetFinancialSettings() {
     console.error("Get Shipping Settings Error:", error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "shared.messages.error",
+      message: error instanceof AuthRequired ? error.message : "shared.messages.error",
     };
   }
 }

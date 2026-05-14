@@ -5,6 +5,7 @@ import { requireAdmin } from "../server-utils";
 
 import { Routes, UserStatus } from "@/constants/enums";
 import { UserRole } from "@/generated/prisma/enums";
+import { AuthRequired } from "@/lib/utils";
 
 export const actionUpdateUserRole = async (
   userId: string,
@@ -42,7 +43,8 @@ export const actionUpdateUserRole = async (
     console.log(error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "shared.messages.error",
+      message:
+        error instanceof AuthRequired ? error.message : "shared.messages.error",
     };
   }
 };
@@ -80,7 +82,8 @@ export const actionUpdateUserStatus = async (
     console.log(error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "shared.messages.error",
+      message:
+        error instanceof AuthRequired ? error.message : "shared.messages.error",
     };
   }
 };
