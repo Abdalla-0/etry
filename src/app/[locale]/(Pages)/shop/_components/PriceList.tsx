@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useFormatCurrency } from "@/hooks/useFormatCurrency";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
@@ -15,13 +16,13 @@ const PriceList = () => {
   const [isPending, startTransition] = useTransition();
 
   const selectedPrice = searchParams.get("price") || "";
-
-  const data = [
-    { label: `${t("price.under")} $1000`, value: "0-1000" },
-    { label: "$1000 - $2000", value: "1000-2000" },
-    { label: "$2000 - $3000", value: "2000-3000" },
-    { label: "$3000 - $5000", value: "3000-5000" },
-    { label: `${t("price.over")} $5000`, value: "5000-10000" },
+  const formatCurrency = useFormatCurrency();
+  const prices = [
+    { min: 0, max: 1000 },
+    { min: 1000, max: 2000 },
+    { min: 2000, max: 3000 },
+    { min: 3000, max: 5000 },
+    { min: 5000, max: null },
   ];
 
   const handlePriceChange = (value: string) => {
@@ -48,14 +49,27 @@ const PriceList = () => {
         onValueChange={handlePriceChange}
         disabled={isPending}
       >
-        {data.map((item, index) => (
-          <div key={index} className="flex items-center gap-3">
-            <RadioGroupItem id={`price-${index}`} value={item.value} />
-            <Label htmlFor={`price-${index}`} className="cursor-pointer">
-              {item.label}
-            </Label>
-          </div>
-        ))}
+        {prices.map((item, index) => {
+          const label =
+            item.max === null
+              ? `${t("price.over")} ${formatCurrency(item.min)}`
+              : item.min === 0
+                ? `${t("price.under")} ${formatCurrency(item.max)}`
+                : `${item.min} - ${formatCurrency(item.max)}`;
+
+          return (
+            <div key={index} className="flex items-center gap-3">
+              <RadioGroupItem
+                id={`price-${index}`}
+                value={`${item.min}-${item.max ?? ""}`}
+              />
+
+              <Label htmlFor={`price-${index}`} className="cursor-pointer">
+                {label}
+              </Label>
+            </div>
+          );
+        })}
       </RadioGroup>
       {selectedPrice && (
         <Button

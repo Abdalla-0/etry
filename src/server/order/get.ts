@@ -108,7 +108,7 @@ export async function actionGetAdminOrders(options: Props = {}) {
     const where: Prisma.OrderWhereInput = {
       ...(search && {
         OR: [
-          { id: { contains: search, mode: "insensitive" } },
+          { orderNumber: { contains: search, mode: "insensitive" } },
           {
             products: {
               some: {

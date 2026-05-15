@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { requireAdmin, requireUser } from "../server-utils";
 import { revalidatePath } from "next/cache";
 import { Routes } from "@/constants/enums";
+import { AuthRequired } from "@/lib/utils";
 
 export async function actionUserCancelOrder(orderId: string) {
   try {
@@ -22,7 +23,8 @@ export async function actionUserCancelOrder(orderId: string) {
     if (
       order.status === "SHIPPED" ||
       order.status === "DELIVERED" ||
-      order.status === "CANCELLED"
+      order.status === "CANCELLED" ||
+      order.paymentStatus === "PAID"
     ) {
       return {
         success: false,
@@ -61,7 +63,8 @@ export async function actionUserCancelOrder(orderId: string) {
     console.error("Cancel Order Error:", error);
     return {
       success: false,
-      message: error instanceof Error ? error.message : "shared.messages.error",
+      message:
+        error instanceof AuthRequired ? error.message : "shared.messages.error",
     };
   }
 }
@@ -120,6 +123,10 @@ export async function actionAdminCancelOrder(orderId: string) {
     return { success: true, message: "shared.messages.orderCancelled" };
   } catch (error) {
     console.error("Cancel Order Error:", error);
-    return { success: false, message: "shared.messages.error" };
+    return {
+      success: false,
+      message:
+        error instanceof AuthRequired ? error.message : "shared.messages.error",
+    };
   }
 }

@@ -41,6 +41,7 @@
     "framer-motion": "^12.38.0",
     "lottie-react": "^2.4.1",
     "lucide-react": "^0.562.0",
+    "nanoid": "^5.1.11",
     "next": "16.0.10",
     "next-auth": "^5.0.0-beta.30",
     "next-intl": "^4.6.1",

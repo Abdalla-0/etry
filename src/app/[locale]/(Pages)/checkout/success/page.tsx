@@ -13,13 +13,13 @@ import FadeInUp from "@/components/application/Animation/FadeInUp";
 const OrderSuccessPage = () => {
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
-  const orderId = searchParams.get("orderId");
+  const orderNumber = searchParams.get("orderNumber");
   const router = useRouter();
   const t = useTranslations("checkoutPage.success");
   const [isVerifying, setIsVerifying] = useState(true);
 
   useEffect(() => {
-    if (!orderId) {
+    if (!orderNumber) {
       router.replace(Routes.ROOT);
       return;
     }
@@ -28,12 +28,12 @@ const OrderSuccessPage = () => {
     };
     verifyOrder();
     dispatch(ClearCart());
-  }, [orderId, router, dispatch]);
+  }, [orderNumber, router, dispatch]);
 
   if (isVerifying) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        جاري التحقق...
+        loading...
       </div>
     );
   }
@@ -62,7 +62,7 @@ const OrderSuccessPage = () => {
                 {t("orderNumberLabel")}
               </span>
               <span className="text-xl font-mono font-bold text-primary">
-                #{orderId || "N/A"}
+                {orderNumber}
               </span>
             </div>
           </div>

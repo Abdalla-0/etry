@@ -63,7 +63,7 @@ const CheckoutForm = ({ cartItems }: { cartItems: TCartItem[] }) => {
         if (values.paymentMethod === "CASH") {
           toast.success(t(result.message || "checkoutPage.messages.success"));
           form.reset();
-          router.push(`/checkout/success?orderId=${result.orderId}`);
+          router.push(`/checkout/success?orderNumber=${result.orderNumber}`);
           dispatch(ClearCart());
         } else {
           if (result.url) {

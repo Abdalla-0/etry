@@ -29,7 +29,7 @@ const OrderPage = async ({ params }: Props) => {
         <div className="flex flex-col gap-2">
           <h3 className="flex gap-2 text-sm font-semibold">
             <span>{t("orderId")} </span>
-            <span className="text-muted flex-1"># {order.id}</span>
+            <span className="text-muted flex-1">{order.orderNumber}</span>
           </h3>
           <p className="text-sm text-muted-foreground">
             {t("placedOn")} {formatDate(order.createdAt, locale)}
@@ -119,6 +119,13 @@ const OrderPage = async ({ params }: Props) => {
           <div className="flex justify-between">
             <span>{t("shipping")}</span>
             <span>{formatCurrency(order.deliveryFee)}</span>
+          </div>
+
+          <div className="flex justify-between">
+            <span>{t("tax")}</span>
+            <span>
+              {formatCurrency(order.tax)} ({order.taxPercentage}%)
+            </span>
           </div>
 
           <div className="flex justify-between">

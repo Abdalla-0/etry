@@ -3,11 +3,6 @@
 import OrderStatusDisplay from "@/components/application/Statuses/OrderStatusDisplay";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { Routes } from "@/constants/enums";
 import { Link } from "@/i18n/navigation";
 import { TUserOrder } from "@/lib/types";
@@ -54,19 +49,7 @@ export const GetColumns = ({
       accessorKey: "id",
       header: t("tables.orders.columns.id"),
       cell: ({ row }) => {
-        const id = row.original.id;
-        const shortId = id.slice(0, 8) + "...";
-
-        return (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <span className="text-muted-foreground text-sm cursor-pointer">
-                {shortId}
-              </span>
-            </TooltipTrigger>
-            <TooltipContent>{id}</TooltipContent>
-          </Tooltip>
-        );
+        return <span>{row.original?.orderNumber}</span>;
       },
     },
     {
@@ -107,16 +90,17 @@ export const GetColumns = ({
               <Eye />
             </Link>
           </Button>
-          {(row.original.status === "PENDING" ||
-            row.original.status === "PROCESSING") && (
-            <Button
-              size={"icon-sm"}
-              variant={"destructive"}
-              onClick={() => onDelete(row.original)}
-            >
-              <Trash2 />
-            </Button>
-          )}
+          {row.original.paymentStatus === "UNPAID" &&
+            (row.original.status === "PENDING" ||
+              row.original.status === "PROCESSING") && (
+              <Button
+                size={"icon-sm"}
+                variant={"destructive"}
+                onClick={() => onDelete(row.original)}
+              >
+                <Trash2 />
+              </Button>
+            )}
         </div>
       ),
     },

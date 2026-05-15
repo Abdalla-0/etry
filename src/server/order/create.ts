@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { getFinancialSettings, requireUser } from "../server-utils";
 import { Routes } from "@/constants/enums";
 import { AuthRequired } from "@/lib/utils";
+import { customAlphabet } from "nanoid";
 
 export async function actionCreateOrder(
   checkoutData: TCheckoutSchema,
@@ -98,6 +99,9 @@ export async function actionCreateOrder(
     const taxAmount = (subTotal * financial.taxPercentage) / 100;
     const finalAmountToPay = subTotal + deliveryFee + taxAmount;
 
+    const nanoid = customAlphabet("1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ", 8);
+    const orderNumber = `ORD-${nanoid()}`;
+
     if (notFoundItems.length > 0) {
       return {
         success: false,
@@ -133,14 +137,14 @@ export async function actionCreateOrder(
       if (validation.data.paymentMethod === "CARD") {
         return {
           success: true,
-          orderId: recentDuplicateOrder.id,
-          url: `/api/checkout?orderId=${recentDuplicateOrder.id}`,
+          orderNumber: recentDuplicateOrder.orderNumber,
+          url: `/api/checkout?orderNumber=${recentDuplicateOrder.orderNumber}`,
         };
       }
       return {
         success: true,
         message: "checkoutPage.messages.success",
-        orderId: recentDuplicateOrder.id,
+        orderNumber: recentDuplicateOrder.orderNumber,
       };
     }
 
@@ -149,6 +153,7 @@ export async function actionCreateOrder(
       // 1. Creating the main order
       const order = await tx.order.create({
         data: {
+          orderNumber,
           userId: user.id,
           userEmail: user.email!,
           phone: validation.data.phone,
@@ -161,6 +166,7 @@ export async function actionCreateOrder(
           deliveryFee: deliveryFee,
           totalPrice: finalAmountToPay,
           tax: taxAmount,
+          taxPercentage: financial.taxPercentage,
           currencyCode: financial.currencyCode,
           status: "PENDING",
           paymentMethod: validation.data.paymentMethod,
@@ -201,8 +207,8 @@ export async function actionCreateOrder(
     if (validation.data.paymentMethod === "CARD") {
       return {
         success: true,
-        orderId: newOrder.id,
-        url: `/api/checkout?orderId=${newOrder.id}`,
+        orderNumber: newOrder.orderNumber,
+        url: `/api/checkout?orderNumber=${newOrder.orderNumber}`,
       };
     }
     // 6. refresh the profile page
@@ -210,7 +216,7 @@ export async function actionCreateOrder(
     return {
       success: true,
       message: "checkoutPage.messages.success",
-      orderId: newOrder.id,
+      orderNumber: newOrder.orderNumber,
     };
   } catch (error) {
     console.error("Order Action Error:", error);
