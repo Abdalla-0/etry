@@ -112,7 +112,11 @@ export default async function RootLayout({
                 />
                 <main className="flex-1">{children}</main>
                 <Toaster closeButton position="top-center" />
-                <Footer logoUrl={settings?.logoUrl || ""} />
+                <Footer
+                  logoUrl={settings?.logoUrl || ""}
+                  phone={settings?.contactPhone || "+201118125994"}
+                  email={settings?.contactEmail}
+                />
               </SessionProvider>
             </NextIntlClientProvider>
           </ThemeProvider>

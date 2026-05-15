@@ -119,9 +119,7 @@
     },
     "description": "We transform memories into fragrance, leaving an unforgettable mark on your presence. Your premier destination for the finest, carefully selected Western and Eastern perfumes.",
     "links": {
-      "delivery": "Delivery Details",
-      "support": "Customer Support",
-      "terms": "Terms & Conditions"
+      "contact": "Contact Us"
     },
     "sections": {
       "customerSupport": "Customer Support",
@@ -237,6 +235,15 @@
       "actions": {
         "continueShopping": "Continue Shopping",
         "trackOrder": "Track My Order"
+      }
+    },
+    "cancel": {
+      "title": "Payment failed",
+      "description": "We're sorry, we couldn't complete your order at this time.",
+      "supportNotice": "If any charges have been made, please contact support immediately.",
+      "actions": {
+        "backToCart": "Return to cart",
+        "continueShopping": "Continue shopping"
       }
     },
     "messages": {
