@@ -41,19 +41,11 @@ const productSchema = z.object({
   price: z.coerce
     .number()
     .min(0, { message: "forms.validations.price.required" }),
-  maxPrice: z.coerce
-    .number()
-    .min(0, { message: "forms.validations.price.required" }),
   discount: z.coerce.number().optional(),
-  couponCode: z.string().optional(),
-  couponDiscount: z.coerce.number().optional(),
   maxQuantity: z.coerce.number().optional(),
   stock: z.coerce
     .number()
     .min(0, { message: "forms.validations.stock.required" }),
-
-  // gallery: z.array(imageSchema()).optional(),
-  // isPublished: z.boolean().optional(),
   categories: z.array(z.string()),
   variants: z
     .array(VariantSchema)
@@ -67,7 +59,6 @@ const productSchema = z.object({
         message: "All variants must have size, price, and stock",
       },
     ),
-  // categories: z.array(z.string()).min(1, "forms.validations.category.required"),
   translations: z.array(productTranslationsSchema),
 });
 

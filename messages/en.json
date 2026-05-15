@@ -26,6 +26,12 @@
     }
   },
   "admin": {
+    "titles": {
+      "addProduct": "Add Product",
+      "updateProduct": "Update Product",
+      "addCategory": "Add Category",
+      "updateCategory": "Update Category"
+    },
     "actions": {
       "addCategory": "Add Category",
       "addProduct": "Add Product"

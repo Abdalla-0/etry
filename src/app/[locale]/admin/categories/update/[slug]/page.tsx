@@ -2,6 +2,7 @@ import { routing } from "@/i18n/routing";
 import prisma from "@/lib/prisma";
 import { actionGetSingleCategory } from "@/server/categories/get";
 import CategoriesForm from "../../../_components/CategoryForm";
+import { getTranslations } from "next-intl/server";
 
 export async function generateStaticParams() {
   const categories = await prisma.category.findMany({
@@ -24,6 +25,7 @@ const UpdateCategoryPage = async ({
   // const t = useTranslations("forms");
   const { locale, slug } = await params;
   const category = await actionGetSingleCategory(slug, locale);
+  const t = await getTranslations("admin.titles");
 
   if (!category) {
     return (
@@ -36,7 +38,7 @@ const UpdateCategoryPage = async ({
 
   return (
     <div className="space-y-5">
-      <h1 className="text-center">Update Category</h1>
+      <h1 className="text-center">{t("updateCategory")}</h1>
       <CategoriesForm type="update" category={category} />
     </div>
   );

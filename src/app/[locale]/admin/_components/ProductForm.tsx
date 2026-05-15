@@ -41,12 +41,9 @@ const ProductsForm = ({ type, product, categories }: Props) => {
       image: product?.image ?? "",
       name: product?.name ?? "",
       price: product?.price ?? 0,
-      maxPrice: product?.maxPrice ?? 0,
       discount: product?.discount ?? 0,
       maxQuantity: product?.maxQuantity ?? "",
       stock: product?.stock ?? 0,
-      couponCode: product?.couponCode ?? "",
-      couponDiscount: product?.couponDiscount ?? "",
       categories: product?.categories
         ? product.categories.map((cat) => cat.categoryId)
         : [],
@@ -58,8 +55,6 @@ const ProductsForm = ({ type, product, categories }: Props) => {
           stock: variant.stock,
           discount: variant.discount,
         })) ?? [],
-      // gallery: product?.gallery ?? [],
-      // isPublished: product?.isPublished ?? false,
       translations: product?.translations?.map((tr) => ({
         title: tr.title ?? "",
         description: tr.description ?? "",
@@ -156,12 +151,6 @@ const ProductsForm = ({ type, product, categories }: Props) => {
             />
             <InputComponent
               control={form.control}
-              name={"maxPrice"}
-              label={t("labels.maxPrice")}
-              type="number"
-            />
-            <InputComponent
-              control={form.control}
               name={"maxQuantity"}
               label={t("labels.maxQuantity")}
               type="number"
@@ -176,17 +165,6 @@ const ProductsForm = ({ type, product, categories }: Props) => {
               control={form.control}
               name={"stock"}
               label={t("labels.stock")}
-              type="number"
-            />
-            <InputComponent
-              control={form.control}
-              name={"couponCode"}
-              label={t("labels.couponCode")}
-            />
-            <InputComponent
-              control={form.control}
-              name={"couponDiscount"}
-              label={t("labels.couponDiscount")}
               type="number"
             />
           </div>

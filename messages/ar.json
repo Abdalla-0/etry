@@ -26,6 +26,12 @@
     }
   },
   "admin": {
+    "titles": {
+      "addProduct": "إضافة منتج",
+      "updateProduct": "تعديل المنتج",
+      "addCategory": "إضافة فئة",
+      "updateCategory": "تعديل الفئة"
+    },
     "actions": {
       "addCategory": "إضافة فئة",
       "addProduct": "إضافة منتج"

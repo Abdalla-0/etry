@@ -15,10 +15,7 @@ export const actionUpdateProduct = async (formData: FormData, id: string) => {
     const imageFile = formData.get("image") as File | null;
     const translations = formData.get("translations") as string;
     const price = formData.get("price") as string;
-    const maxPrice = formData.get("maxPrice") as string;
     const discount = formData.get("discount") as string;
-    const couponCode = formData.get("couponCode") as string;
-    const couponDiscount = formData.get("couponDiscount") as string;
     const maxQuantity = formData.get("maxQuantity") as string;
 
     const stock = formData.get("stock") as string;
@@ -32,10 +29,7 @@ export const actionUpdateProduct = async (formData: FormData, id: string) => {
       name,
       image: imageFile,
       price: Number(price),
-      maxPrice: Number(maxPrice),
       discount: Number(discount),
-      couponCode,
-      couponDiscount,
       maxQuantity:
         maxQuantity === "" || maxQuantity === "null" || maxQuantity === "0"
           ? null
@@ -99,8 +93,6 @@ export const actionUpdateProduct = async (formData: FormData, id: string) => {
         maxPrice: finalMaxPrice,
         discount: finalDiscount,
         stock: finalStock,
-        couponCode: validation.data.couponCode,
-        couponDiscount: validation.data.couponDiscount,
         maxQuantity: validation.data.maxQuantity,
         ...(imageUrl && { image: imageUrl }),
         translations: {

@@ -3,6 +3,7 @@ import prisma from "@/lib/prisma";
 import { actionGetSingleProduct } from "@/server/produscts/get";
 import ProductsForm from "../../../_components/ProductForm";
 import { actionGetCategories } from "@/server/categories/get";
+import { getTranslations } from "next-intl/server";
 
 export async function generateStaticParams() {
   const products = await prisma.product.findMany({
@@ -25,7 +26,8 @@ const UpdateProductPage = async ({
   // const t = useTranslations("forms");
   const { locale, slug } = await params;
   const product = await actionGetSingleProduct(slug, locale);
-  const {categories} = await actionGetCategories(locale, {});
+  const { categories } = await actionGetCategories(locale, {});
+  const t = await getTranslations("admin.titles");
 
   if (!product) {
     return (
@@ -38,8 +40,12 @@ const UpdateProductPage = async ({
 
   return (
     <div className="space-y-5">
-      <h1 className="text-center">Update Product</h1>
-      <ProductsForm type="update" product={product} categories={categories ?? []}/>
+      <h1 className="text-center">{t("updateProduct")}</h1>
+      <ProductsForm
+        type="update"
+        product={product}
+        categories={categories ?? []}
+      />
     </div>
   );
 };

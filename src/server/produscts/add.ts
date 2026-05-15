@@ -12,11 +12,8 @@ export const actionAddProduct = async (formData: FormData) => {
     const name = formData.get("name") as string;
     const imageFile = formData.get("image") as File | null;
     const price = formData.get("price") as string;
-    const maxPrice = formData.get("maxPrice") as string;
     const discount = formData.get("discount") as string;
     const stock = formData.get("stock") as string;
-    // const gallery = formData.getAll("gallery");
-    // const isPublished = formData.get("isPublished") === "true";
     const categories = formData.get("categories");
     const variants = formData.get("variants");
     const translations = formData.get("translations") as string;
@@ -26,12 +23,8 @@ export const actionAddProduct = async (formData: FormData) => {
       name,
       image: imageFile,
       price: Number(price),
-      maxPrice: Number(maxPrice),
       discount: Number(discount),
       stock: Number(stock),
-      // gallery: gallery.map((image) => JSON.parse(image as string)),
-      // isPublished,
-      // categories: categories.map((category) => JSON.parse(category as string)),
       categories: JSON.parse(categories as string),
       variants: JSON.parse(variants as string),
 
@@ -90,7 +83,6 @@ export const actionAddProduct = async (formData: FormData) => {
         discount: finalDiscount,
         stock: finalStock,
         gallery: galleryUrls,
-        // isPublished: validation.data.isPublished,
         image: imageUrl,
         translations: {
           create: {
