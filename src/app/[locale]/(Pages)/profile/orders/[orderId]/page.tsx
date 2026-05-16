@@ -21,7 +21,7 @@ const OrderPage = async ({ params }: Props) => {
       {/* Header */}
       <div className="p-6 rounded-xl bg-card shadow-sm space-y-4">
         <Button asChild variant={"secondary"}>
-          <Link href={Routes.ADMIN_ORDERS} className="items-center gap-1">
+          <Link href={Routes.PROFILE_ORDERS} className="items-center gap-1">
             <ArrowLeft className="rtl:rotate-180" /> {t("back")}
           </Link>
         </Button>
