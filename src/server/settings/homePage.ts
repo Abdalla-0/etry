@@ -397,3 +397,27 @@ export const getTestimonialsSettings = cache(async (locale: string) => {
     description: translation?.testimonialsDescription || "",
   };
 });
+
+export const getContactSettings = cache(async (locale: string) => {
+  const settings = await prisma.homePageSettings.findUnique({
+    where: { id: 1 },
+    select: {
+      contactImageUrl: true,
+      translations: {
+        where: { language: locale },
+        select: {
+          contactTitle: true,
+          contactDescription: true,
+        },
+      },
+    },
+  });
+
+  const translation = settings?.translations[0];
+
+  return {
+    image: settings?.contactImageUrl || "",
+    title: translation?.contactTitle || "",
+    description: translation?.contactDescription || "",
+  };
+});
