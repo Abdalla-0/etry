@@ -39,7 +39,8 @@ export async function GET(req: NextRequest) {
           quantity: item.quantity,
         };
       });
-
+    const BASE_URL =
+      process.env.NEXT_PUBLIC_BASE_URL || "https://etry-five.vercel.app";
     // 4. Create a payment session
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
