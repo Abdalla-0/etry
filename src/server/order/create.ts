@@ -138,7 +138,7 @@ export async function actionCreateOrder(
         return {
           success: true,
           orderNumber: recentDuplicateOrder.orderNumber,
-          url: `/api/checkout?orderNumber=${recentDuplicateOrder.orderNumber}`,
+          url: `/api/checkout?orderId=${recentDuplicateOrder.id}`,
         };
       }
       return {
@@ -208,7 +208,7 @@ export async function actionCreateOrder(
       return {
         success: true,
         orderNumber: newOrder.orderNumber,
-        url: `/api/checkout?orderNumber=${newOrder.orderNumber}`,
+        url: `/api/checkout?orderId=${newOrder.id}`,
       };
     }
     // 6. refresh the profile page
