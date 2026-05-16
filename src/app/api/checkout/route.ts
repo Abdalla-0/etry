@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
       payment_method_types: ["card"],
       line_items,
       mode: "payment",
-      success_url: `${BASE_URL}/checkout/success?orderId=${orderId}`,
+      success_url: `${BASE_URL}/checkout/success?orderNumber=${order.orderNumber}`,
       cancel_url: `${BASE_URL}/checkout/cancel`,
       metadata: { orderId },
       client_reference_id: orderId, // Optional

@@ -9,6 +9,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { Routes } from "@/constants/enums";
 import { useTranslations } from "next-intl";
 import FadeInUp from "@/components/application/Animation/FadeInUp";
+import LoadingComponent from "@/components/application/Feedback/Loading/LoadingComponent";
 
 const OrderSuccessPage = () => {
   const dispatch = useAppDispatch();
@@ -31,11 +32,7 @@ const OrderSuccessPage = () => {
   }, [orderNumber, router, dispatch]);
 
   if (isVerifying) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        loading...
-      </div>
-    );
+    return <LoadingComponent />;
   }
 
   return (
