@@ -1,6 +1,5 @@
 "use client";
 
-import OrderStatusDisplay from "@/components/application/Statuses/OrderStatusDisplay";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Routes } from "@/constants/enums";
@@ -10,6 +9,7 @@ import { formatCurrency, formatDate } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
 import { Eye, Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { OrderStatusCell } from "./OrderStatusCell";
 import { PaymentStatusCell } from "./PaymentStatusCell";
 
 type Props = {
@@ -84,7 +84,12 @@ export const GetColumns = ({
     {
       accessorKey: "status",
       header: t("tables.orders.columns.status"),
-      cell: ({ row }) => <OrderStatusDisplay variant={row.original.status} />,
+      cell: ({ row }) => (
+        <OrderStatusCell
+          orderId={row.original.id}
+          initialStatus={row.original.status}
+        />
+      ),
     },
     {
       accessorKey: "paymentStatus",

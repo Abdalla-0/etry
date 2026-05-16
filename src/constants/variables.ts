@@ -1,6 +1,7 @@
 export const BASE_URL =
-  process.env.DOMAIN ||
-  (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`);
+  process.env.NEXT_PUBLIC_BASE_URL ||
+  process.env.NEXTAUTH_URL ||
+  "http://localhost:3000";
 
 export const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
