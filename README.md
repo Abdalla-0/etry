@@ -193,7 +193,7 @@ Follow these steps to run a local copy of the project.
 - **Website Lifecycle:** Learned how a website moves through its lifecycle, from planning and design to development, deployment, and maintenance.
 - **User Experience & Business Goals:** Understood how good UI/UX design goes beyond visual appeal, turning user needs into meaningful experiences that support business goals.
 - **Figma & Design:** Designing in Figma first makes the build faster and more consistent.
-- **Data Modeling:** Learned the importance of planning the database structure early to avoid complex changes as the application grows.
+- **Databases:** Learned to model data (products, variants, orders) and query it with Prisma and PostgreSQL.
 - **Payment Handling:** Gained a better understanding of payment workflows and the importance of handling failed payments, webhooks, and order status updates.
 - **Deployment & Hosting:** Gained practical experience deploying applications to Vercel and understanding the importance of hosting configurations and deployment requirements.
 
