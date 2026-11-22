@@ -54,8 +54,9 @@ What it includes:
 * **Dynamic pricing & variants:** products with different options (for example sizes) and prices that follow the selected variant
 * **Authentication:** user accounts and protected routes
 * **Payments:** Stripe integration
-* **Multilingual:** multiple languages support <!-- TODO: list the languages and whether RTL is supported -->
-* **Admin dashboard:** manage products, variants and orders <!-- TODO: confirm what the dashboard covers -->
+* **Multilingual:** multiple languages support 
+* **Theme Switching:** support for dark and light themes, allowing users to choose their preferred appearance.
+* **Admin dashboard:** manage products, variants and orders 
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -180,7 +181,7 @@ Follow these steps to run a local copy of the project.
 * **Stripe for payments.** Payment handling is delegated to Stripe instead of custom code.
 * **Admin dashboard.** Store content and orders are managed from inside the app, not directly in the database.
 * **Multilingual from the start.** Text is kept in translation files instead of being hardcoded in components.
-* **Scalable structure.** Code is organized by feature and reusable components. <!-- TODO: add a short folder tree if you want -->
+* **Scalable structure.** Code is organized by feature and reusable components.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
