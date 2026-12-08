@@ -6,6 +6,7 @@ export const NavItems = [
   { key: "shop", href: Routes.SHOP },
   { key: "about", href: Routes.ABOUT },
   { key: "contact", href: Routes.CONTACT },
+  { key: "dashboard", href: Routes.ADMIN_PRODUCTS, adminOnly: true },
 ];
 
 export const AVAILABLE_SIZES = [

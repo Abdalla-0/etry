@@ -5,7 +5,7 @@ type Props = {
   logoUrl?: string;
   contactPhone?: string;
 };
-const Header = ({ logoUrl, contactPhone }: Props) => {
+const Header = ({ logoUrl }: Props) => {
   return (
     <header className="sticky top-0 left-0 w-full bg-card py-1 md:py-3 shadow-md z-20">
       <div className="container">
@@ -15,7 +15,7 @@ const Header = ({ logoUrl, contactPhone }: Props) => {
           {/* Navbar  */}
           <Navbar />
           {/* Actions  */}
-          <Actions contactPhone={contactPhone} />
+          <Actions />
           <HeaderMobile />
         </div>
       </div>

@@ -10,7 +10,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 type Props = { params: Promise<{ orderId: string }> };
-const OrderPage = async ({ params }: Props) => {
+const AdminOrderPage = async ({ params }: Props) => {
   const { orderId } = await params;
   const { data: order } = await actionGetAdminOrder(orderId);
   const t = await getTranslations("profile.orderPage");
@@ -61,9 +61,9 @@ const OrderPage = async ({ params }: Props) => {
       <div className="p-6 rounded-xl bg-card shadow-sm space-y-4">
         <h4 className="font-semibold">{t("orderItems")}</h4>
 
-        {order.products.map((item) => (
+        {order.products.map((item, index) => (
           <div
-            key={item.productId}
+            key={index}
             className="flex flex-col md:flex-row md:items-center gap-4 p-3 rounded-lg bg-muted/20"
           >
             <div className="flex-1 space-y-1">
@@ -150,4 +150,4 @@ const OrderPage = async ({ params }: Props) => {
   );
 };
 
-export default OrderPage;
+export default AdminOrderPage;

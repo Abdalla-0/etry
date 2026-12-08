@@ -553,6 +553,12 @@
       "unauthorized": "Something went wrong. Please log in again.",
       "forbidden": "You are not allowed to perform this action.",
       "alreadyVerified": "Email already verified."
+    },
+    "demo": {
+      "loginButton": "Explore Admin Demo",
+      "loginHint": "Read-only preview for recruiters & evaluators",
+      "banner": "Demo Preview Mode: You can explore the dashboard freely, while saving, deleting, and sensitive data are restricted.",
+      "readOnlyMessage": "Demo Mode (Read-Only): Saving, editing, and deleting are restricted to administrators."
     }
   },
   "auth": {
@@ -946,6 +952,9 @@
         "logo": "Upload a logo for your website.",
         "favicon": "Upload a favicon for your website.",
         "isMaintenanceMode": "Temporarily disable public access to the website.",
+        "showTrending": "This section contains new products on the home page.",
+        "showAds": "This section contains advertisements on the homepage.",
+        "showTestimonials": "This section contains customer testimonials on the homepage.",
         "showNewArrivals": "Show new arrivals on the home page."
       },
       "placeholders": {
@@ -978,5 +987,11 @@
         }
       }
     }
+  },
+  "demo": {
+    "loginButton": "Explore Admin Demo",
+    "loginHint": "Read-only preview for recruiters & evaluators",
+    "banner": "Demo Preview Mode: You can explore the dashboard freely, while saving, deleting, and sensitive data are restricted.",
+    "readOnlyMessage": "Demo Mode (Read-Only): Saving, editing, and deleting are restricted to administrators."
   }
 }
